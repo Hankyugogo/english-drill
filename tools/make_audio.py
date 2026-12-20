@@ -11,6 +11,7 @@ for b in data:
     jobs.append((b['rescue'], 'Samantha', 150))
     for it in b['items']:
         jobs.append((it['q'], 'Daniel', 165))
+        jobs += [(x, 'Daniel', 165) for x in it['q'].get('alt', [])]
         jobs += [(a, 'Samantha', 150) for a in it['a']]
 for s in jobs:
     w = ''.join(x[0] + ' ' for x in s[0]['w']).strip()

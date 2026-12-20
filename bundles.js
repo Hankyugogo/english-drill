@@ -1,4 +1,5 @@
 // 묶음 데이터. 문장을 더할 때는 여기만 고치고 tools/make_audio.py를 실행한다.
+// alt: 같은 질문을 다르게 묻는 말(말하기 점검에서 섞어 나온다).
 // w: 누를 수 있는 단어 덩어리 [표시 글자, 뜻]. 덩어리를 이으면 en과 같아야 한다.
 window.BUNDLES = [
   {
@@ -17,7 +18,8 @@ window.BUNDLES = [
     items: [
       {
         q: { id: "b1-q1", en: "Could you briefly introduce yourself?", ko: "간단히 자기소개를 해 주시겠어요?",
-          w: [["Could you", "~해 주시겠어요?"], ["briefly", "간단히"], ["introduce", "소개하다"], ["yourself?", "당신 자신 (introduce yourself = 자기소개하다)"]] },
+          w: [["Could you", "~해 주시겠어요?"], ["briefly", "간단히"], ["introduce", "소개하다"], ["yourself?", "당신 자신 (introduce yourself = 자기소개하다)"]],
+          alt: [{ id: "b1-q1-alt1", en: "Tell me about yourself.", ko: "자기소개를 해 주세요.", w: [["Tell me", "말해 주세요"], ["about yourself.", "당신에 대해"]] }] },
         a: [
           { id: "b1-q1-1", en: "I'm Min Gue Park.", ko: "저는 박민규입니다.",
             w: [["I'm", "저는 ~입니다 (I am의 줄임)"], ["Min Gue Park.", "박민규 (이름을 먼저, 성을 뒤에)"]] },
@@ -27,7 +29,8 @@ window.BUNDLES = [
       },
       {
         q: { id: "b1-q2", en: "Where did you work before?", ko: "전에는 어디서 일했나요?",
-          w: [["Where", "어디서"], ["did you work", "일했나요 (did = 과거 질문)"], ["before?", "전에"]] },
+          w: [["Where", "어디서"], ["did you work", "일했나요 (did = 과거 질문)"], ["before?", "전에"]],
+          alt: [{ id: "b1-q2-alt1", en: "What companies have you worked for?", ko: "어떤 회사에서 일했나요?", w: [["What companies", "어떤 회사들"], ["have you worked for?", "에서 일해 왔나요 (work for = ~에 다니다)"]] }] },
         a: [
           { id: "b1-q2-1", en: "I worked at DL E&C for nine years.", ko: "DL이앤씨에서 9년 일했습니다.",
             w: [["I worked", "일했습니다 (work의 과거)"], ["at DL E&C", "DL이앤씨에서"], ["for nine years.", "9년 동안 (기간 앞에는 for)"]] },
@@ -37,7 +40,8 @@ window.BUNDLES = [
       },
       {
         q: { id: "b1-q3", en: "What did you do there?", ko: "거기서 무슨 일을 했나요?",
-          w: [["What", "무엇을"], ["did you do", "했나요"], ["there?", "거기서"]] },
+          w: [["What", "무엇을"], ["did you do", "했나요"], ["there?", "거기서"]],
+          alt: [{ id: "b1-q3-alt1", en: "What was your role there?", ko: "거기서 맡은 역할이 뭐였나요?", w: [["What was", "무엇이었나요"], ["your role", "당신의 역할"], ["there?", "거기서"]] }] },
         a: [
           { id: "b1-q3-1", en: "In Wonju, I led the project administration team.", ko: "원주에서 공무팀을 이끌었습니다.",
             w: [["In Wonju,", "원주에서"], ["I led", "이끌었습니다 (lead의 과거, 발음은 '레드')"], ["the project administration team.", "공무팀 (administration = 관리, 행정)"]] },
@@ -47,7 +51,8 @@ window.BUNDLES = [
       },
       {
         q: { id: "b1-q4", en: "What was the most difficult project?", ko: "가장 어려웠던 프로젝트는 무엇이었나요?",
-          w: [["What was", "무엇이었나요"], ["the most difficult", "가장 어려운"], ["project?", "프로젝트, 현장"]] },
+          w: [["What was", "무엇이었나요"], ["the most difficult", "가장 어려운"], ["project?", "프로젝트, 현장"]],
+          alt: [{ id: "b1-q4-alt1", en: "What was the biggest challenge in your career?", ko: "경력에서 가장 큰 어려움은 무엇이었나요?", w: [["What was", "무엇이었나요"], ["the biggest challenge", "가장 큰 어려움 (challenge = 도전, 어려운 일)"], ["in your career?", "당신의 경력에서"]] }] },
         a: [
           { id: "b1-q4-1", en: "The hardest project was Wonju.", ko: "가장 힘든 프로젝트는 원주였습니다.",
             w: [["The hardest", "가장 힘든 (hard의 최상급)"], ["project", "프로젝트"], ["was Wonju.", "원주였습니다"]] },
