@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="영어 드릴">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f5f1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>영어 드릴</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#23262b;--sub:#646a73;--line:#dedcd4;--acc:#1f4e5f;--accink:#fff;--soft:#e6eef0;--warn:#9a3b2f}
+@media(prefers-color-scheme:dark){:root{--bg:#17191c;--card:#212428;--ink:#ebeae6;--sub:#a0a6ae;--line:#383c42;--acc:#8fc3d4;--accink:#10232a;--soft:#22353b;--warn:#e39a8c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,"Apple SD Gothic Neo",sans-serif}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 92px)}
+h1{font-size:21px;margin:0}h2{font-size:15px;color:var(--sub);font-weight:600;margin:22px 0 8px}
+p{margin:0 0 12px}.sub{color:var(--sub);font-size:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.tools{display:flex;gap:8px;margin:8px 0 4px}.tools button{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:12px}
+.line{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.line:first-child{border-top:0}
+.line.q .en{font-weight:600}
+.play{flex:0 0 44px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+.play svg{width:18px;height:18px;fill:currentColor}
+.play.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.txt{flex:1;min-width:0}
+.en{font-size:18px;line-height:1.5}
+.ko{font-size:14px;color:var(--sub);margin-top:2px}
+.w{border-radius:4px;padding:1px 0;cursor:pointer;text-decoration:underline dotted var(--line);text-underline-offset:4px}
+.w.sel{background:var(--soft);text-decoration-color:var(--acc)}
+.hidden-en .en{display:none}.hidden-en .ko{font-size:17px;color:var(--ink)}
+.reveal{display:none;margin-top:6px;min-height:36px;padding:4px 10px;font-size:14px}
+.hidden-en .reveal{display:inline-block}.hidden-en .shown .en{display:block}.hidden-en .shown .reveal{display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);box-shadow:0 -6px 20px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .18s;z-index:20}
+.sheet.open{transform:none}
+.sheet .word{font-size:22px;font-weight:600}.sheet .mean{font-size:17px;margin:6px 0 12px}
+.sheet .row{display:flex;gap:8px}.sheet .row button{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:56px;font-size:15px;color:var(--sub)}
+nav button[aria-current=page]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+.big{font-size:64px;font-weight:700;text-align:center;margin:18px 0;font-variant-numeric:tabular-nums}
+.center{text-align:center}
+.two{display:flex;gap:8px}.two button{flex:1;min-height:56px}
+audio{width:100%;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.warn{color:var(--warn)}
+textarea{width:100%;font:14px/1.5 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1 id="title">영어 드릴</h1><span class="sub" id="today"></span></div>
+
+  <section id="t-read">
+    <div class="tools">
+      <button id="hideEn" aria-pressed="false">영어 가리기</button>
+      <button id="slow" aria-pressed="false">느리게</button>
+    </div>
+    <p class="sub">단어를 누르면 뜻이 나옵니다. 왼쪽 버튼은 문장 소리입니다.</p>
+    <div id="read"></div>
+  </section>
+
+  <section id="t-talk" hidden><div id="talk"></div></section>
+
+  <section id="t-long" hidden>
+    <p>출퇴근용 긴 음성입니다. 재생한 뒤 내비로 넘어가도 소리가 이어지는지 처음 한 번은 세워 둔 상태에서 확인하세요.</p>
+    <div id="long"></div>
+  </section>
+
+  <section id="t-log" hidden>
+    <h2>날짜별 연습 시간</h2>
+    <p class="sub">앱을 만지거나 소리가 나는 동안만 셉니다. 음악 앱이나 화면을 끈 채 들은 시간은 빠질 수 있으니 따로 알려 주세요.</p>
+    <div id="days"></div>
+    <h2>말하기 점검</h2>
+    <div id="tests"></div>
+    <p style="margin-top:16px"><button class="pri" id="copy">기록 복사</button> <span class="sub" id="copied" role="status"></span></p>
+    <textarea id="out" rows="8" readonly aria-label="복사할 기록" hidden></textarea>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sw">
+  <div class="word" id="sw" lang="en"></div>
+  <div class="mean" id="sm"></div>
+  <div class="row"><button id="sSay">발음 듣기</button><button id="sClose">닫기</button></div>
+</div>
+
+<nav>
+  <button data-t="read" aria-current="page">문장</button>
+  <button data-t="talk">말하기</button>
+  <button data-t="long">음성</button>
+  <button data-t="log">기록</button>
+</nav>
+
+<script src="bundles.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const B=window.BUNDLES[window.BUNDLES.length-1];
+const day=()=>new Date().toLocaleDateString('sv');
+const KEY='engdrill-v1';
+let S={days:{},tests:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+$('#title').textContent=B.title;$('#today').textContent='점검 '+B.test.slice(5).replace('-','/');
+
+// 소리: fetch로 받아 blob URL로 튼다(오프라인 캐시와 아이폰 재생을 함께 맞춘다)
+const blobs={};
+async function src(file){if(!blobs[file]){const r=await fetch(file);if(!r.ok)throw new Error(file);blobs[file]=URL.createObjectURL(await r.blob())}return blobs[file]}
+const clip=new Audio();let slow=false,playBtn=null,chain=null;
+function stopClip(){clip.pause();chain=null;if(playBtn)playBtn.classList.remove('on');playBtn=null}
+async function playIds(ids,btn,done){
+  stopClip();if(btn){playBtn=btn;btn.classList.add('on')}
+  const my={};chain=my;
+  for(const id of ids){
+    if(chain!==my)return;
+    try{clip.src=await src('audio/'+id+'.m4a')}catch(e){break}
+    clip.playbackRate=slow?0.75:1;
+    await clip.play().catch(()=>{});
+    await new Promise(r=>{clip.onended=r;clip.onpause=r});
+    if(chain!==my)return;
+    await new Promise(r=>setTimeout(r,350));
+  }
+  if(chain===my){chain=null;if(btn)btn.classList.remove('on');playBtn=null;done&&done()}
+}
+const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+
+// 단어 뜻
+let selW=null;
+function openWord(span,text,mean){
+  if(selW)selW.classList.remove('sel');selW=span;span.classList.add('sel');
+  $('#sw').textContent=text.replace(/[.,?!]+$/,'');$('#sm').textContent=mean;$('#sheet').classList.add('open')}
+function closeWord(){$('#sheet').classList.remove('open');if(selW)selW.classList.remove('sel');selW=null}
+$('#sClose').onclick=closeWord;
+$('#sSay').onclick=()=>{const u=new SpeechSynthesisUtterance($('#sw').textContent);u.lang='en-US';u.rate=slow?0.7:0.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
+document.addEventListener('click',e=>{if(!e.target.closest('.sheet,.w'))closeWord()});
+
+function lineEl(s,isQ){
+  const en=el('div',{className:'en',lang:'en'});
+  s.w.forEach(([t,m],i)=>{const sp=el('span',{className:'w',textContent:t,tabIndex:0,role:'button'});
+    sp.onclick=()=>openWord(sp,t,m);sp.onkeydown=e=>{if(e.key==='Enter')openWord(sp,t,m)};
+    en.append(sp,i<s.w.length-1?' ':'')});
+  const txt=el('div',{className:'txt'},en,el('div',{className:'ko',textContent:s.ko}));
+  const rv=el('button',{className:'reveal',textContent:'영어 보기'});rv.onclick=()=>txt.classList.add('shown');txt.append(rv);
+  const pb=el('button',{className:'play',innerHTML:icon});pb.setAttribute('aria-label','문장 듣기: '+s.en);
+  pb.onclick=()=>playBtn===pb?stopClip():playIds([s.id],pb);
+  return el('div',{className:'line'+(isQ?' q':'')},pb,txt)}
+
+function buildRead(){const r=$('#read');
+  r.append(el('h2',{textContent:'막힐 때'}),el('div',{className:'card'},lineEl(B.rescue)));
+  B.items.forEach((it,n)=>{r.append(el('h2',{textContent:'질문 '+(n+1)}));
+    const c=el('div',{className:'card'},lineEl(it.q,true));
+    const pa=el('button',{textContent:'답 이어 듣기',style:'margin:4px 0 10px'});
+    pa.onclick=()=>playIds(it.a.map(a=>a.id),null);
+    it.a.forEach(a=>c.append(lineEl(a)));c.append(pa);r.append(c)})}
+$('#hideEn').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);
+  $('#read').classList.toggle('hidden-en',on);document.querySelectorAll('#read .txt.shown').forEach(t=>t.classList.remove('shown'))};
+$('#slow').onclick=e=>{slow=!slow;e.currentTarget.setAttribute('aria-pressed',slow);clip.playbackRate=slow?0.75:1};
+
+// 말하기 점검: 질문을 섞어 듣고 3초 안에 입을 열었는지 스스로 고른다
+let T=null;
+function talkIntro(){stopClip();T=null;$('#talk').replaceChildren(
+  el('p',{textContent:`질문 ${B.items.length}개가 섞여 나옵니다. 질문이 끝나면 3초를 셉니다. 화면을 보지 말고 영어로 답한 뒤, 3초 안에 입을 열고 두 문장 이상 말했으면 "말했다"를 누르세요.`}),
+  el('p',{className:'sub',textContent:'막히면 Let me think for a second.부터 말합니다. 정답은 고른 뒤에 나옵니다.'}),
+  Object.assign(el('button',{className:'pri',textContent:'시작',style:'width:100%;min-height:56px'}),{onclick:talkStart}))}
+function talkStart(){const o=B.items.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
+  T={o,i:0,res:[]};talkQ()}
+function talkQ(){const it=B.items[T.o[T.i]],box=$('#talk');let tm;
+  const status=el('p',{className:'center sub',textContent:'질문을 들으세요'});
+  const big=el('div',{className:'big',textContent:''});
+  const show=el('button',{textContent:'질문 글로 보기'});
+  const again=el('button',{textContent:'질문 다시 듣기'});
+  const qtext=el('p',{className:'center',lang:'en',hidden:true,textContent:it.q.en});
+  show.onclick=()=>{qtext.hidden=false;show.remove()};
+  const pick=el('div',{className:'two',hidden:true});
+  const start=()=>{clearInterval(tm);pick.hidden=true;big.textContent='';status.textContent='질문을 들으세요';
+    playIds([it.q.id],null,()=>{let s=3;big.textContent=s;status.textContent='영어로 답하세요';pick.hidden=false;
+      tm=setInterval(()=>{s--;big.textContent=s>0?s:'말하기';if(s<=0)clearInterval(tm)},1000)})};
+  again.onclick=start;
+  const done=ok=>{clearInterval(tm);T.res.push({q:it.q.id,ok});talkAnswer(it,ok)};
+  pick.append(Object.assign(el('button',{className:'pri',textContent:'말했다'}),{onclick:()=>done(true)}),
+              Object.assign(el('button',{textContent:'막혔다'}),{onclick:()=>done(false)}));
+  box.replaceChildren(el('h2',{textContent:`질문 ${T.i+1} / ${T.o.length}`}),status,big,pick,
+    el('div',{className:'two',style:'margin-top:16px'},again,show),qtext);
+  start()}
+function talkAnswer(it,ok){const box=$('#talk'),c=el('div',{className:'card'},lineEl(it.q,true),...it.a.map(a=>lineEl(a)));
+  const last=T.i===T.o.length-1;
+  const next=el('button',{className:'pri',textContent:last?'결과 보기':'다음 질문',style:'width:100%;min-height:56px'});
+  next.onclick=()=>{stopClip();if(last)talkEnd();else{T.i++;talkQ()}};
+  box.replaceChildren(el('h2',{textContent:`질문 ${T.i+1} / ${T.o.length} · ${ok?'말했다':'막혔다'}`}),
+    el('p',{className:'sub',textContent:'모범 답을 들으며 따라 말해 보세요.'}),c,next);
+  playIds(it.a.map(a=>a.id),null)}
+function talkEnd(){const pass=T.res.filter(r=>r.ok).length,stuck=T.res.filter(r=>!r.ok).map(r=>'질문 '+r.q.split('-q')[1]);
+  S.tests.push({d:day(),t:new Date().toTimeString().slice(0,5),b:B.id,pass,total:T.res.length,stuck});save();
+  $('#talk').replaceChildren(el('div',{className:'big',textContent:`${pass} / ${T.res.length}`}),
+    el('p',{className:'center',textContent:stuck.length?'막힌 것: '+stuck.join(', '):'모두 말했습니다.'}),
+    Object.assign(el('button',{className:'pri',textContent:'다시 하기',style:'width:100%;min-height:56px'}),{onclick:talkStart}));
+  T=null}
+
+// 긴 음성
+const longs=[],loaders=[];
+function buildLong(){B.long.forEach(l=>{const a=el('audio',{controls:true,preload:'none'});longs.push(a);
+  a.addEventListener('play',()=>{stopClip();longs.forEach(x=>x!==a&&x.pause())});
+  const ld=el('button',{textContent:'불러오기'});
+  const load=async()=>{if(a.src)return;ld.textContent='불러오는 중';try{a.src=await src(l.file);ld.remove()}catch(e){ld.textContent='불러오지 못했습니다. 다시 누르기'}};
+  ld.onclick=load;loaders.push(load);
+  $('#long').append(el('div',{className:'card',style:'padding:12px'},el('div',{style:'font-weight:600',textContent:l.title}),
+    el('div',{className:'sub',textContent:l.note}),a,ld))})}
+
+// 연습 시간: 화면에서 90초 안에 손을 댔거나 소리가 나는 동안만 센다
+let last=Date.now(),tick=Date.now();
+['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,()=>last=Date.now(),{passive:true}));
+const sounding=()=>!clip.paused||longs.some(a=>!a.paused);
+setInterval(()=>{const now=Date.now(),dt=Math.min(now-tick,5000);tick=now;
+  if(sounding()||(!document.hidden&&now-last<90000)){const d=day();S.days[d]=(S.days[d]||0)+dt/1000;save()}},1000);
+
+function buildLog(){const ds=Object.keys(S.days).sort().reverse();
+  $('#days').replaceChildren(ds.length?el('table',{},el('tbody',{},...ds.map(d=>el('tr',{},el('td',{textContent:d}),el('td',{className:'n',textContent:Math.round(S.days[d]/60)+'분'}))))):el('p',{className:'sub',textContent:'아직 없습니다.'}));
+  const ts=S.tests.slice().reverse();
+  $('#tests').replaceChildren(ts.length?el('table',{},el('tbody',{},...ts.map(t=>el('tr',{},el('td',{textContent:t.d.slice(5)+' '+t.t}),el('td',{textContent:t.stuck.length?'막힘: '+t.stuck.join(', '):''}),el('td',{className:'n',textContent:t.pass+'/'+t.total}))))):el('p',{className:'sub',textContent:'아직 없습니다.'}))}
+function logText(){return ['[영어 드릴 기록 '+day()+']','연습 시간',...Object.keys(S.days).sort().map(d=>`${d}: ${Math.round(S.days[d]/60)}분`),
+  '말하기 점검',...S.tests.map(t=>`${t.d} ${t.t} ${t.b}: ${t.pass}/${t.total}${t.stuck.length?' 막힘 '+t.stuck.join(', '):''}`)].join('\n')}
+$('#copy').onclick=async()=>{const o=$('#out');o.value=logText();o.hidden=false;o.select();
+  let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){ok=document.execCommand('copy')}
+  $('#copied').textContent=ok?'복사했습니다. 대화창에 붙여 주세요':'아래 글을 길게 눌러 복사해 주세요'};
+
+// 탭
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{closeWord();
+  document.querySelectorAll('nav button').forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+b.dataset.t);
+  if(b.dataset.t!=='talk'&&T){stopClip()}
+  if(b.dataset.t==='talk'&&!T)talkIntro();
+  if(b.dataset.t==='log')buildLog();
+  if(b.dataset.t==='long')loaders.forEach(f=>f());
+  if(b.dataset.t!=='long')longs.forEach(a=>a.pause());
+  scrollTo(0,0)});
+
+buildRead();buildLong();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
