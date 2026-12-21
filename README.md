@@ -2,6 +2,13 @@
 
 개인용 영어 말하기 연습 앱. 아이폰 Safari에서 열고 공유 → 홈 화면에 추가로 쓴다.
 
-- 문장과 단어 뜻: `bundles.js`
-- 문장 소리: `python3 tools/make_audio.py` (macOS `say`)
+- 문장과 단어 뜻, 2월 면접까지 노선(`PLAN`): `bundles.js`
+- 소리: `python3 tools/make_audio.py` (macOS `say`). 문장 파일, 질문 카드 한 장을 한 파일로 이은 `-all.m4a`, 구간·파형 데이터 `media.js`를 만든다.
 - 바꾼 뒤에는 `sw.js`의 `V`를 올려 캐시를 새로 받게 한다.
+
+## 다른 앱으로 넘어가도 이어지게
+
+- 긴 음성은 전용 재생기 하나로만 튼다. 재생 전마다 `navigator.audioSession.type = 'playback'`을 다시 건다(iOS 16.4 이상).
+- 카드 듣기는 문장 파일을 차례로 바꿔 틀지 않고 한 파일(`-all.m4a`)을 튼다. 화면이 꺼져도 끊기지 않게 하려는 것이다.
+- Web Audio(AudioContext)는 쓰지 않는다. 백그라운드에서 멈춘다.
+- 잠금 화면·차량 화면 조작은 MediaSession(재생·멈춤·15초 이동·다음 음성).
