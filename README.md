@@ -5,6 +5,7 @@
 - 문장과 단어 뜻, 2월 면접까지 노선(`PLAN`): `bundles.js`
 - 긴 음성: `python3 tools/make_long.py` (macOS `say`). 드릴, 내가 할 말, 모의 면접(질문 → 신호음 → 30초 침묵)을 만든다. 보강 문장(`x: 1`)이 있는 묶음은 보강 문장만 `-drill2.m4a`로 만든다.
 - 문장 소리: 그다음 `python3 tools/make_audio.py`. 문장 파일, 질문 카드 한 장을 한 파일로 이은 `-all.m4a`, 구간·파형 데이터 `media.js`를 만든다.
+- 모의 SPA: 질문은 `tools/spa.json`, 음성은 `python3 tools/make_spa.py spa1`. 녹음 받아 적기는 `~/.cache/engdrill-venv/bin/python tools/transcribe.py <녹음>`(맥, mlx-whisper).
 - 발음을 바꿔 읽힐 말은 `tools/common.py`의 `SAY`에 넣는다.
 - 바꾼 뒤에는 `sw.js`의 `V`를 올려 캐시를 새로 받게 한다.
 

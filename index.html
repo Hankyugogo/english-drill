@@ -345,7 +345,7 @@ function sayWord(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u
 const M={i:null,want:false};
 async function mainLoad(i){if(M.i===i&&main.src&&main.src!==SILENT)return;M.i=i;const l=B.long[i];
   try{main.src=await src(l.file)}catch(e){M.i=null;return}
-  main.loop=!!S.repeat;meta();renderPlayer()}
+  main.loop=!!S.repeat&&!l.once;meta();renderPlayer()}
 async function mainPlay(i){if(i==null)i=M.i??0;fxStop();session();M.want=true;await mainLoad(i);if(!M.want)return;main.playbackRate=1;session();main.play().catch(()=>{})}
 function mainPause(){M.want=false;main.pause()}
 function mainToggle(){main.paused?mainPlay():mainPause()}
@@ -473,7 +473,7 @@ function buildLong(){
   const back=el('button',{className:'ib',ariaLabel:'15초 뒤로'},ic('back'),el('small',{className:'num',textContent:'15'}));back.onclick=()=>seekBy(-15);
   const fwd=el('button',{className:'ib',ariaLabel:'15초 앞으로'},ic('fwd'),el('small',{className:'num',textContent:'15'}));fwd.onclick=()=>seekBy(15);
   const rep=el('button',{className:'ib tog',id:'rep',ariaLabel:'반복 재생'},ic('rep'));rep.setAttribute('aria-pressed',!!S.repeat);
-  rep.onclick=()=>{S.repeat=!S.repeat;save();main.loop=S.repeat;rep.setAttribute('aria-pressed',S.repeat)};
+  rep.onclick=()=>{S.repeat=!S.repeat;save();main.loop=S.repeat&&!(M.i!=null&&B.long[M.i].once);rep.setAttribute('aria-pressed',S.repeat)};
   const nx=el('button',{className:'ib tog',ariaLabel:'다음 음성'},ic('next'));nx.onclick=()=>nextTrack(1);
   waveEl=el('div',{className:'wave',role:'slider',ariaLabel:'재생 위치'});
   const seek=e=>{if(M.i==null)return;const r=waveEl.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));if(main.duration){main.currentTime=x*main.duration;renderProgress();pos()}};

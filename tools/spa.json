@@ -1,0 +1,24 @@
+{
+  "spa1": {
+    "title": "진단 모의시험 1회",
+    "intro": "진단 모의시험입니다. 실제 시험처럼 처음 듣는 질문이 나옵니다. 신호음이 나면 영어로 답하고, 낮은 신호음이 나면 멈춥니다. 못 알아들었으면 못 알아들었다고 영어로 말하세요. 틀려도 되니 끝까지 말하세요.",
+    "steps": [
+      {"say": "Hello. Please have a seat. I'm going to ask you some questions. Let's begin."},
+      {"q": "First, could you tell me your name and what you do for work?", "sec": 25, "part": 1},
+      {"q": "What do you usually do on weekends?", "sec": 25, "part": 1},
+      {"q": "What kind of food do you like, and why?", "sec": 25, "part": 1},
+      {"say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it. I will read it twice."},
+      {"passage": "Mr. Kim is a manager at a car parts company. Last month, an important delivery was two days late, because a supplier did not send the parts on time. The customer was upset and asked for a discount. Mr. Kim visited the customer in person and apologized. He also found a second supplier, so it would not happen again. In the end, the customer decided to keep working with his company."},
+      {"say": "I'll read it one more time."},
+      {"passage": "@prev"},
+      {"q": "Now, please summarize the story.", "sec": 45, "part": 2},
+      {"q": "If you were Mr. Kim, would you give the customer a discount? Why, or why not?", "sec": 40, "part": 2},
+      {"q": "Some people like working from home. Others like working at the office. Which do you prefer, and why?", "sec": 40, "part": 3},
+      {"q": "What do you think about people who are often late for meetings?", "sec": 40, "part": 3},
+      {"q": "Imagine you ordered food at a restaurant, but the wrong dish arrived. What would you do?", "sec": 40, "part": 4},
+      {"q": "Finally, please describe the place where you work now. What can you see around you?", "sec": 40, "part": 5},
+      {"say": "That's the end of the test. Thank you for your time."}
+    ],
+    "outro": "끝났습니다. 녹음을 멈추세요."
+  }
+}
