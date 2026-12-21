@@ -6,18 +6,19 @@
 3. media.js  (카드 파일의 문장 구간, 긴 음성의 파형 막대 높이, 길이)
 
 이미 있는 문장 파일은 건너뛴다(--force면 다시 만든다). 카드 파일과 media.js는 매번 다시 만든다.
+긴 음성(드릴·모의 면접)은 tools/make_long.py가 만든다. 그쪽을 먼저 돌린다.
 실행: python3 tools/make_audio.py  (앱 폴더에서)"""
 import json, subprocess, sys, os, tempfile, wave
 import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+from common import spoken, bundles
 
-SAY = {'Min Gue': 'Min Gyoo', 'DL E&C': 'D L, E and C', 'Wonju': 'Wonjoo', 'Daelim': 'Deh-lim'}
 SR = 22050
 GAP_Q = 0.9   # 질문 뒤 쉼(초)
 GAP_A = 0.6   # 답 문장 사이 쉼(초)
 BARS = 48     # 긴 음성 파형 막대 수
 
-data = json.loads(subprocess.run(['node', '-e', 'global.window={};require("./bundles.js");console.log(JSON.stringify(window.BUNDLES))'],
-                                 capture_output=True, text=True, check=True).stdout)
+data = bundles()
 force = '--force' in sys.argv
 
 
@@ -66,8 +67,7 @@ with tempfile.TemporaryDirectory() as t:
     for s, voice, rate in jobs:
         out = f"audio/{s['id']}.m4a"
         if os.path.exists(out) and not force: continue
-        text = s['en']
-        for a, b in SAY.items(): text = text.replace(a, b)
+        text = spoken(s['en'])
         aiff = f'{t}/x.aiff'
         subprocess.run(['say', '-v', voice, '-r', str(rate), '-o', aiff, text], check=True)
         subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '64000', aiff, out], check=True)

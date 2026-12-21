@@ -73,7 +73,8 @@ h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.02em;margin:
 .card-h{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 4px 0 20px;font-size:13px;color:var(--mute)}
 .line{position:relative;display:flex;align-items:flex-start;gap:4px;padding:12px 4px 12px 20px;transition:background-color .2s var(--ease)}
 .line::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 2px 2px 0;background:var(--acc);opacity:0;transition:opacity .2s var(--ease)}
-.line+.line{border-top:1px solid var(--line)}
+.line+.line,.more+.line{border-top:1px solid var(--line)}
+.more{font-size:12px;color:var(--mute);padding:8px 20px;border-top:1px solid var(--line);background:var(--s2)}
 .line.q{padding-top:0;padding-bottom:16px}
 .line.playing{background:var(--acc-soft)}
 @media(prefers-color-scheme:dark){.line.playing{background:rgba(242,169,59,.09)}}
@@ -404,8 +405,9 @@ function card(head,q,answers,{model,playQ}={}){
   const b=el('button',{className:'ib',ariaLabel:head+' 이어 듣기'},ic('vol'));
   b.onclick=()=>b.classList.contains('on')?fxStop():(q?playCard(playQ||q,{btn:b}):playClip(answers[0].id,{btn:b}));
   if(q)h.append(b);c.append(h);c._btn=b;
-  if(q)c.append(line(model?Object.assign({},q,{alt:null}):q,true));answers.forEach(a=>c.append(line(a)));return c}
-function buildRead(){const r=$('#read');r.append(card('막힐 때',null,[B.rescue]));B.items.forEach((it,n)=>r.append(card('질문 '+(n+1),it.q,it.a)))}
+  if(q)c.append(line(model?Object.assign({},q,{alt:null}):q,true));
+  let more=false;answers.forEach((a,i)=>{if(a.x&&!more&&i>0&&!answers[i-1].x){more=true;c.append(el('div',{className:'more',textContent:'이어서 말하기'}))}c.append(line(a))});return c}
+function buildRead(){const r=$('#read');r.append(card('막힐 때',null,[B.rescue]));B.items.forEach((it,n)=>r.append(card('질문 '+(n+1)+(it.tag?' · '+it.tag:''),it.q,it.a)))}
 function setView(ko){$('#vEn').setAttribute('aria-pressed',!ko);$('#vKo').setAttribute('aria-pressed',ko);
   $('#read').classList.toggle('ko-only',ko);$$('#read .line.shown').forEach(l=>l.classList.remove('shown'))}
 $('#vEn').onclick=()=>setView(false);$('#vKo').onclick=()=>setView(true);
@@ -421,7 +423,7 @@ function talkIntro(){fxStop();T=null;
     el('ol',{className:'steps'},
       el('li',{},el('span',{className:'n num',textContent:'01'}),el('div',{},`질문 ${B.items.length}개가 순서를 바꿔 나옵니다`,el('small',{textContent:'묻는 말도 가끔 바뀝니다'}))),
       el('li',{},el('span',{className:'n num',textContent:'02'}),el('div',{},'질문이 끝나면 3초를 셉니다',el('small',{textContent:'화면을 보지 말고 소리 내어 답하세요'}))),
-      el('li',{},el('span',{className:'n num',textContent:'03'}),el('div',{},'두 문장 이상 말했으면 "말했다"',el('small',{lang:'en',textContent:'막히면 Let me think for a second.부터'})))),
+      el('li',{},el('span',{className:'n num',textContent:'03'}),el('div',{},'세 문장 이상 말했으면 "말했다"',el('small',{lang:'en',textContent:'막히면 Let me think for a second.부터'})))),
     el('div',{className:'choices',style:'margin-top:0'},go)),
     ...(lt?[el('p',{className:'last num',textContent:`지난번 ${md(lt.d)} ${lt.t} · ${lt.pass}/${lt.total}`})]:[]))}
 function talkStart(){const o=B.items.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
@@ -456,7 +458,7 @@ function talkModel(it,q,ok){
   const m=MEDIA[`audio/${it.q.id}-all.m4a`];
   if(m)fxPlay(`audio/${it.q.id}-all.m4a`,m.segs,{btn:c._btn,from:Math.max(0,m.segs[1][1]-.1)});
   else playClip(it.a[0].id,{btn:c._btn})}
-function talkEnd(){const pass=T.res.filter(r=>r.ok).length,stuck=T.res.filter(r=>!r.ok).map(r=>'질문 '+r.q.split('-q')[1]);
+function talkEnd(){const pass=T.res.filter(r=>r.ok).length,stuck=T.res.filter(r=>!r.ok).map(r=>'질문 '+r.q.split('-q')[1]).sort();
   S.tests.push({d:day(),t:new Date().toTimeString().slice(0,5),b:B.id,pass,total:T.res.length,stuck});save();
   const again=el('button',{className:'btn pri',textContent:'다시 하기'});again.onclick=talkStart;
   $('#talk').replaceChildren(el('div',{className:'stage'},el('div',{className:'step',textContent:'결과'}),
