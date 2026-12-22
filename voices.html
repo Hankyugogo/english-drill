@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>음성 고르기</title>
+<style>
+:root{--bg:#f5f7fa;--s1:#fff;--s2:#eceff4;--line:rgba(17,24,39,.08);--ink:#111827;--sub:#4b5565;--mute:#6b7487;--acc:#f2a93b;--accink:#1a1206;--acc-t:#9a5800;--acc-soft:rgba(242,169,59,.16);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d14;--s1:#11141c;--s2:#1a1e28;--line:rgba(238,240,245,.08);--ink:#eef0f5;--sub:#a3a9b8;--mute:#7a8296;--acc-t:#f2a93b;--acc-soft:rgba(242,169,59,.13);color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px 20px calc(40px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;-webkit-font-smoothing:antialiased}
+.ctx{font-size:13px;color:var(--mute)}
+h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:4px 0 12px}
+p{font-size:15px;line-height:1.6;color:var(--sub)}
+p.say{margin-top:8px;font-size:14px;color:var(--mute)}
+h2{font-size:15px;font-weight:600;margin:32px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.grid.now{grid-template-columns:repeat(3,1fr)}
+.lab{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:4px}
+button{font:inherit;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--s1);border:0;outline:1px solid var(--line);outline-offset:-1px;border-radius:12px;height:48px;cursor:pointer;transition:background-color .16s,color .16s;-webkit-tap-highlight-color:transparent}
+button.on{background:var(--acc);color:var(--accink);outline-color:transparent}
+button.heard:not(.on){color:var(--mute)}
+.pick{margin-top:32px;padding:16px;border-radius:16px;background:var(--s1);outline:1px solid var(--line);outline-offset:-1px;font-size:15px;line-height:1.6;color:var(--sub)}
+.pick b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="ctx">영어 드릴</div>
+<h1>음성 고르기</h1>
+<p>번호를 누르면 같은 문장을 그 목소리로 읽습니다. 마음에 드는 번호 셋을 알려 주세요.</p>
+
+<h2>지금 쓰는 음성</h2>
+<div class="grid now" id="now"></div>
+
+<h2>영어</h2>
+<p class="say" lang="en">Sorry, could you say that again? Could you speak a little more slowly, please?</p>
+<div class="grid" id="en"></div>
+
+<h2>한국어 안내</h2>
+<p class="say">못 들었을 때. 한국어 뒤에 신호음이 나면 혼자 영어로 말하세요.</p>
+<div class="grid" id="ko"></div>
+
+<div class="pick">이렇게 알려 주시면 됩니다.<br><b>내 답 F2, 면접관 M1, 한국어 F5</b></div>
+
+<script>
+const a=new Audio();let cur=null;
+const stop=()=>{a.pause();if(cur)cur.classList.remove('on');cur=null};
+a.onended=stop;
+function btn(label,file){const b=document.createElement('button');b.textContent=label;
+  b.onclick=()=>{if(cur===b){stop();return}stop();cur=b;b.classList.add('on','heard');a.src='voices/'+file+'.m4a';a.play().catch(stop)};return b}
+function lab(t){const d=document.createElement('div');d.className='lab';d.textContent=t;return d}
+const V=['1','2','3','4','5'];
+document.querySelector('#now').append(btn('내 답','now-answer'),btn('면접관','now-asker'),btn('한국어','now-ko'));
+for(const l of ['en','ko']){const g=document.querySelector('#'+l);
+  g.append(lab('여성'),...V.map(n=>btn('F'+n,l+'-F'+n)),lab('남성'),...V.map(n=>btn('M'+n,l+'-M'+n)))}
+</script>
+</body>
+</html>
