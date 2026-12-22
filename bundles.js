@@ -2,13 +2,14 @@
 // alt: 같은 질문을 다르게 묻는 말(말하기 점검에서 섞어 나온다).
 // long의 once: 반복 재생하지 않는 음성(모의시험).
 // x: 1이면 보강 문장(기본 문장 뒤에 이어 말한다). tag: 질문 카드 머리에 붙는 말.
+// unit: 카드 단위 이름(없으면 "질문"). said: 말하기 점검 안내 셋째 줄. askKo·mockKo·mockSec·fixed·after는 tools/make_long.py 참고.
 // w: 누를 수 있는 단어 덩어리 [표시 글자, 뜻]. 덩어리를 이으면 en과 같아야 한다.
 // PLAN: 2월 면접까지 7묶음 노선(261222_영어면접-드릴-계획_r2.md). 시작일이 바뀌면 여기만 고친다.
 window.PLAN = {
   goal: "2월 면접",
   stops: [
     { id: "b1", name: "자기소개·경력", from: "2026-12-20" },
-    { id: "b2", name: "막힐 때 표현", from: "2026-12-27" },
+    { id: "b2", name: "막힐 때 표현", from: "2026-12-23" },
     { id: "b3", name: "일상 질문", from: "2027-01-03" },
     { id: "b4", name: "듣고 요약", from: "2027-01-10" },
     { id: "b5", name: "의견", from: "2027-01-17" },
@@ -143,6 +144,151 @@ window.BUNDLES = [
             w: [["We also had", "~도 있었습니다"], ["local complaints", "지역 민원 (complaint = 불만, 민원)"], ["in early 2022.", "2022년 초에 (twenty twenty-two)"]] },
           { id: "b1-q7-3", x: 1, en: "During that time, I handled the permit and contract talks.", ko: "그 기간에 저는 인허가와 도급계약 협의를 맡았습니다.",
             w: [["During that time,", "그 기간 동안"], ["I handled", "맡아 처리했습니다 (handle = 다루다)"], ["the permit and contract talks.", "인허가와 계약 협의 (talks = 협의)"]] }
+        ]
+      }
+    ]
+  },
+  {
+    id: "b2",
+    title: "2묶음 · 막힐 때 표현",
+    started: "2026-12-23",
+    test: "2026-12-26",
+    unit: "상황",
+    said: "익힌 말이 바로 나왔으면 \"말했다\"",
+    askKo: "이제 면접관 말을 듣고, 방금 익힌 말로 답하세요.",
+    mockKo: "모의 면접입니다. 면접관 말이 끝나고 신호음이 나면, 익힌 말로 답하세요. 답하고 나면 면접관이 이어서 말합니다.",
+    mockSec: 12,
+    fixed: true,
+    long: [
+      { file: "audio/b2-drill.m4a", title: "막힐 때 드릴", note: "상황 9개, 문장 21개. 따라 하기, 혼자 말하기, 듣고 답하기" },
+      { file: "audio/b2-mine.m4a", title: "내가 할 말", note: "면접관 말과 내 말 전체. 천천히 한 번, 보통 속도로 한 번" },
+      { file: "audio/b2-mock.m4a", title: "모의 면접", note: "면접관 말 뒤 12초 동안 답하기. 두 바퀴" },
+      { file: "audio/spa1.m4a", title: "진단 모의시험", note: "처음 듣는 질문 9개. 녹음하면서 한 번만", once: true }
+    ],
+    items: [
+      {
+        tag: "첫 인사",
+        q: { id: "b2-q1", en: "How are you today?", ko: "오늘 기분이 어떠세요?", after: "Good. Let's begin.",
+          w: [["How are you", "어떻게 지내세요"], ["today?", "오늘"]],
+          alt: [{ id: "b2-q1-alt1", en: "How's it going?", ko: "어떻게 지내세요?", after: "Good. Let's begin.", w: [["How's it going?", "어떻게 지내세요 (How are you와 같은 인사)"]] }] },
+        a: [
+          { id: "b2-q1-1", en: "I'm good, thank you.", ko: "잘 지냅니다, 감사합니다.",
+            w: [["I'm good,", "잘 지냅니다"], ["thank you.", "감사합니다"]] },
+          { id: "b2-q1-2", en: "I'm a little nervous, but I'm okay.", ko: "조금 긴장했지만 괜찮습니다.",
+            w: [["I'm", "저는 ~합니다"], ["a little nervous,", "조금 긴장한 (nervous = 긴장한)"], ["but", "하지만"], ["I'm okay.", "괜찮습니다"]] }
+        ]
+      },
+      {
+        tag: "못 들었을 때",
+        q: { id: "b2-q2", en: "What would you say has changed the most in your industry over the last ten years?", ko: "지난 10년 동안 업계에서 가장 많이 바뀐 것이 무엇이라고 보시나요?",
+          after: "Sure. What has changed the most in your industry?",
+          w: [["What would you say", "무엇이라고 보시나요"], ["has changed the most", "가장 많이 바뀌었다"], ["in your industry", "당신의 업계에서 (industry = 업계, 산업)"], ["over the last ten years?", "지난 10년 동안"]],
+          alt: [{ id: "b2-q2-alt1", en: "How do you usually deal with stress when things get really busy at work?", ko: "일이 아주 바쁠 때 스트레스를 보통 어떻게 다루시나요?",
+            after: "Sure. How do you deal with stress at work?",
+            w: [["How do you usually", "보통 어떻게"], ["deal with stress", "스트레스를 다루다 (deal with = 다루다)"], ["when things get really busy", "일이 아주 바빠질 때"], ["at work?", "직장에서"]] }] },
+        a: [
+          { id: "b2-q2-1", en: "Sorry, could you say that again?", ko: "죄송하지만 다시 한 번 말씀해 주시겠어요?",
+            w: [["Sorry,", "죄송합니다"], ["could you", "~해 주시겠어요?"], ["say that", "그것을 말하다"], ["again?", "다시"]] },
+          { id: "b2-q2-2", en: "Could you speak a little more slowly, please?", ko: "조금만 더 천천히 말씀해 주시겠어요?",
+            w: [["Could you", "~해 주시겠어요?"], ["speak", "말하다"], ["a little more slowly,", "조금 더 천천히 (slowly = 천천히)"], ["please?", "부탁합니다"]] }
+        ]
+      },
+      {
+        tag: "질문을 이해 못 했을 때",
+        q: { id: "b2-q3", en: "What do you do to unwind after work?", ko: "퇴근 뒤에 긴장을 풀려고 무엇을 하시나요?",
+          after: "Sure. How do you relax after work?",
+          w: [["What do you do", "무엇을 하나요"], ["to unwind", "긴장을 풀려고 (unwind = 긴장을 풀다, 쉬다)"], ["after work?", "퇴근 뒤에"]],
+          alt: [{ id: "b2-q3-alt1", en: "Are you more of an introvert or an extrovert?", ko: "내향적인 편인가요, 외향적인 편인가요?",
+            after: "Sure. Do you like being alone, or being with people?",
+            w: [["Are you more of", "~에 더 가까운가요"], ["an introvert", "내향적인 사람"], ["or an extrovert?", "아니면 외향적인 사람"]] }] },
+        a: [
+          { id: "b2-q3-1", en: "Sorry, I didn't understand the question.", ko: "죄송하지만 질문을 이해하지 못했습니다.",
+            w: [["Sorry,", "죄송합니다"], ["I didn't understand", "이해하지 못했습니다 (understand = 이해하다)"], ["the question.", "질문을"]] },
+          { id: "b2-q3-2", en: "Could you say it in a different way?", ko: "다른 말로 해 주시겠어요?",
+            w: [["Could you", "~해 주시겠어요?"], ["say it", "그것을 말하다"], ["in a different way?", "다른 방식으로 (different = 다른)"]] },
+          { id: "b2-q3-3", en: "What does \"unwind\" mean?", ko: "\"unwind\"가 무슨 뜻인가요?",
+            w: [["What does", "무엇을 ~하나요"], ["\"unwind\"", "모르는 단어를 이 자리에 넣는다"], ["mean?", "뜻하다"]] }
+        ]
+      },
+      {
+        tag: "질문을 확인할 때",
+        q: { id: "b2-q4", en: "How do you get along with the people you work with?", ko: "함께 일하는 사람들과 어떻게 지내시나요?", after: "Yes, that's right.",
+          w: [["How do you", "어떻게 ~하나요"], ["get along with", "~와 잘 지내다"], ["the people", "사람들"], ["you work with?", "당신이 함께 일하는"]],
+          alt: [{ id: "b2-q4-alt1", en: "What are the people on your team like?", ko: "팀 사람들은 어떤가요?", after: "Yes, that's right.",
+            w: [["What are", "어떤가요 (What is ~ like? = ~는 어떤가요)"], ["the people on your team", "당신 팀 사람들"], ["like?", "~와 같은"]] }] },
+        a: [
+          { id: "b2-q4-1", en: "Let me make sure I understand.", ko: "제가 맞게 이해했는지 확인하겠습니다.",
+            w: [["Let me", "제가 ~할게요"], ["make sure", "확실히 하다"], ["I understand.", "제가 이해한 것을"]] },
+          { id: "b2-q4-2", en: "You're asking about my coworkers, right?", ko: "제 동료를 물으시는 거죠?",
+            w: [["You're asking about", "~을 묻고 계시죠 (ask about = ~을 묻다)"], ["my coworkers,", "제 동료 (이 자리를 바꿔 쓴다)"], ["right?", "맞죠?"]] }
+        ]
+      },
+      {
+        tag: "생각할 시간이 필요할 때",
+        q: { id: "b2-q5", en: "If you could live in any country, where would you live?", ko: "어느 나라에서든 살 수 있다면 어디에서 살겠어요?", after: "Of course. No rush.",
+          w: [["If you could live", "살 수 있다면"], ["in any country,", "어느 나라에서든"], ["where would you live?", "어디에서 살겠어요"]],
+          alt: [{ id: "b2-q5-alt1", en: "What would you do if you won the lottery?", ko: "복권에 당첨되면 무엇을 하겠어요?", after: "Of course. No rush.",
+            w: [["What would you do", "무엇을 하겠어요"], ["if you won", "당첨된다면 (win의 과거)"], ["the lottery?", "복권"]] }] },
+        a: [
+          { id: "b2-q5-1", en: "Let me think for a second.", ko: "잠깐 생각해 보겠습니다.",
+            w: [["Let me", "제가 ~할게요 (let = ~하게 두다)"], ["think", "생각하다"], ["for a second.", "잠깐 (second = 초)"]] },
+          { id: "b2-q5-2", en: "That's a difficult question.", ko: "어려운 질문이네요.",
+            w: [["That's", "그것은 ~입니다"], ["a difficult question.", "어려운 질문 (difficult = 어려운)"]] },
+          { id: "b2-q5-3", en: "I've never thought about it before.", ko: "전에는 생각해 본 적이 없습니다.",
+            w: [["I've never", "한 번도 ~한 적이 없습니다 (I have의 줄임)"], ["thought about it", "그것을 생각해 본 (think의 과거분사)"], ["before.", "전에"]] }
+        ]
+      },
+      {
+        tag: "말하다가 막혔을 때",
+        q: { id: "b2-q6", en: "Take your time.", ko: "천천히 하세요.", after: "No problem.",
+          w: [["Take your time.", "천천히 하세요 (시간을 충분히 쓰세요)"]],
+          alt: [{ id: "b2-q6-alt1", en: "It's okay. Go ahead.", ko: "괜찮습니다. 계속하세요.", after: "No problem.",
+            w: [["It's okay.", "괜찮습니다"], ["Go ahead.", "계속하세요"]] }] },
+        a: [
+          { id: "b2-q6-1", en: "Sorry, let me say that again.", ko: "죄송합니다, 다시 말하겠습니다.",
+            w: [["Sorry,", "죄송합니다"], ["let me", "제가 ~할게요"], ["say that again.", "그것을 다시 말하다"]] },
+          { id: "b2-q6-2", en: "I don't know the word in English.", ko: "영어로 그 단어를 모르겠습니다.",
+            w: [["I don't know", "모릅니다"], ["the word", "그 단어를"], ["in English.", "영어로"]] },
+          { id: "b2-q6-3", en: "Let me explain it in a simple way.", ko: "쉽게 풀어서 말하겠습니다.",
+            w: [["Let me", "제가 ~할게요"], ["explain it", "그것을 설명하다"], ["in a simple way.", "쉬운 방식으로 (simple = 단순한)"]] }
+        ]
+      },
+      {
+        tag: "잘 모르는 주제일 때",
+        q: { id: "b2-q7", en: "What do you think about space travel?", ko: "우주여행을 어떻게 생각하시나요?", after: "That's fine. Go ahead.",
+          w: [["What do you think", "어떻게 생각하시나요"], ["about space travel?", "우주여행에 대해 (space = 우주)"]],
+          alt: [{ id: "b2-q7-alt1", en: "What do you think about modern art?", ko: "현대 미술을 어떻게 생각하시나요?", after: "That's fine. Go ahead.",
+            w: [["What do you think", "어떻게 생각하시나요"], ["about modern art?", "현대 미술에 대해"]] }] },
+        a: [
+          { id: "b2-q7-1", en: "I don't know much about that.", ko: "그것은 잘 모릅니다.",
+            w: [["I don't know", "모릅니다"], ["much", "많이"], ["about that.", "그것에 대해"]] },
+          { id: "b2-q7-2", en: "But I'll try to answer.", ko: "하지만 답해 보겠습니다.",
+            w: [["But", "하지만"], ["I'll try", "해 보겠습니다 (I will의 줄임)"], ["to answer.", "답하는 것을"]] }
+        ]
+      },
+      {
+        tag: "답을 끝낼 때",
+        q: { id: "b2-q8", en: "Is there anything else you'd like to add?", ko: "더 하실 말씀이 있나요?", after: "All right.",
+          w: [["Is there", "~이 있나요"], ["anything else", "다른 것, 더 할 말"], ["you'd like to add?", "덧붙이고 싶은 (add = 더하다)"]],
+          alt: [{ id: "b2-q8-alt1", en: "Anything else?", ko: "더 있나요?", after: "All right.", w: [["Anything else?", "더 있나요?"]] }] },
+        a: [
+          { id: "b2-q8-1", en: "No, that's all.", ko: "아니요, 이상입니다.",
+            w: [["No,", "아니요"], ["that's all.", "그게 전부입니다"]] },
+          { id: "b2-q8-2", en: "That's all I wanted to say.", ko: "드리고 싶은 말은 그게 전부입니다.",
+            w: [["That's all", "그게 전부입니다"], ["I wanted to say.", "제가 말하고 싶었던"]] }
+        ]
+      },
+      {
+        tag: "끝인사",
+        q: { id: "b2-q9", en: "That's the end of the test. Thank you.", ko: "시험은 여기까지입니다. 감사합니다.", after: "You too. Goodbye.",
+          w: [["That's the end", "끝입니다"], ["of the test.", "시험의"], ["Thank you.", "감사합니다"]],
+          alt: [{ id: "b2-q9-alt1", en: "We're finished. Thanks for coming in today.", ko: "끝났습니다. 오늘 와 주셔서 감사합니다.", after: "You too. Goodbye.",
+            w: [["We're finished.", "끝났습니다"], ["Thanks for coming in", "와 주셔서 감사합니다"], ["today.", "오늘"]] }] },
+        a: [
+          { id: "b2-q9-1", en: "Thank you for your time.", ko: "시간 내 주셔서 감사합니다.",
+            w: [["Thank you", "감사합니다"], ["for your time.", "시간을 내 주셔서"]] },
+          { id: "b2-q9-2", en: "Have a nice day.", ko: "좋은 하루 보내세요.",
+            w: [["Have", "보내세요"], ["a nice day.", "좋은 하루"]] }
         ]
       }
     ]

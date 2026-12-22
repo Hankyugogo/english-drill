@@ -5,6 +5,10 @@
   <id>-mine.m4a    질문과 답 전체. 천천히 한 번, 보통 속도로 한 번.
   <id>-mock.m4a    모의 면접. 질문 → 신호음 → 30초 침묵. 두 바퀴(둘째는 다르게 묻고 순서를 섞는다).
 
+묶음에 둘 수 있는 값: unit("상황"이면 드릴에서 번호 뒤에 tag를 읽어 준다), askKo(드릴의 답하기 안내),
+mockSec(모의 면접 답 시간), mockKo(모의 면접 안내), fixed(둘째 바퀴도 순서를 섞지 않고 맺음말을 뺀다).
+질문이나 alt의 after는 모의 면접에서 답 시간 뒤에 면접관이 하는 말이다(되물으면 다시 말해 주는 흐름).
+
 실행: python3 tools/make_long.py [묶음 id]   (앱 폴더에서. id가 없으면 마지막 묶음)
 그다음 python3 tools/make_audio.py 로 media.js(파형·길이)를 다시 만든다."""
 import array, math, os, random, subprocess, sys, tempfile, wave
@@ -13,11 +17,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import spoken, bundles
 
 R = 22050
-ANSWER_SEC = 30
 data = bundles()
 B = next((b for b in data if b['id'] == sys.argv[1]), None) if len(sys.argv) > 1 else data[-1]
 assert B, '묶음 id 없음'
 bid = B['id']
+ANSWER_SEC = B.get('mockSec', 30)
 T = tempfile.mkdtemp()
 cache = {}
 
@@ -61,16 +65,16 @@ class Track:
 ln = lambda k: len(cache[k]) / R
 items = B['items']
 boost = any(a.get('x') for it in items for a in it['a'])
-RESCUE = B['rescue']['en']
 
 # ---------- 드릴 ----------
 def drill():
     ko = dict(intro='영어 말하기 드릴입니다. 화면은 보지 않아도 됩니다. 영어가 나오면 바로 소리 내어 따라 하세요. 한국어 뒤에 신호음이 나면 혼자 영어로 말하세요.',
               boost='보강 드릴입니다. 아는 문장 뒤에 이어 붙일 새 문장을 익힙니다.',
-              ask='이제 질문을 듣고, 아는 문장부터 끝까지 이어서 답하세요.', end='끝났습니다.')
+              ask=B.get('askKo', '이제 질문을 듣고, 아는 문장부터 끝까지 이어서 답하세요.'), end='끝났습니다.')
+    head = lambda n, it: K(f"{n}번. {it['tag']}.") if B.get('unit') else K(f'질문 {n}번.')
     keys = [K(v) for v in ko.values()]
     for n, it in enumerate(items, 1):
-        keys += [K(f'질문 {n}번.'), Q(it['q']['en'])]
+        keys += [head(n, it), Q(it['q']['en'])]
         for a in it['a']: keys += [K(a['ko']), A(a['en'])]
     need(keys)
     t = Track(); t.mark('안내'); t.add(K(ko['intro']), 1)
@@ -78,7 +82,7 @@ def drill():
     for n, it in enumerate(items, 1):
         new = [a for a in it['a'] if a.get('x')] if boost else it['a']
         if not new: continue
-        t.mark(f"질문 {n}: {it['q']['en']}"); t.add(K(f'질문 {n}번.')); t.add(Q(it['q']['en']), 1)
+        t.mark(f"{n}: {it['q']['en']}"); t.add(head(n, it)); t.add(Q(it['q']['en']), 1)
         for a in new:
             E = A(a['en']); t.add(K(a['ko']))
             for _ in range(2): t.add(E, ln(E) * 1.4 + 1)
@@ -111,27 +115,32 @@ def mine():
 
 # ---------- 모의 면접 ----------
 def mock():
-    ko = dict(intro=f'모의 면접입니다. 질문이 끝나고 신호음이 나면 {ANSWER_SEC}초 동안 영어로 답하세요. 낮은 신호음이 나면 답을 마칩니다. 막히면, Let me think for a second, 부터 말하세요.',
+    ko = dict(intro=B.get('mockKo') or f'모의 면접입니다. 질문이 끝나고 신호음이 나면 {ANSWER_SEC}초 동안 영어로 답하세요. 낮은 신호음이 나면 답을 마칩니다. 막히면, Let me think for a second, 부터 말하세요.',
               second='두 번째 바퀴입니다. 묻는 말과 순서가 바뀝니다.', end='모의 면접이 끝났습니다.')
     hello, bye = Q("Hello. Thank you for coming today. Let's get started."), Q("That's all for today. Thank you for your time.")
     acks = [Q(x) for x in ('Okay.', 'I see.', 'Thank you.', 'All right.')]
     # 첫 바퀴는 실제 흐름대로: 꼬리 질문(tag)은 앞 질문 바로 뒤에 온다.
     by = {it['q']['id']: it for it in items}
     order1 = [by[f'{bid}-q{n}'] for n in (1, 5, 6, 2, 3, 4, 7)] if bid == 'b1' else items
-    rnd = random.Random(bid); order2 = items[:]; rnd.shuffle(order2)
-    alt = lambda it: (it['q'].get('alt') or [it['q']])[0]['en']
-    keys = [K(v) for v in ko.values()] + [hello, bye] + acks
+    rnd = random.Random(bid); order2 = items[:]
+    if not B.get('fixed'): rnd.shuffle(order2)
+    altq = lambda it: (it['q'].get('alt') or [it['q']])[0]
+    alt = lambda it: altq(it)['en']
+    afters = [x['after'] for it in items for x in (it['q'], altq(it)) if x.get('after')]
+    keys = [K(v) for v in ko.values()] + [hello, bye] + acks + [Q(x) for x in afters]
     keys += [Q(it['q']['en']) for it in items] + [Q(alt(it)) for it in items]
     need(keys)
     t = Track(); t.mark('안내'); t.add(K(ko['intro']), 1.2)
-    for r, (order, text) in enumerate(((order1, lambda it: it['q']['en']), (order2, alt))):
+    for r, (order, text, src) in enumerate(((order1, lambda it: it['q']['en'], lambda it: it['q']), (order2, alt, altq))):
         t.mark(f'{r + 1}바퀴')
         if r: t.add(K(ko['second']), 1.2)
         t.add(hello, 1.2)
         for i, it in enumerate(order):
             t.add(Q(text(it)), .4); t.beep(); t.sil(ANSWER_SEC); t.beep(440); t.sil(.6)
-            t.add(acks[(i + r) % len(acks)], .9)
-        t.add(bye, 1.5)
+            aft = src(it).get('after')
+            t.add(Q(aft) if aft else acks[(i + r) % len(acks)], .9)
+        if not B.get('fixed'): t.add(bye, 1.5)
+        else: t.sil(1.5)
     t.add(K(ko['end']), 1)
     t.write(f'audio/{bid}-mock.m4a')
 

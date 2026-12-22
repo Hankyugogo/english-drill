@@ -60,6 +60,8 @@ h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.02em;margin:
 .rail i.goal{width:10px;height:10px;border-radius:3px;background:var(--ink);box-shadow:none}
 .rlab{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--mute)}
 .rlab b{font-weight:500;color:var(--ink)}
+.seg.bsw{display:flex;margin-top:16px}.seg.bsw button{flex:1;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.tap[role=button]{cursor:pointer}.st.tap[role=button] .rs{color:var(--acc-t)}
 
 /* 문장 탭 */
 .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
@@ -292,7 +294,7 @@ const ic=(k,lab)=>{const t=document.createElementNS('http://www.w3.org/2000/svg'
 const solid=k=>{const t=document.createElementNS('http://www.w3.org/2000/svg','svg');t.setAttribute('viewBox','0 0 24 24');t.setAttribute('fill','currentColor');t.setAttribute('aria-hidden','true');
   t.innerHTML=k==='play'?'<path d="M7.5 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2a1 1 0 0 0-1.5.86z"/>':'<rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/>';return t};
 
-const B=window.BUNDLES[window.BUNDLES.length-1],PLAN=window.PLAN,MEDIA=window.MEDIA||{};
+const ALL=window.BUNDLES,PLAN=window.PLAN,MEDIA=window.MEDIA||{};
 const day=(d=new Date())=>d.toLocaleDateString('sv');
 const md=s=>`${+s.slice(5,7)}/${+s.slice(8,10)}`;
 const mdK=s=>`${+s.slice(5,7)}월 ${+s.slice(8,10)}일`;
@@ -302,6 +304,10 @@ const mmss=s=>isFinite(s)&&s>0?`${s/60|0}:${String(s%60|0).padStart(2,'0')}`:'0:
 const KEY='engdrill-v1';
 let S={days:{},tests:[],repeat:true};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 보는 묶음: 고른 적이 있으면 그것, 새 묶음이 생기면 새 묶음부터.
+if(S.seen!==ALL[ALL.length-1].id){S.seen=S.cur=ALL[ALL.length-1].id;save()}
+const B=ALL.find(b=>b.id===S.cur)||ALL[ALL.length-1],U=B.unit||'질문';
+const pickBundle=id=>{if(id===B.id)return;S.cur=id;save();location.reload()};
 const [bn,bt]=B.title.split(' · ');
 const stopIdx=PLAN.stops.findIndex(s=>s.id===B.id);
 
@@ -367,7 +373,7 @@ main.addEventListener('timeupdate',()=>{renderProgress();const n=Date.now();if(n
 main.addEventListener('ended',()=>{M.want=false;renderPlayer()});
 
 // ---------- 머리 ----------
-const TITLES={read:[`${bn} · ${PLAN.stops.length}개 중 ${stopIdx+1}번째`,bt],talk:[`${bn} · 질문 ${B.items.length}개`,'말하기 점검'],long:[`${bn} · 운전 중에도`,'출퇴근 듣기'],log:[`${mdK(B.started)} 시작`,'기록']};
+const TITLES={read:[`${bn} · ${PLAN.stops.length}개 중 ${stopIdx+1}번째`,bt],talk:[`${bn} · ${U} ${B.items.length}개`,'말하기 점검'],long:[`${bn} · 운전 중에도`,'출퇴근 듣기'],log:[`${mdK(B.started)} 시작`,'기록']};
 function header(t){const [c,h]=TITLES[t];$('#ctx').textContent=c;$('#h1').textContent=h;
   const n=daysTo(B.test);$('#dday').replaceChildren(n>0?el('span',{},'점검까지 ',el('b',{textContent:n+'일'})):n===0?el('b',{textContent:'오늘 점검'}):el('span',{textContent:'점검 '+md(B.test)}));
   $('#route').hidden=t!=='read'}
@@ -376,7 +382,8 @@ function buildRoute(){const st=PLAN.stops,n=st.length,today=day();
   const frac=stopIdx/(n);rail.append(el('span',{className:'run',style:`width:calc(${frac*100}% - ${frac*8}px)`}));
   st.forEach((s,i)=>rail.append(el('i',{className:i<stopIdx?'done':i===stopIdx?'now':''})));
   rail.append(el('i',{className:'goal'}));
-  $('#route').replaceChildren(rail,el('div',{className:'rlab'},el('span',{},el('b',{textContent:`${stopIdx+1} ${st[stopIdx].name}`}),` · ${md(st[stopIdx].from)}부터`),el('span',{textContent:PLAN.goal})))}
+  const sw=ALL.length>1?[el('div',{className:'seg bsw'},...ALL.map(b=>{const i=st.findIndex(x=>x.id===b.id),k=el('button',{textContent:i<0?b.title:`${i+1} ${st[i].name}`});k.setAttribute('aria-pressed',b.id===B.id);k.onclick=()=>pickBundle(b.id);return k}))]:[];
+  $('#route').replaceChildren(rail,el('div',{className:'rlab'},el('span',{},el('b',{textContent:`${stopIdx+1} ${st[stopIdx].name}`}),` · ${md(st[stopIdx].from)}부터`),el('span',{textContent:PLAN.goal})),...sw)}
 
 // ---------- 단어 뜻 ----------
 let selW=null,sheetT;
@@ -407,7 +414,7 @@ function card(head,q,answers,{model,playQ}={}){
   if(q)h.append(b);c.append(h);c._btn=b;
   if(q)c.append(line(model?Object.assign({},q,{alt:null}):q,true));
   let more=false;answers.forEach((a,i)=>{if(a.x&&!more&&i>0&&!answers[i-1].x){more=true;c.append(el('div',{className:'more',textContent:'이어서 말하기'}))}c.append(line(a))});return c}
-function buildRead(){const r=$('#read');r.append(card('막힐 때',null,[B.rescue]));B.items.forEach((it,n)=>r.append(card('질문 '+(n+1)+(it.tag?' · '+it.tag:''),it.q,it.a)))}
+function buildRead(){const r=$('#read');if(B.rescue)r.append(card('막힐 때',null,[B.rescue]));B.items.forEach((it,n)=>r.append(card(U+' '+(n+1)+(it.tag?' · '+it.tag:''),it.q,it.a)))}
 function setView(ko){$('#vEn').setAttribute('aria-pressed',!ko);$('#vKo').setAttribute('aria-pressed',ko);
   $('#read').classList.toggle('ko-only',ko);$$('#read .line.shown').forEach(l=>l.classList.remove('shown'))}
 $('#vEn').onclick=()=>setView(false);$('#vKo').onclick=()=>setView(true);
@@ -421,9 +428,9 @@ function talkIntro(){fxStop();T=null;
   const lt=S.tests.filter(t=>t.b===B.id).pop();
   $('#talk').replaceChildren(el('div',{className:'stage'},
     el('ol',{className:'steps'},
-      el('li',{},el('span',{className:'n num',textContent:'01'}),el('div',{},`질문 ${B.items.length}개가 순서를 바꿔 나옵니다`,el('small',{textContent:'묻는 말도 가끔 바뀝니다'}))),
+      el('li',{},el('span',{className:'n num',textContent:'01'}),el('div',{},`${U} ${B.items.length}개가 순서를 바꿔 나옵니다`,el('small',{textContent:'묻는 말도 가끔 바뀝니다'}))),
       el('li',{},el('span',{className:'n num',textContent:'02'}),el('div',{},'질문이 끝나면 3초를 셉니다',el('small',{textContent:'화면을 보지 말고 소리 내어 답하세요'}))),
-      el('li',{},el('span',{className:'n num',textContent:'03'}),el('div',{},'세 문장 이상 말했으면 "말했다"',el('small',{lang:'en',textContent:'막히면 Let me think for a second.부터'})))),
+      el('li',{},el('span',{className:'n num',textContent:'03'}),el('div',{},B.said||'세 문장 이상 말했으면 "말했다"',el('small',{lang:'en',textContent:'막히면 Let me think for a second.부터'})))),
     el('div',{className:'choices',style:'margin-top:0'},go)),
     ...(lt?[el('p',{className:'last num',textContent:`지난번 ${md(lt.d)} ${lt.t} · ${lt.pass}/${lt.total}`})]:[]))}
 function talkStart(){const o=B.items.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
@@ -451,14 +458,14 @@ function talkQ(){
   ask()}
 function talkModel(it,q,ok){
   const last=T.i===T.o.length-1;
-  const next=el('button',{className:'btn pri',textContent:last?'결과 보기':'다음 질문'});
+  const next=el('button',{className:'btn pri',textContent:last?'결과 보기':'다음 '+U});
   next.onclick=()=>{fxStop();if(last)talkEnd();else{T.i++;talkQ()}};
   const c=card('모범 답',q,it.a,{model:true,playQ:it.q});
   $('#talk').replaceChildren(el('div',{className:'verdict '+(ok?'ok':'no'),textContent:ok?'말했다. 모범 답과 비교해 보세요':'막혔다. 따라 말해 보세요'}),c,el('div',{className:'choices',style:'margin-top:16px'},next));
   const m=MEDIA[`audio/${it.q.id}-all.m4a`];
   if(m)fxPlay(`audio/${it.q.id}-all.m4a`,m.segs,{btn:c._btn,from:Math.max(0,m.segs[1][1]-.1)});
   else playClip(it.a[0].id,{btn:c._btn})}
-function talkEnd(){const pass=T.res.filter(r=>r.ok).length,stuck=T.res.filter(r=>!r.ok).map(r=>'질문 '+r.q.split('-q')[1]).sort();
+function talkEnd(){const pass=T.res.filter(r=>r.ok).length,stuck=T.res.filter(r=>!r.ok).map(r=>U+' '+r.q.split('-q')[1]).sort();
   S.tests.push({d:day(),t:new Date().toTimeString().slice(0,5),b:B.id,pass,total:T.res.length,stuck});save();
   const again=el('button',{className:'btn pri',textContent:'다시 하기'});again.onclick=talkStart;
   $('#talk').replaceChildren(el('div',{className:'stage'},el('div',{className:'step',textContent:'결과'}),
@@ -535,9 +542,10 @@ function buildLog(){
   const st=PLAN.stops,map=el('div',{className:'line-map'});
   st.forEach((s,i)=>{const end=dAfter((st[i+1]||{from:PLAN.mock}).from,-1),best=S.tests.filter(t=>t.b===s.id).sort((a,b)=>b.pass-a.pass)[0];
     const state=today>end?'done':today>=s.from?'now':'';
-    map.append(el('div',{className:'st '+state},el('span',{className:'dot'}),
+    const has=ALL.some(b=>b.id===s.id),row=el('div',{className:'st '+state+(has?' tap':'')},el('span',{className:'dot'}),
       el('div',{className:'nm'},`${i+1} ${s.name}`,el('small',{className:'num',textContent:`${md(s.from)} – ${md(end)}`})),
-      el('div',{className:'rs num',textContent:best?`${best.pass}/${best.total}`:state==='now'?(s.id===B.id?`점검 ${md(B.test)}`:'진행 중'):''})))});
+      el('div',{className:'rs num',textContent:best?`${best.pass}/${best.total}`:s.id===B.id?'보는 중':has?'열기':''}));
+    if(has&&s.id!==B.id){row.setAttribute('role','button');row.onclick=()=>pickBundle(s.id)}map.append(row)});
   map.append(el('div',{className:'st goal'+(today>=PLAN.mock?' now':'')},el('span',{className:'dot'}),
     el('div',{className:'nm'},PLAN.goal,el('small',{className:'num',textContent:`${md(PLAN.mock)}부터 10분 모의 면접`})),el('div',{className:'rs'})));
   $('#log').replaceChildren(
@@ -573,7 +581,7 @@ function tab(t){hideWord();if(t===cur&&t!=='talk'){scrollTo({top:0,behavior:'smo
 
 header('read');buildRoute();buildRead();buildLong();
 // 카드·문장 소리를 미리 받아 둔다(누르자마자 나오게).
-setTimeout(()=>{B.items.forEach(it=>{src(`audio/${it.q.id}-all.m4a`).catch(()=>{});it.a.forEach(a=>src(`audio/${a.id}.m4a`).catch(()=>{}))});src(`audio/${B.rescue.id}.m4a`).catch(()=>{})},800);
+setTimeout(()=>{B.items.forEach(it=>{src(`audio/${it.q.id}-all.m4a`).catch(()=>{});it.a.forEach(a=>src(`audio/${a.id}.m4a`).catch(()=>{}))});if(B.rescue)src(`audio/${B.rescue.id}.m4a`).catch(()=>{})},800);
 // 긴 음성은 캐시에만 받아 둔다(터널에서도 나오게).
 setTimeout(()=>B.long.forEach(l=>fetch(l.file).catch(()=>{})),3000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
