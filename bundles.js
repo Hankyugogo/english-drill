@@ -364,8 +364,8 @@ window.BUNDLES = [
             w: [["In my free time,", "시간이 날 때"], ["I go running.", "달리러 갑니다 (go + ~ing = ~하러 가다)"]] },
           { id: "b3-q4-2", en: "I like it because I feel good after running.", ko: "달리고 나면 기분이 좋아서 좋아합니다.",
             w: [["I like it", "그것을 좋아합니다"], ["because", "~ 때문에"], ["I feel good", "기분이 좋습니다"], ["after running.", "달린 뒤에"]] },
-          { id: "b3-q4-3", en: "For example, I ran for an hour last weekend.", ko: "예를 들면 지난 주말에 한 시간 달렸습니다.",
-            w: [["For example,", "예를 들면 (예를 붙이는 말)"], ["I ran", "달렸습니다 (run의 과거)"], ["for an hour", "한 시간 동안"], ["last weekend.", "지난 주말에"]] }
+          { id: "b3-q4-3", en: "These days, I run about ten kilometers at a time.", ko: "요즘은 한 번에 10킬로미터쯤 달립니다.",
+            w: [["These days,", "요즘은"], ["I run", "달립니다"], ["about ten kilometers", "약 10킬로미터"], ["at a time.", "한 번에"]] }
         ]
       },
       {
@@ -376,8 +376,8 @@ window.BUNDLES = [
         a: [
           { id: "b3-q5-1", en: "Yes, I do.", ko: "네, 합니다.",
             w: [["Yes, I do.", "네, 합니다 (Do you ~?에 그렇다고 답할 때)"]] },
-          { id: "b3-q5-2", en: "I go running a few times a week.", ko: "일주일에 몇 번 달립니다.",
-            w: [["I go running", "달리러 갑니다"], ["a few times", "몇 번"], ["a week.", "일주일에"]] },
+          { id: "b3-q5-2", en: "I'm busy these days, so I only run once or twice a week.", ko: "요즘 바빠서 일주일에 한두 번만 달립니다.",
+            w: [["I'm busy", "바쁩니다"], ["these days,", "요즘"], ["so", "그래서"], ["I only run", "달리기만 합니다 (only = ~만)"], ["once or twice", "한두 번"], ["a week.", "일주일에"]] },
           { id: "b3-q5-3", en: "It helps me relieve stress.", ko: "스트레스를 푸는 데 도움이 됩니다.",
             w: [["It helps me", "그것은 제가 ~하도록 돕습니다"], ["relieve stress.", "스트레스를 풀다 (relieve = 덜다)"]] }
         ]
