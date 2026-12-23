@@ -1,45 +1,35 @@
-"""모의 SPA 음성을 tools/spa.json에서 만든다. 면접관은 보통 속도(외운 문장 드릴보다 빠르다).
+"""모의 SPA 음성을 tools/spa.json에서 만든다. 면접관은 드릴보다 조금 빠르게 말한다. 목소리는 tools/tts.py.
 질문 → 신호음 → 답할 시간 → 낮은 신호음. 지문은 두 번 읽는다.
-실행: python3 tools/make_spa.py spa1   (앱 폴더에서) → audio/spa1.m4a"""
-import array, json, math, os, subprocess, sys, tempfile, wave
+실행: ~/.cache/engdrill-venv/bin/python tools/make_spa.py spa1   (앱 폴더에서) → audio/spa1.m4a"""
+import json, os, re, sys
+import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import spoken
+import tts
+from tts import SR, speak, write_m4a
 
-R = 22050
 sid = sys.argv[1]
 S = json.load(open(os.path.join(os.path.dirname(__file__), 'spa.json')))[sid]
-T = tempfile.mkdtemp(); n = 0
+p = []; marks = []
+pos = lambda: round(sum(len(x) for x in p) / SR, 1)
+sil = lambda s: p.append(tts.sil(s))
 
-
-def tts(voice, rate, text):
-    global n; n += 1; f = f'{T}/{n}.wav'
-    subprocess.run(['say', '-v', voice, '-r', str(rate), '-o', f, f'--data-format=LEI16@{R}', spoken(text)], check=True)
-    w = wave.open(f); d = array.array('h', w.readframes(w.getnframes()))
-    k = [j for j, s in enumerate(d) if abs(s) > 200]; assert k, text
-    return d[max(0, k[0] - 800):k[-1] + 1500]
-
-
-o = array.array('h'); marks = []
-sil = lambda s: o.extend(array.array('h', [0] * int(s * R)))
-def beep(hz):
-    m = int(R * .18)
-    o.extend(array.array('h', [int(5000 * math.sin(2 * math.pi * hz * i / R) * min(1, i / 400, (m - i) / 400)) for i in range(m)]))
-
-o.extend(tts('Yuna', 180, S['intro'])); sil(1.5)
+p.append(speak('K', S['intro'], 1.05)); sil(1.5)
 prev = None; qn = 0
 for st in S['steps']:
-    if 'say' in st: o.extend(tts('Daniel', 180, st['say'])); sil(1.0)
+    if 'say' in st: p.append(speak('Q', st['say'], 1.1)); sil(1.0)
     elif 'passage' in st:
-        p = prev if st['passage'] == '@prev' else st['passage']; prev = p
-        o.extend(tts('Daniel', 172, p)); sil(1.5)
+        txt = prev if st['passage'] == '@prev' else st['passage']; prev = txt
+        # 지문은 문장마다 따로 읽어 대조한다(긴 글을 한 번에 읽히면 틀린 곳을 못 잡는다).
+        for s in re.split(r'(?<=[.!?])\s+', txt.replace('Mr. ', 'Mr ')): p.append(speak('Q', s, 1.05)); sil(.45)
+        sil(1.2)
     else:
-        qn += 1; marks.append({'n': qn, 'part': st['part'], 'q': st['q'], 'ask': round(len(o) / R, 1)})
-        o.extend(tts('Daniel', 180, st['q'])); sil(.4); beep(660)
-        marks[-1]['from'] = round(len(o) / R, 1); sil(st['sec']); marks[-1]['to'] = round(len(o) / R, 1)
-        beep(440); sil(1.0)
-o.extend(tts('Yuna', 180, S['outro'])); sil(1)
-f = f'{T}/o.wav'; x = wave.open(f, 'wb'); x.setnchannels(1); x.setsampwidth(2); x.setframerate(R); x.writeframes(o.tobytes()); x.close()
-subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '48000', f, f'audio/{sid}.m4a'], check=True)
+        qn += 1; marks.append({'n': qn, 'part': st['part'], 'q': st['q'], 'ask': pos()})
+        p.append(speak('Q', st['q'], 1.1)); sil(.4); p.append(tts.beep(660))
+        marks[-1]['from'] = pos(); sil(st['sec']); marks[-1]['to'] = pos()
+        p.append(tts.beep(440)); sil(1.0)
+p.append(speak('K', S['outro'], 1.05)); sil(1)
+write_m4a(np.concatenate(p), f'audio/{sid}.m4a', 56)
 json.dump(marks, open(f'tools/{sid}-marks.json', 'w'), ensure_ascii=False, indent=1)
-print(f'audio/{sid}.m4a  %d:%02d' % (len(o) / R // 60, len(o) / R % 60))
+print(f'audio/{sid}.m4a  %d:%02d' % (pos() // 60, pos() % 60))
 for m in marks: print('  %d:%02d 질문 %d (과제 %d)' % (m['ask'] // 60, m['ask'] % 60, m['n'], m['part']))
+tts.report()
