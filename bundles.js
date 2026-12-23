@@ -360,26 +360,26 @@ window.BUNDLES = [
           w: [["What do you do", "무엇을 하나요"], ["in your free time?", "여가 시간에 (free time = 남는 시간)"]],
           alt: [{ id: "b3-q4-alt1", en: "Do you have any hobbies?", ko: "취미가 있으신가요?", w: [["Do you have", "~이 있나요"], ["any hobbies?", "취미 (hobby의 복수)"]] }] },
         a: [
-          { id: "b3-q4-1", en: "In my free time, I watch movies.", ko: "시간이 나면 영화를 봅니다.",
-            w: [["In my free time,", "시간이 날 때"], ["I watch movies.", "영화를 봅니다"]] },
-          { id: "b3-q4-2", en: "I like them because I can relax.", ko: "마음이 편해져서 좋아합니다.",
-            w: [["I like them", "그것들을 좋아합니다"], ["because", "~ 때문에"], ["I can relax.", "쉴 수 있어서 (relax = 긴장을 풀다)"]] },
-          { id: "b3-q4-3", en: "For example, I watched an action movie last weekend.", ko: "예를 들면 지난 주말에 액션 영화를 봤습니다.",
-            w: [["For example,", "예를 들면 (예를 붙이는 말)"], ["I watched", "봤습니다 (watch의 과거)"], ["an action movie", "액션 영화를"], ["last weekend.", "지난 주말에"]] }
+          { id: "b3-q4-1", en: "In my free time, I go running.", ko: "시간이 나면 달리기를 합니다.",
+            w: [["In my free time,", "시간이 날 때"], ["I go running.", "달리러 갑니다 (go + ~ing = ~하러 가다)"]] },
+          { id: "b3-q4-2", en: "I like it because I feel good after running.", ko: "달리고 나면 기분이 좋아서 좋아합니다.",
+            w: [["I like it", "그것을 좋아합니다"], ["because", "~ 때문에"], ["I feel good", "기분이 좋습니다"], ["after running.", "달린 뒤에"]] },
+          { id: "b3-q4-3", en: "For example, I ran for an hour last weekend.", ko: "예를 들면 지난 주말에 한 시간 달렸습니다.",
+            w: [["For example,", "예를 들면 (예를 붙이는 말)"], ["I ran", "달렸습니다 (run의 과거)"], ["for an hour", "한 시간 동안"], ["last weekend.", "지난 주말에"]] }
         ]
       },
       {
-        tag: "아니라고 답하기 · Not really.",
+        tag: "그렇다고 답하기 · Yes, I do.",
         q: { id: "b3-q5", en: "Do you exercise regularly?", ko: "규칙적으로 운동하시나요?",
           w: [["Do you exercise", "운동하나요"], ["regularly?", "규칙적으로"]],
           alt: [{ id: "b3-q5-alt1", en: "Do you work out?", ko: "운동을 하시나요?", w: [["Do you", "~하나요"], ["work out?", "운동하다"]] }] },
         a: [
-          { id: "b3-q5-1", en: "Not really.", ko: "그다지 하지 않습니다.",
-            w: [["Not really.", "그다지요 (부드럽게 아니라고 할 때)"]] },
-          { id: "b3-q5-2", en: "I'm busy these days, so it's hard to find time.", ko: "요즘 바빠서 시간을 내기 어렵습니다.",
-            w: [["I'm busy", "바쁩니다"], ["these days,", "요즘"], ["so", "그래서"], ["it's hard", "어렵습니다"], ["to find time.", "시간을 내기가"]] },
-          { id: "b3-q5-3", en: "But I try to walk for thirty minutes a day.", ko: "그래도 하루에 30분은 걸으려고 합니다.",
-            w: [["But", "하지만"], ["I try to walk", "걸으려고 합니다 (try to = ~하려고 하다)"], ["for thirty minutes", "30분 동안"], ["a day.", "하루에"]] }
+          { id: "b3-q5-1", en: "Yes, I do.", ko: "네, 합니다.",
+            w: [["Yes, I do.", "네, 합니다 (Do you ~?에 그렇다고 답할 때)"]] },
+          { id: "b3-q5-2", en: "I go running a few times a week.", ko: "일주일에 몇 번 달립니다.",
+            w: [["I go running", "달리러 갑니다"], ["a few times", "몇 번"], ["a week.", "일주일에"]] },
+          { id: "b3-q5-3", en: "It helps me relieve stress.", ko: "스트레스를 푸는 데 도움이 됩니다.",
+            w: [["It helps me", "그것은 제가 ~하도록 돕습니다"], ["relieve stress.", "스트레스를 풀다 (relieve = 덜다)"]] }
         ]
       },
       {
@@ -430,10 +430,10 @@ window.BUNDLES = [
       { q: "What do you usually eat for breakfast?", a: ["I usually skip breakfast.", "Because I don't have time in the morning."] },
       { q: "Do you like cooking?", a: ["Not really.", "I usually eat out, because cooking takes a long time."] },
       { q: "What kind of movies do you like?", a: ["I like action movies.", "Because they are exciting and easy to follow."] },
-      { q: "Do you like sports?", a: ["Yes, I like watching baseball.", "I sometimes watch games on TV after work."] },
+      { q: "Do you like sports?", a: ["Yes, I like running.", "It's simple, and I can do it alone."] },
       { q: "What's your favorite place in your city?", a: ["I like the park near my house.", "Because it's quiet and good for walking."] },
       { q: "Do you have any pets?", a: ["No, I don't.", "I'm too busy to take care of a pet."] },
-      { q: "How do you relieve stress?", a: ["I usually take a walk.", "For example, I walk for thirty minutes after dinner."] },
+      { q: "How do you relieve stress?", a: ["I usually go running.", "After running, I feel much better."] },
       { q: "What do you usually do with your friends?", a: ["We usually have dinner together.", "We talk about work and family."] },
       { q: "Do you prefer summer or winter?", a: ["I prefer winter.", "Because I don't like hot weather."] },
       { q: "What did you do last night?", a: ["Last night, I studied English at home.", "After that, I went to bed early."] },
