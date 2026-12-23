@@ -2,6 +2,7 @@
 // alt: 같은 질문을 다르게 묻는 말(말하기 점검에서 섞어 나온다).
 // long의 once: 반복 재생하지 않는 음성(모의시험).
 // x: 1이면 보강 문장(기본 문장 뒤에 이어 말한다). tag: 질문 카드 머리에 붙는 말.
+// note: 문장 탭 맨 위에 보이는 안내. reply: 모의 면접에서 after 뒤에 답할 시간을 한 번 더 준다.
 // fresh: 카드에 없는 처음 듣는 질문과 예시 답(긴 음성 "처음 듣는 질문"으로만 나온다).
 // unit: 카드 단위 이름(없으면 "질문"). said: 말하기 점검 안내 셋째 줄. askKo·mockKo·mockSec·fixed·after는 tools/make_long.py 참고.
 // w: 누를 수 있는 단어 덩어리 [표시 글자, 뜻]. 덩어리를 이으면 en과 같아야 한다.
@@ -182,10 +183,10 @@ window.BUNDLES = [
       {
         tag: "못 들었을 때",
         q: { id: "b2-q2", en: "What would you say has changed the most in your industry over the last ten years?", ko: "지난 10년 동안 업계에서 가장 많이 바뀐 것이 무엇이라고 보시나요?",
-          after: "Sure. What has changed the most in your industry?",
+          after: "Sure. What has changed the most in your industry?", reply: 1,
           w: [["What would you say", "무엇이라고 보시나요"], ["has changed the most", "가장 많이 바뀌었다"], ["in your industry", "당신의 업계에서 (industry = 업계, 산업)"], ["over the last ten years?", "지난 10년 동안"]],
           alt: [{ id: "b2-q2-alt1", en: "How do you usually deal with stress when things get really busy at work?", ko: "일이 아주 바쁠 때 스트레스를 보통 어떻게 다루시나요?",
-            after: "Sure. How do you deal with stress at work?",
+            after: "Sure. How do you deal with stress at work?", reply: 1,
             w: [["How do you usually", "보통 어떻게"], ["deal with stress", "스트레스를 다루다 (deal with = 다루다)"], ["when things get really busy", "일이 아주 바빠질 때"], ["at work?", "직장에서"]] }] },
         a: [
           { id: "b2-q2-1", en: "Sorry, could you say that again?", ko: "죄송하지만 다시 한 번 말씀해 주시겠어요?",
@@ -197,18 +198,18 @@ window.BUNDLES = [
       {
         tag: "질문을 이해 못 했을 때",
         q: { id: "b2-q3", en: "What do you do to unwind after work?", ko: "퇴근 뒤에 긴장을 풀려고 무엇을 하시나요?",
-          after: "Sure. How do you relax after work?",
+          after: "Sure. How do you relax after work?", reply: 1,
           w: [["What do you do", "무엇을 하나요"], ["to unwind", "긴장을 풀려고 (unwind = 긴장을 풀다, 쉬다)"], ["after work?", "퇴근 뒤에"]],
-          alt: [{ id: "b2-q3-alt1", en: "Are you more of an introvert or an extrovert?", ko: "내향적인 편인가요, 외향적인 편인가요?",
-            after: "Sure. Do you like being alone, or being with people?",
-            w: [["Are you more of", "~에 더 가까운가요"], ["an introvert", "내향적인 사람"], ["or an extrovert?", "아니면 외향적인 사람"]] }] },
+          alt: [{ id: "b2-q3-alt1", en: "How do you unwind on weekends?", ko: "주말에는 어떻게 긴장을 푸시나요?",
+            after: "Sure. How do you relax on weekends?", reply: 1,
+            w: [["How do you unwind", "어떻게 긴장을 푸나요 (unwind = 긴장을 풀다)"], ["on weekends?", "주말에"]] }] },
         a: [
           { id: "b2-q3-1", en: "Sorry, I didn't understand the question.", ko: "죄송하지만 질문을 이해하지 못했습니다.",
             w: [["Sorry,", "죄송합니다"], ["I didn't understand", "이해하지 못했습니다 (understand = 이해하다)"], ["the question.", "질문을"]] },
           { id: "b2-q3-2", en: "Could you say it in a different way?", ko: "다른 말로 해 주시겠어요?",
             w: [["Could you", "~해 주시겠어요?"], ["say it", "그것을 말하다"], ["in a different way?", "다른 방식으로 (different = 다른)"]] },
           { id: "b2-q3-3", en: "What does \"unwind\" mean?", ko: "\"unwind\"가 무슨 뜻인가요?",
-            w: [["What does", "무엇을 ~하나요"], ["\"unwind\"", "모르는 단어를 이 자리에 넣는다"], ["mean?", "뜻하다"]] }
+            w: [["What does \"unwind\" mean?", "\"unwind\"가 무슨 뜻인가요? (틀: What does + 모르는 단어 + mean?)"]] }
         ]
       },
       {
@@ -216,7 +217,7 @@ window.BUNDLES = [
         q: { id: "b2-q4", en: "How do you get along with the people you work with?", ko: "함께 일하는 사람들과 어떻게 지내시나요?", after: "Yes, that's right.",
           w: [["How do you", "어떻게 ~하나요"], ["get along with", "~와 잘 지내다"], ["the people", "사람들"], ["you work with?", "당신이 함께 일하는"]],
           alt: [{ id: "b2-q4-alt1", en: "What are the people on your team like?", ko: "팀 사람들은 어떤가요?", after: "Yes, that's right.",
-            w: [["What are", "어떤가요 (What is ~ like? = ~는 어떤가요)"], ["the people on your team", "당신 팀 사람들"], ["like?", "~와 같은"]] }] },
+            w: [["What are the people on your team", "당신 팀 사람들은"], ["like?", "어떤가요 (What ~ like? = ~는 어떤가요. 여기서 like는 좋아하다가 아니다)"]] }] },
         a: [
           { id: "b2-q4-1", en: "Let me make sure I understand.", ko: "제가 맞게 이해했는지 확인하겠습니다.",
             w: [["Let me", "제가 ~할게요"], ["make sure", "확실히 하다"], ["I understand.", "제가 이해한 것을"]] },
@@ -300,11 +301,12 @@ window.BUNDLES = [
     started: "2026-12-24",
     test: "2026-12-30",
     mockSec: 20,
+    note: "답은 틀을 익히는 예시입니다. 내 사실과 다르면 내 말로 바꿔 말하세요.",
     long: [
       { file: "audio/b3-drill.m4a", title: "일상 질문 드릴", note: "질문 8개, 문장 24개. 답, 이유, 예 순서로 세 문장" },
       { file: "audio/b3-mine.m4a", title: "내가 할 말", note: "질문 8개와 답 전체. 천천히 한 번, 보통 속도로 한 번" },
       { file: "audio/b3-mock.m4a", title: "모의 면접", note: "질문 뒤 20초 동안 혼자 답하기. 두 바퀴" },
-      { file: "audio/b3-fresh.m4a", title: "처음 듣는 질문", note: "외운 답이 없는 질문 20개. 20초 답한 뒤 예시 답 듣기" },
+      { file: "audio/b3-fresh.m4a", title: "처음 듣는 질문", note: "외운 답이 없는 질문 20개. 20초 답한 뒤 예시 답 듣기", once: true },
       { file: "audio/spa1.m4a", title: "진단 모의시험", note: "처음 듣는 질문 9개. 녹음하면서 한 번만", once: true }
     ],
     rescue: {
@@ -377,7 +379,7 @@ window.BUNDLES = [
           { id: "b3-q5-1", en: "Yes, I do.", ko: "네, 합니다.",
             w: [["Yes, I do.", "네, 합니다 (Do you ~?에 그렇다고 답할 때)"]] },
           { id: "b3-q5-2", en: "I'm busy these days, so I only run once or twice a week.", ko: "요즘 바빠서 일주일에 한두 번만 달립니다.",
-            w: [["I'm busy", "바쁩니다"], ["these days,", "요즘"], ["so", "그래서"], ["I only run", "달리기만 합니다 (only = ~만)"], ["once or twice", "한두 번"], ["a week.", "일주일에"]] },
+            w: [["I'm busy", "바쁩니다"], ["these days,", "요즘"], ["so", "그래서"], ["I only run once or twice a week.", "일주일에 한두 번만 달립니다 (only = ~만)"]] },
           { id: "b3-q5-3", en: "It helps me relieve stress.", ko: "스트레스를 푸는 데 도움이 됩니다.",
             w: [["It helps me", "그것은 제가 ~하도록 돕습니다"], ["relieve stress.", "스트레스를 풀다 (relieve = 덜다)"]] }
         ]

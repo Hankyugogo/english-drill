@@ -1,5 +1,5 @@
 // 화면 파일은 네트워크 우선(새 묶음이 바로 보이게), 소리·아이콘·글꼴은 캐시 우선(출퇴근길 터널에서도).
-const V='v11';
+const V='v12';
 const CORE=['./','index.html','bundles.js','media.js','manifest.webmanifest','icon-180.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

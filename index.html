@@ -60,6 +60,7 @@ h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.02em;margin:
 .rail i.goal{width:10px;height:10px;border-radius:3px;background:var(--ink);box-shadow:none}
 .rlab{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--mute)}
 .rlab b{font-weight:500;color:var(--ink)}
+.bnote{font-size:13px;line-height:1.5;color:var(--mute);margin:0 4px 12px}
 .seg.bsw{display:flex;margin-top:16px;overflow-x:auto;scrollbar-width:none}.seg.bsw::-webkit-scrollbar{display:none}.seg.bsw button{flex:1 0 auto;padding:0 14px;white-space:nowrap}
 .st.tap[role=button]{cursor:pointer}.st.tap[role=button] .rs{color:var(--acc-t)}
 
@@ -334,7 +335,7 @@ function fxStop(){fx.pause();fxClear()}
 async function fxPlay(file,segs,o={}){
   fxStop();if(!main.paused)mainPause();
   const me=F=Object.assign({segs},o);if(o.btn)o.btn.classList.add('on');
-  try{const u=await src(file);if(F!==me)return;fx.src=u}catch(e){fxClear();return}
+  try{const u=await src(file);if(F!==me)return;fx.src=u}catch(e){if(F===me){fxClear();o.onfail&&o.onfail()}return}
   fx.playbackRate=rate;session();
   if(o.from){await new Promise(r=>fx.readyState>=1?r():fx.addEventListener('loadedmetadata',r,{once:true}));fx.currentTime=o.from}
   if(F!==me)return;fx.play().catch(()=>{});
@@ -348,11 +349,12 @@ function playCard(q,o={}){const f=`audio/${q.id}-all.m4a`,m=MEDIA[f];
 function sayWord(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate<1?.7:.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 // ---------- 긴 음성 (main) ----------
-const M={i:null,want:false};
-async function mainLoad(i){if(M.i===i&&main.src&&main.src!==SILENT)return;M.i=i;const l=B.long[i];
-  try{main.src=await src(l.file)}catch(e){M.i=null;return}
-  main.loop=!!S.repeat&&!l.once;meta();renderPlayer()}
-async function mainPlay(i){if(i==null)i=M.i??0;fxStop();session();M.want=true;await mainLoad(i);if(!M.want)return;main.playbackRate=1;session();main.play().catch(()=>{})}
+const M={i:null,want:false,req:0,ok:null};
+async function mainLoad(i){if(M.ok===i&&main.src&&main.src!==SILENT)return true;const k=++M.req,l=B.long[i];M.i=i;M.ok=null;renderPlayer();
+  let u;try{u=await src(l.file)}catch(e){if(k===M.req){M.want=false;renderPlayer()}return false}
+  if(k!==M.req)return false;
+  main.src=u;M.ok=i;main.loop=!!S.repeat&&!l.once;meta();renderPlayer();return true}
+async function mainPlay(i){if(i==null)i=M.i??0;fxStop();session();M.want=true;if(!await mainLoad(i)||!M.want)return;main.playbackRate=1;session();main.play().catch(()=>{})}
 function mainPause(){M.want=false;main.pause()}
 function mainToggle(){main.paused?mainPlay():mainPause()}
 function seekBy(d){if(main.duration){main.currentTime=Math.max(0,Math.min(main.duration-.5,main.currentTime+d));pos()}}
@@ -415,7 +417,7 @@ function card(head,q,answers,{model,playQ}={}){
   if(q)h.append(b);c.append(h);c._btn=b;
   if(q)c.append(line(model?Object.assign({},q,{alt:null}):q,true));
   let more=false;answers.forEach((a,i)=>{if(a.x&&!more&&i>0&&!answers[i-1].x){more=true;c.append(el('div',{className:'more',textContent:'이어서 말하기'}))}c.append(line(a))});return c}
-function buildRead(){const r=$('#read');if(B.rescue)r.append(card('막힐 때',null,[B.rescue]));B.items.forEach((it,n)=>r.append(card(U+' '+(n+1)+(it.tag?' · '+it.tag:''),it.q,it.a)))}
+function buildRead(){const r=$('#read');if(B.note)r.append(el('p',{className:'bnote',textContent:B.note}));if(B.rescue)r.append(card('막힐 때',null,[B.rescue]));B.items.forEach((it,n)=>r.append(card(U+' '+(n+1)+(it.tag?' · '+it.tag:''),it.q,it.a)))}
 function setView(ko){$('#vEn').setAttribute('aria-pressed',!ko);$('#vKo').setAttribute('aria-pressed',ko);
   $('#read').classList.toggle('ko-only',ko);$$('#read .line.shown').forEach(l=>l.classList.remove('shown'))}
 $('#vEn').onclick=()=>setView(false);$('#vKo').onclick=()=>setView(true);
@@ -447,11 +449,12 @@ function talkQ(){
   const again=el('button',{textContent:'다시 듣기'}),peek=el('button',{textContent:'질문 보기'});
   const ask=()=>{clearInterval(tm);D.arc.classList.remove('run');choices.hidden=true;
     D.c.replaceChildren(ic('head'),el('div',{className:'lab',textContent:'질문을 듣는 중'}));status.textContent='';
-    playClip(q.id,{onend:()=>{let s=3;D.c.replaceChildren(el('div',{className:'big num',textContent:s}));status.textContent='영어로 답하세요';choices.hidden=false;
+    const go=()=>{let s=3;D.c.replaceChildren(el('div',{className:'big num',textContent:s}));status.textContent='영어로 답하세요';choices.hidden=false;
       requestAnimationFrame(()=>requestAnimationFrame(()=>D.arc.classList.add('run')));
-      tm=setInterval(()=>{s--;if(s>0)D.c.replaceChildren(el('div',{className:'big num',textContent:s}));else{clearInterval(tm);D.c.replaceChildren(el('div',{className:'say',textContent:'말하세요'}))}},1000)}})};
+      tm=setInterval(()=>{s--;if(s>0)D.c.replaceChildren(el('div',{className:'big num',textContent:s}));else{clearInterval(tm);D.c.replaceChildren(el('div',{className:'say',textContent:'말하세요'}))}},1000)};
+    playClip(q.id,{onend:go,onfail:()=>{qtext.hidden=false;peek.remove();status.textContent='소리를 받지 못해 글로 보여 드립니다';go()}})};
   again.onclick=ask;peek.onclick=()=>{qtext.hidden=false;peek.remove()};
-  const pick=ok=>{clearInterval(tm);T.res.push({q:it.q.id,ok});talkModel(it,q,ok)};
+  const pick=ok=>{clearInterval(tm);T.res[T.i]={q:it.q.id,ok};T.shown={it,q,ok};talkModel(it,q,ok)};
   choices.append(Object.assign(el('button',{className:'btn',textContent:'막혔다'}),{onclick:()=>pick(false)}),
                  Object.assign(el('button',{className:'btn pri',textContent:'말했다'}),{onclick:()=>pick(true)}));
   $('#talk').replaceChildren(el('div',{className:'stage'},prog4(),el('div',{className:'step num',textContent:`${T.i+1} / ${T.o.length}`}),
@@ -460,13 +463,13 @@ function talkQ(){
 function talkModel(it,q,ok){
   const last=T.i===T.o.length-1;
   const next=el('button',{className:'btn pri',textContent:last?'결과 보기':'다음 '+U});
-  next.onclick=()=>{fxStop();if(last)talkEnd();else{T.i++;talkQ()}};
+  next.onclick=()=>{fxStop();T.shown=null;if(last)talkEnd();else{T.i++;talkQ()}};
   const c=card('모범 답',q,it.a,{model:true,playQ:it.q});
   $('#talk').replaceChildren(el('div',{className:'verdict '+(ok?'ok':'no'),textContent:ok?'말했다. 모범 답과 비교해 보세요':'막혔다. 따라 말해 보세요'}),c,el('div',{className:'choices',style:'margin-top:16px'},next));
   const m=MEDIA[`audio/${it.q.id}-all.m4a`];
   if(m)fxPlay(`audio/${it.q.id}-all.m4a`,m.segs,{btn:c._btn,from:Math.max(0,m.segs[1][1]-.1)});
   else playClip(it.a[0].id,{btn:c._btn})}
-function talkEnd(){const pass=T.res.filter(r=>r.ok).length,stuck=T.res.filter(r=>!r.ok).map(r=>U+' '+r.q.split('-q')[1]).sort();
+function talkEnd(){T.res=T.res.filter(Boolean);const pass=T.res.filter(r=>r.ok).length,stuck=T.res.filter(r=>!r.ok).map(r=>U+' '+r.q.split('-q')[1]).sort();
   S.tests.push({d:day(),t:new Date().toTimeString().slice(0,5),b:B.id,pass,total:T.res.length,stuck});save();
   const again=el('button',{className:'btn pri',textContent:'다시 하기'});again.onclick=talkStart;
   $('#talk').replaceChildren(el('div',{className:'stage'},el('div',{className:'step',textContent:'결과'}),
@@ -548,7 +551,7 @@ function buildLog(){
       el('div',{className:'rs num',textContent:best?`${best.pass}/${best.total}`:s.id===B.id?'보는 중':has?'열기':''}));
     if(has&&s.id!==B.id){row.setAttribute('role','button');row.onclick=()=>pickBundle(s.id)}map.append(row)});
   map.append(el('div',{className:'st goal'+(today>=PLAN.mock?' now':'')},el('span',{className:'dot'}),
-    el('div',{className:'nm'},PLAN.goal,el('small',{className:'num',textContent:`${md(PLAN.mock)}부터 10분 모의 면접`})),el('div',{className:'rs'})));
+    el('div',{className:'nm'},PLAN.goal,el('small',{className:'num',textContent:`${md(PLAN.mock)}부터 날마다 모의시험`})),el('div',{className:'rs'})));
   $('#log').replaceChildren(
     el('div',{className:'tiles'},
       el('div',{className:'tile'},el('div',{className:'k',textContent:'최근 7일 연습'}),
@@ -576,13 +579,13 @@ function tab(t){hideWord();if(t===cur&&t!=='talk'){scrollTo({top:0,behavior:'smo
   $$('main>section').forEach(s=>{s.hidden=s.id!=='t-'+t;s.classList.remove('in')});
   const sec=$('#t-'+t);void sec.offsetWidth;sec.classList.add('in');
   fxStop();
-  if(t==='talk'){if(!main.paused)mainPause();if(!T)talkIntro();else talkQ()}
+  if(t==='talk'){if(!main.paused)mainPause();if(!T)talkIntro();else if(T.shown)talkModel(T.shown.it,T.shown.q,T.shown.ok);else talkQ()}
   if(t==='log')buildLog();
   header(t);renderPlayer();scrollTo(0,0)}
 
 header('read');buildRoute();buildRead();buildLong();
 // 카드·문장 소리를 미리 받아 둔다(누르자마자 나오게).
-setTimeout(()=>{B.items.forEach(it=>{src(`audio/${it.q.id}-all.m4a`).catch(()=>{});it.a.forEach(a=>src(`audio/${a.id}.m4a`).catch(()=>{}))});if(B.rescue)src(`audio/${B.rescue.id}.m4a`).catch(()=>{})},800);
+setTimeout(()=>{B.items.forEach(it=>{[it.q,...(it.q.alt||[])].forEach(q=>src(`audio/${q.id}.m4a`).catch(()=>{}));src(`audio/${it.q.id}-all.m4a`).catch(()=>{});it.a.forEach(a=>src(`audio/${a.id}.m4a`).catch(()=>{}))});if(B.rescue)src(`audio/${B.rescue.id}.m4a`).catch(()=>{})},800);
 // 긴 음성은 캐시에만 받아 둔다(터널에서도 나오게).
 setTimeout(()=>B.long.forEach(l=>fetch(l.file).catch(()=>{})),3000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');

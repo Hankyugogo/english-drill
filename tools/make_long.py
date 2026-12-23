@@ -110,7 +110,9 @@ def mock():
         for i, it in enumerate(order):
             q = src(it)
             t.add(Q(q['en']), .4); t.beep(); t.sil(ANSWER_SEC); t.beep(440); t.sil(.6)
-            t.add(Q(q.get('after') or acks[(i + r) % len(acks)]), .9)
+            if q.get('after') and q.get('reply'):   # 되물은 뒤 쉬운 말로 다시 묻는다. 이번에는 내용으로 답한다.
+                t.add(Q(q['after']), .4); t.beep(); t.sil(15); t.beep(440); t.sil(.6); t.add(Q(acks[(i + r) % len(acks)]), .9)
+            else: t.add(Q(q.get('after') or acks[(i + r) % len(acks)]), .9)
         if not B.get('fixed'): t.add(Q(bye), 1.5)
         else: t.sil(1.5)
     t.add(K(ko['end']), 1)

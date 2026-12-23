@@ -94,7 +94,9 @@ def speak(role, text, speed=1.0, tries=5):
     voice, lang = VOICE[role]
     say = spoken(text, role)
     f = f"{CACHE}/{hashlib.sha1(f'{MODEL}|{voice}|{lang}|{speed}|{say}'.encode()).hexdigest()}.flac"
-    if os.path.exists(f): return sf.read(f, dtype='float32')[0]
+    if os.path.exists(f):
+        if os.path.exists(f + '.bad'): PROBLEMS.append((role, text, open(f + '.bad').read()))   # 지난번에 안 맞은 채 저장된 것
+        return sf.read(f, dtype='float32')[0]
     tts, style = _engine(voice)
     best = None
     for k in range(tries):
@@ -105,7 +107,8 @@ def speak(role, text, speed=1.0, tries=5):
         if best is None or score > best[0]: best = (score, w, h)
         if score >= (1.0 if lang == 'en' else .8): break
     score, w, h = best
-    if score < (1.0 if lang == 'en' else .8): PROBLEMS.append((role, text, h))
+    if score < (1.0 if lang == 'en' else .8):
+        PROBLEMS.append((role, text, h)); open(f + '.bad', 'w').write(h)
     sf.write(f, w, SR, subtype='PCM_16')
     return w
 

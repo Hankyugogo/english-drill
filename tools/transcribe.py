@@ -1,7 +1,6 @@
 """녹음을 받아 적는다(맥에서, mlx-whisper). 모의시험 채점용.
-실행: ~/.cache/engdrill-venv/bin/python tools/transcribe.py <녹음 파일> [spa1]
-  둘째 인자를 주면 tools/<id>-marks.json의 답 구간에 맞춰 질문별로 나눠 보여 준다
-  (녹음을 모의시험 재생과 거의 동시에 시작했을 때만 맞는다)."""
+실행: ~/.cache/engdrill-venv/bin/python tools/transcribe.py <녹음 파일>
+  시각과 함께 한 줄씩 보여 준다. 질문별 구간은 tools/spa1-marks.json과 눈으로 맞춘다."""
 import json, os, subprocess, sys, tempfile, wave
 import numpy as np, mlx_whisper
 
