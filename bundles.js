@@ -68,8 +68,8 @@ window.BUNDLES = [
             w: [["I started", "시작했습니다"], ["as a site engineer", "현장 기사로 (as = ~로서)"], ["in 2017.", "2017년에 (twenty seventeen)"]] },
           { id: "b1-q2-4", x: 1, en: "Two years later, I moved to project administration.", ko: "2년 뒤 공무로 옮겼습니다.",
             w: [["Two years later,", "2년 뒤에"], ["I moved to", "~로 옮겼습니다"], ["project administration.", "공무 (프로젝트 관리 업무)"]] },
-          { id: "b1-q2-5", x: 1, en: "The biggest project was in Seongnam, about one trillion won.", ko: "가장 큰 현장은 성남이었고 약 1조 원 규모였습니다.",
-            w: [["The biggest project", "가장 큰 프로젝트"], ["was in Seongnam,", "성남에 있었습니다"], ["about", "약"], ["one trillion won.", "1조 원 (trillion = 조)"]] }
+          { id: "b1-q2-5", x: 1, en: "The biggest contract was in Seongnam, about one trillion won.", ko: "도급액이 가장 큰 현장은 성남이었고, 약 1조 원이었습니다.",
+            w: [["The biggest contract", "가장 큰 도급 계약 (contract = 계약, 여기서는 도급액)"], ["was in Seongnam,", "성남에 있었습니다"], ["about", "약"], ["one trillion won.", "1조 원 (trillion = 조)"]] }
         ]
       },
       {

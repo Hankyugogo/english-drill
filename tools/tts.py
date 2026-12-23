@@ -10,7 +10,7 @@
 
 합성한 소리는 문장마다 받아쓰기(mlx-whisper)로 대조한다. 틀리면 다시 뽑고, 끝까지 안 맞으면 PROBLEMS에 남긴다.
 같은 문장은 ~/.cache/engdrill-tts 에 두고 다시 쓴다."""
-import difflib, hashlib, os, re, subprocess, tempfile, wave
+import difflib, hashlib, json, os, re, subprocess, tempfile, wave
 import numpy as np
 
 SR = 44100
@@ -69,8 +69,9 @@ def hear(w, lang):
 
 _W = dict(zip('zero one two three four five six seven eight nine ten eleven twelve'.split(), map(str, range(13))))
 _W.update(zip('twenty thirty forty fifty sixty seventy eighty ninety'.split(), map(str, range(20, 100, 10))))
+_W.update(zip('thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(), map(str, range(13, 20))))
 def _words(s):
-    s = s.lower().replace('’', "'").replace('-', '').replace('alright', 'all right').replace('mister', 'mr')
+    s = s.lower().replace('’', "'").replace('-', ' ').replace('alright', 'all right').replace('cancelled', 'canceled').replace('mister', 'mr')
     s = re.sub(r"\bok\b", 'okay', re.sub(r"[^0-9a-z' ]", ' ', s))
     return [_W.get(x, x) for x in s.split()]
 
@@ -121,13 +122,20 @@ def beep(hz=660, sec=.18, amp=.15):
     return (amp * np.sin(2 * np.pi * hz * i / SR) * np.minimum(1, np.minimum(i, n - i) / 800)).astype(np.float32)
 
 
+_DONE = os.path.join(CACHE, 'written.json')
 def write_m4a(pcm, out, kbps=64):
+    """같은 소리는 다시 쓰지 않는다. afconvert는 입력이 같아도 파일 바이트가 달라져 git에 변경으로 잡힌다."""
+    data = (np.clip(pcm, -1, 1) * 32767).astype(np.int16).tobytes()
+    key, h = os.path.abspath(out), f'{hashlib.sha1(data).hexdigest()}:{kbps}'
+    try: done = json.load(open(_DONE))
+    except Exception: done = {}
+    if done.get(key) == h and os.path.exists(out): return
     f = tempfile.mktemp(suffix='.wav')
     with wave.open(f, 'wb') as x:
-        x.setnchannels(1); x.setsampwidth(2); x.setframerate(SR)
-        x.writeframes((np.clip(pcm, -1, 1) * 32767).astype(np.int16).tobytes())
+        x.setnchannels(1); x.setsampwidth(2); x.setframerate(SR); x.writeframes(data)
     subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', str(kbps * 1000), f, out], check=True)
     os.remove(f)
+    done[key] = h; json.dump(done, open(_DONE, 'w'))
 
 
 def report():
