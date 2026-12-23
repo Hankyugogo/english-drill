@@ -60,7 +60,7 @@ h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.02em;margin:
 .rail i.goal{width:10px;height:10px;border-radius:3px;background:var(--ink);box-shadow:none}
 .rlab{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--mute)}
 .rlab b{font-weight:500;color:var(--ink)}
-.seg.bsw{display:flex;margin-top:16px}.seg.bsw button{flex:1;min-width:0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.bsw{display:flex;margin-top:16px;overflow-x:auto;scrollbar-width:none}.seg.bsw::-webkit-scrollbar{display:none}.seg.bsw button{flex:1 0 auto;padding:0 14px;white-space:nowrap}
 .st.tap[role=button]{cursor:pointer}.st.tap[role=button] .rs{color:var(--acc-t)}
 
 /* 문장 탭 */
@@ -383,7 +383,8 @@ function buildRoute(){const st=PLAN.stops,n=st.length,today=day();
   st.forEach((s,i)=>rail.append(el('i',{className:i<stopIdx?'done':i===stopIdx?'now':''})));
   rail.append(el('i',{className:'goal'}));
   const sw=ALL.length>1?[el('div',{className:'seg bsw'},...ALL.map(b=>{const i=st.findIndex(x=>x.id===b.id),k=el('button',{textContent:i<0?b.title:`${i+1} ${st[i].name}`});k.setAttribute('aria-pressed',b.id===B.id);k.onclick=()=>pickBundle(b.id);return k}))]:[];
-  $('#route').replaceChildren(rail,el('div',{className:'rlab'},el('span',{},el('b',{textContent:`${stopIdx+1} ${st[stopIdx].name}`}),` · ${md(st[stopIdx].from)}부터`),el('span',{textContent:PLAN.goal})),...sw)}
+  $('#route').replaceChildren(rail,el('div',{className:'rlab'},el('span',{},el('b',{textContent:`${stopIdx+1} ${st[stopIdx].name}`}),` · ${md(st[stopIdx].from)}부터`),el('span',{textContent:PLAN.goal})),...sw);
+  if(sw[0])requestAnimationFrame(()=>{const k=sw[0].querySelector('[aria-pressed=true]');if(k)sw[0].scrollLeft=k.offsetLeft-(sw[0].clientWidth-k.offsetWidth)/2})}
 
 // ---------- 단어 뜻 ----------
 let selW=null,sheetT;

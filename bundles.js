@@ -2,6 +2,7 @@
 // alt: 같은 질문을 다르게 묻는 말(말하기 점검에서 섞어 나온다).
 // long의 once: 반복 재생하지 않는 음성(모의시험).
 // x: 1이면 보강 문장(기본 문장 뒤에 이어 말한다). tag: 질문 카드 머리에 붙는 말.
+// fresh: 카드에 없는 처음 듣는 질문과 예시 답(긴 음성 "처음 듣는 질문"으로만 나온다).
 // unit: 카드 단위 이름(없으면 "질문"). said: 말하기 점검 안내 셋째 줄. askKo·mockKo·mockSec·fixed·after는 tools/make_long.py 참고.
 // w: 누를 수 있는 단어 덩어리 [표시 글자, 뜻]. 덩어리를 이으면 en과 같아야 한다.
 // PLAN: 2월 면접까지 7묶음 노선(261222_영어면접-드릴-계획_r2.md). 시작일이 바뀌면 여기만 고친다.
@@ -10,7 +11,7 @@ window.PLAN = {
   stops: [
     { id: "b1", name: "자기소개·경력", from: "2026-12-20" },
     { id: "b2", name: "막힐 때 표현", from: "2026-12-23" },
-    { id: "b3", name: "일상 질문", from: "2027-01-03" },
+    { id: "b3", name: "일상 질문", from: "2026-12-24" },
     { id: "b4", name: "듣고 요약", from: "2027-01-10" },
     { id: "b5", name: "의견", from: "2027-01-17" },
     { id: "b6", name: "가정", from: "2027-01-24" },
@@ -291,6 +292,160 @@ window.BUNDLES = [
             w: [["Have", "보내세요"], ["a nice day.", "좋은 하루"]] }
         ]
       }
+    ]
+  },
+  {
+    id: "b3",
+    title: "3묶음 · 일상 질문",
+    started: "2026-12-24",
+    test: "2026-12-30",
+    mockSec: 20,
+    long: [
+      { file: "audio/b3-drill.m4a", title: "일상 질문 드릴", note: "질문 8개, 문장 24개. 답, 이유, 예 순서로 세 문장" },
+      { file: "audio/b3-mine.m4a", title: "내가 할 말", note: "질문 8개와 답 전체. 천천히 한 번, 보통 속도로 한 번" },
+      { file: "audio/b3-mock.m4a", title: "모의 면접", note: "질문 뒤 20초 동안 혼자 답하기. 두 바퀴" },
+      { file: "audio/b3-fresh.m4a", title: "처음 듣는 질문", note: "외운 답이 없는 질문 20개. 20초 답한 뒤 예시 답 듣기" },
+      { file: "audio/spa1.m4a", title: "진단 모의시험", note: "처음 듣는 질문 9개. 녹음하면서 한 번만", once: true }
+    ],
+    rescue: {
+      id: "b3-r", en: "Sorry, could you say that again?", ko: "죄송하지만 다시 한 번 말씀해 주시겠어요?",
+      w: [["Sorry,", "죄송합니다"], ["could you", "~해 주시겠어요?"], ["say that", "그것을 말하다"], ["again?", "다시"]]
+    },
+    items: [
+      {
+        tag: "습관 · I usually ~",
+        q: { id: "b3-q1", en: "What do you usually do on weekends?", ko: "주말에는 보통 무엇을 하시나요?",
+          w: [["What do you usually do", "보통 무엇을 하나요"], ["on weekends?", "주말에 (요일·주말 앞에는 on)"]],
+          alt: [{ id: "b3-q1-alt1", en: "How do you spend your weekends?", ko: "주말을 어떻게 보내시나요?", w: [["How do you spend", "어떻게 보내나요 (spend = 시간을 쓰다)"], ["your weekends?", "당신의 주말을"]] }] },
+        a: [
+          { id: "b3-q1-1", en: "I usually stay home and rest on weekends.", ko: "주말에는 보통 집에서 쉽니다.",
+            w: [["I usually", "저는 보통 (틀: I usually + 하는 일)"], ["stay home", "집에 있다"], ["and rest", "그리고 쉬다"], ["on weekends.", "주말에"]] },
+          { id: "b3-q1-2", en: "Because I'm busy during the week.", ko: "평일에는 바쁘기 때문입니다.",
+            w: [["Because", "왜냐하면 (이유를 붙이는 말)"], ["I'm busy", "저는 바쁩니다"], ["during the week.", "평일 동안"]] },
+          { id: "b3-q1-3", en: "Sometimes I go for a walk near my house.", ko: "가끔 집 근처를 산책합니다.",
+            w: [["Sometimes", "가끔"], ["I go for a walk", "산책하러 갑니다"], ["near my house.", "집 근처에서"]] }
+        ]
+      },
+      {
+        tag: "좋아하는 것 · I like ~ because ~",
+        q: { id: "b3-q2", en: "What kind of food do you like?", ko: "어떤 음식을 좋아하시나요?",
+          w: [["What kind of food", "어떤 종류의 음식 (kind = 종류)"], ["do you like?", "좋아하나요"]],
+          alt: [{ id: "b3-q2-alt1", en: "What's your favorite food?", ko: "가장 좋아하는 음식이 뭔가요?", w: [["What's", "무엇인가요 (What is의 줄임)"], ["your favorite food?", "가장 좋아하는 음식 (favorite = 가장 좋아하는)"]] }] },
+        a: [
+          { id: "b3-q2-1", en: "I like Korean food.", ko: "한식을 좋아합니다.",
+            w: [["I like", "저는 ~을 좋아합니다"], ["Korean food.", "한국 음식"]] },
+          { id: "b3-q2-2", en: "My favorite is kimchi stew, because it's spicy and warm.", ko: "김치찌개를 가장 좋아합니다. 맵고 따뜻해서요.",
+            w: [["My favorite is", "제가 가장 좋아하는 것은"], ["kimchi stew,", "김치찌개 (stew = 찌개)"], ["because", "~ 때문에"], ["it's spicy", "맵고 (spicy = 매운)"], ["and warm.", "따뜻해서"]] },
+          { id: "b3-q2-3", en: "I eat it about once a week.", ko: "일주일에 한 번쯤 먹습니다.",
+            w: [["I eat it", "그것을 먹습니다"], ["about", "약"], ["once a week.", "일주일에 한 번 (once = 한 번)"]] }
+        ]
+      },
+      {
+        tag: "걸리는 시간 · It takes ~",
+        q: { id: "b3-q3", en: "How do you get to work?", ko: "회사에는 어떻게 가시나요?",
+          w: [["How", "어떻게"], ["do you get to work?", "회사에 가나요 (get to = ~에 도착하다)"]],
+          alt: [{ id: "b3-q3-alt1", en: "How do you commute?", ko: "출퇴근은 어떻게 하시나요?", w: [["How do you", "어떻게 ~하나요"], ["commute?", "통근하다"]] }] },
+        a: [
+          { id: "b3-q3-1", en: "I drive to work.", ko: "차를 몰고 출근합니다.",
+            w: [["I drive", "운전해서 갑니다"], ["to work.", "회사로"]] },
+          { id: "b3-q3-2", en: "It takes about an hour.", ko: "한 시간쯤 걸립니다.",
+            w: [["It takes", "(시간이) 걸립니다 (틀: It takes + 시간)"], ["about an hour.", "약 한 시간 (내 시간으로 바꾼다)"]] },
+          { id: "b3-q3-3", en: "I listen to English lessons on the way.", ko: "가는 길에 영어 수업을 듣습니다.",
+            w: [["I listen to", "~을 듣습니다"], ["English lessons", "영어 수업"], ["on the way.", "가는 길에"]] }
+        ]
+      },
+      {
+        tag: "여가 · In my free time, I ~",
+        q: { id: "b3-q4", en: "What do you do in your free time?", ko: "시간이 날 때 무엇을 하시나요?",
+          w: [["What do you do", "무엇을 하나요"], ["in your free time?", "여가 시간에 (free time = 남는 시간)"]],
+          alt: [{ id: "b3-q4-alt1", en: "Do you have any hobbies?", ko: "취미가 있으신가요?", w: [["Do you have", "~이 있나요"], ["any hobbies?", "취미 (hobby의 복수)"]] }] },
+        a: [
+          { id: "b3-q4-1", en: "In my free time, I watch movies.", ko: "시간이 나면 영화를 봅니다.",
+            w: [["In my free time,", "시간이 날 때"], ["I watch movies.", "영화를 봅니다"]] },
+          { id: "b3-q4-2", en: "I like them because I can relax.", ko: "마음이 편해져서 좋아합니다.",
+            w: [["I like them", "그것들을 좋아합니다"], ["because", "~ 때문에"], ["I can relax.", "쉴 수 있어서 (relax = 긴장을 풀다)"]] },
+          { id: "b3-q4-3", en: "For example, I watched an action movie last weekend.", ko: "예를 들면 지난 주말에 액션 영화를 봤습니다.",
+            w: [["For example,", "예를 들면 (예를 붙이는 말)"], ["I watched", "봤습니다 (watch의 과거)"], ["an action movie", "액션 영화를"], ["last weekend.", "지난 주말에"]] }
+        ]
+      },
+      {
+        tag: "아니라고 답하기 · Not really.",
+        q: { id: "b3-q5", en: "Do you exercise regularly?", ko: "규칙적으로 운동하시나요?",
+          w: [["Do you exercise", "운동하나요"], ["regularly?", "규칙적으로"]],
+          alt: [{ id: "b3-q5-alt1", en: "Do you work out?", ko: "운동을 하시나요?", w: [["Do you", "~하나요"], ["work out?", "운동하다"]] }] },
+        a: [
+          { id: "b3-q5-1", en: "Not really.", ko: "그다지 하지 않습니다.",
+            w: [["Not really.", "그다지요 (부드럽게 아니라고 할 때)"]] },
+          { id: "b3-q5-2", en: "I'm busy these days, so it's hard to find time.", ko: "요즘 바빠서 시간을 내기 어렵습니다.",
+            w: [["I'm busy", "바쁩니다"], ["these days,", "요즘"], ["so", "그래서"], ["it's hard", "어렵습니다"], ["to find time.", "시간을 내기가"]] },
+          { id: "b3-q5-3", en: "But I try to walk for thirty minutes a day.", ko: "그래도 하루에 30분은 걸으려고 합니다.",
+            w: [["But", "하지만"], ["I try to walk", "걸으려고 합니다 (try to = ~하려고 하다)"], ["for thirty minutes", "30분 동안"], ["a day.", "하루에"]] }
+        ]
+      },
+      {
+        tag: "가장 좋아하는 것 · I like ~ the most",
+        q: { id: "b3-q6", en: "What's your favorite season?", ko: "가장 좋아하는 계절이 뭔가요?",
+          w: [["What's", "무엇인가요"], ["your favorite season?", "가장 좋아하는 계절"]],
+          alt: [{ id: "b3-q6-alt1", en: "Which season do you like the most?", ko: "어느 계절을 가장 좋아하시나요?", w: [["Which season", "어느 계절"], ["do you like", "좋아하나요"], ["the most?", "가장"]] }] },
+        a: [
+          { id: "b3-q6-1", en: "I like fall the most.", ko: "가을을 가장 좋아합니다.",
+            w: [["I like", "좋아합니다"], ["fall", "가을 (autumn도 같은 뜻)"], ["the most.", "가장"]] },
+          { id: "b3-q6-2", en: "Because the weather is cool and the sky is clear.", ko: "날씨가 선선하고 하늘이 맑기 때문입니다.",
+            w: [["Because", "왜냐하면"], ["the weather is cool", "날씨가 선선합니다"], ["and the sky is clear.", "그리고 하늘이 맑습니다"]] },
+          { id: "b3-q6-3", en: "It's a good season for a trip.", ko: "여행하기 좋은 계절입니다.",
+            w: [["It's", "그것은 ~입니다"], ["a good season", "좋은 계절"], ["for a trip.", "여행하기에"]] }
+        ]
+      },
+      {
+        tag: "하고 싶은 것 · I want to ~",
+        q: { id: "b3-q7", en: "Where do you want to travel?", ko: "어디로 여행 가고 싶으신가요?",
+          w: [["Where", "어디로"], ["do you want to travel?", "여행하고 싶나요"]],
+          alt: [{ id: "b3-q7-alt1", en: "Is there a place you'd like to visit?", ko: "가 보고 싶은 곳이 있나요?", w: [["Is there", "~이 있나요"], ["a place", "곳"], ["you'd like to visit?", "가 보고 싶은 (would like to = ~하고 싶다)"]] }] },
+        a: [
+          { id: "b3-q7-1", en: "I want to go to Japan.", ko: "일본에 가고 싶습니다.",
+            w: [["I want to go", "가고 싶습니다 (틀: I want to + 하고 싶은 일)"], ["to Japan.", "일본에"]] },
+          { id: "b3-q7-2", en: "Because it's close and the food is good.", ko: "가깝고 음식이 맛있기 때문입니다.",
+            w: [["Because", "왜냐하면"], ["it's close", "가깝고"], ["and the food is good.", "음식이 맛있습니다"]] },
+          { id: "b3-q7-3", en: "I went there once, and I want to go again.", ko: "한 번 가 봤는데 또 가고 싶습니다.",
+            w: [["I went there", "거기에 갔습니다 (go의 과거)"], ["once,", "한 번"], ["and I want to go again.", "그리고 또 가고 싶습니다"]] }
+        ]
+      },
+      {
+        tag: "지난 일 · Last weekend, I ~",
+        q: { id: "b3-q8", en: "What did you do last weekend?", ko: "지난 주말에 무엇을 하셨나요?",
+          w: [["What did you do", "무엇을 했나요 (did = 과거 질문)"], ["last weekend?", "지난 주말에"]],
+          alt: [{ id: "b3-q8-alt1", en: "How was your weekend?", ko: "주말은 어떠셨나요?", w: [["How was", "어땠나요"], ["your weekend?", "당신의 주말은"]] }] },
+        a: [
+          { id: "b3-q8-1", en: "Last weekend, I had dinner with my family.", ko: "지난 주말에 가족과 저녁을 먹었습니다.",
+            w: [["Last weekend,", "지난 주말에 (지난 일은 과거형으로)"], ["I had dinner", "저녁을 먹었습니다 (have의 과거)"], ["with my family.", "가족과 함께"]] },
+          { id: "b3-q8-2", en: "We went to a Korean barbecue restaurant.", ko: "고깃집에 갔습니다.",
+            w: [["We went to", "우리는 ~에 갔습니다"], ["a Korean barbecue restaurant.", "한국식 고깃집"]] },
+          { id: "b3-q8-3", en: "It was nice, because we don't eat out often.", ko: "외식을 자주 하지 않아서 좋았습니다.",
+            w: [["It was nice,", "좋았습니다"], ["because", "~ 때문에"], ["we don't eat out", "우리는 외식하지 않습니다 (eat out = 외식하다)"], ["often.", "자주"]] }
+        ]
+      }
+    ],
+    fresh: [
+      { q: "What time do you usually get up?", a: ["I usually get up at six.", "Because I have to leave home early."] },
+      { q: "What do you usually eat for breakfast?", a: ["I usually skip breakfast.", "Because I don't have time in the morning."] },
+      { q: "Do you like cooking?", a: ["Not really.", "I usually eat out, because cooking takes a long time."] },
+      { q: "What kind of movies do you like?", a: ["I like action movies.", "Because they are exciting and easy to follow."] },
+      { q: "Do you like sports?", a: ["Yes, I like watching baseball.", "I sometimes watch games on TV after work."] },
+      { q: "What's your favorite place in your city?", a: ["I like the park near my house.", "Because it's quiet and good for walking."] },
+      { q: "Do you have any pets?", a: ["No, I don't.", "I'm too busy to take care of a pet."] },
+      { q: "How do you relieve stress?", a: ["I usually take a walk.", "For example, I walk for thirty minutes after dinner."] },
+      { q: "What do you usually do with your friends?", a: ["We usually have dinner together.", "We talk about work and family."] },
+      { q: "Do you prefer summer or winter?", a: ["I prefer winter.", "Because I don't like hot weather."] },
+      { q: "What did you do last night?", a: ["Last night, I studied English at home.", "After that, I went to bed early."] },
+      { q: "What's your favorite holiday?", a: ["I like the New Year holiday the most.", "Because I can see my whole family."] },
+      { q: "Do you drink coffee?", a: ["Yes, I drink coffee every morning.", "It helps me wake up."] },
+      { q: "What do you usually do after work?", a: ["I usually go home and have dinner.", "Then I study for an hour."] },
+      { q: "Where do you usually have lunch?", a: ["I usually have lunch at the company cafeteria.", "Because it's cheap and fast."] },
+      { q: "Do you like shopping?", a: ["Not really.", "I usually buy things online, because it saves time."] },
+      { q: "What's the weather like today?", a: ["It's cold today.", "Because it's winter in Korea now."] },
+      { q: "Do you like reading?", a: ["Yes, but I don't read often.", "These days, I read the news on my phone."] },
+      { q: "What do you want to do this weekend?", a: ["I want to rest at home.", "Because I was very busy this week."] },
+      { q: "What was your favorite subject in school?", a: ["My favorite subject was math.", "Because I liked solving problems."] }
     ]
   }
 ];

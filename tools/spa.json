@@ -5,8 +5,8 @@
     "steps": [
       {"say": "Hello. Please have a seat. I'm going to ask you some questions. Let's begin."},
       {"q": "First, could you tell me your name and what you do for work?", "sec": 25, "part": 1},
-      {"q": "What do you usually do on weekends?", "sec": 25, "part": 1},
-      {"q": "What kind of food do you like, and why?", "sec": 25, "part": 1},
+      {"q": "Do you like listening to music? What kind of music do you like?", "sec": 25, "part": 1},
+      {"q": "Tell me about a restaurant you like. Why do you like it?", "sec": 25, "part": 1},
       {"say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it. I will read it twice."},
       {"passage": "Mr. Kim is a manager at a car parts company. Last month, an important delivery was two days late, because a supplier did not send the parts on time. The customer was upset and asked for a discount. Mr. Kim visited the customer in person and apologized. He also found a second supplier, so it would not happen again. In the end, the customer decided to keep working with his company."},
       {"say": "I'll read it one more time."},

@@ -4,6 +4,7 @@
   <id>-drill2.m4a  묶음에 보강 문장(x:1)이 있을 때, 보강 문장만 다루는 드릴.
   <id>-mine.m4a    질문과 답 전체. 천천히 한 번, 보통 속도로 한 번.
   <id>-mock.m4a    모의 면접. 질문 → 신호음 → 30초 침묵. 두 바퀴(둘째는 다르게 묻고 순서를 섞는다).
+  <id>-fresh.m4a   묶음에 fresh가 있을 때. 카드에 없는 질문 → 20초 답하기 → 예시 답.
 
 묶음에 둘 수 있는 값: unit("상황"이면 드릴에서 번호 뒤에 tag를 읽어 준다), askKo(드릴의 답하기 안내),
 mockSec(모의 면접 답 시간), mockKo(모의 면접 안내), fixed(둘째 바퀴도 순서를 섞지 않고 맺음말을 뺀다).
@@ -116,7 +117,22 @@ def mock():
     t.write(f'audio/{bid}-mock.m4a')
 
 
+# ---------- 처음 듣는 질문 ----------
+def fresh():
+    """카드에 없는 질문에 틀로 답한다. 질문 → 신호음 → 20초 → 낮은 신호음 → 예시 답."""
+    t = Track(); t.mark('안내')
+    t.add(K('처음 듣는 질문입니다. 외운 답은 없습니다. 신호음이 나면, 답, 이유, 예, 세 문장으로 말하세요. 낮은 신호음 뒤에 예시 답이 나옵니다. 못 알아들었으면 영어로 되물으세요.'), 1.2)
+    for n, f in enumerate(B['fresh'], 1):
+        t.mark(f"{n}: {f['q']}")
+        t.add(Q(f['q']), .4); t.beep(); t.sil(20); t.beep(440); t.sil(.7)
+        for a in f['a']: t.add(A(a, .95), .5)
+        t.sil(1.5)
+    t.add(K('끝났습니다.'), 1)
+    t.write(f'audio/{bid}-fresh.m4a')
+
+
 if any(not a.get('x') for it in items for a in it['a']): drill(False)
 if boost: drill(True)
 mine(); mock()
+if B.get('fresh'): fresh()
 tts.report()

@@ -68,6 +68,7 @@ def hear(w, lang):
 
 
 _W = dict(zip('zero one two three four five six seven eight nine ten eleven twelve'.split(), map(str, range(13))))
+_W.update(zip('twenty thirty forty fifty sixty seventy eighty ninety'.split(), map(str, range(20, 100, 10))))
 def _words(s):
     s = s.lower().replace('’', "'").replace('-', '').replace('alright', 'all right').replace('mister', 'mr')
     s = re.sub(r"\bok\b", 'okay', re.sub(r"[^0-9a-z' ]", ' ', s))

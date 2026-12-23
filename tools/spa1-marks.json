@@ -10,65 +10,65 @@
  {
   "n": 2,
   "part": 1,
-  "q": "What do you usually do on weekends?",
+  "q": "Do you like listening to music? What kind of music do you like?",
   "ask": 51.5,
-  "from": 53.6,
-  "to": 78.6
+  "from": 55.1,
+  "to": 80.1
  },
  {
   "n": 3,
   "part": 1,
-  "q": "What kind of food do you like, and why?",
-  "ask": 79.8,
-  "from": 81.8,
-  "to": 106.8
+  "q": "Tell me about a restaurant you like. Why do you like it?",
+  "ask": 81.3,
+  "from": 84.6,
+  "to": 109.6
  },
  {
   "n": 4,
   "part": 2,
   "q": "Now, please summarize the story.",
-  "ask": 165.0,
-  "from": 167.2,
-  "to": 212.2
+  "ask": 167.8,
+  "from": 169.9,
+  "to": 214.9
  },
  {
   "n": 5,
   "part": 2,
   "q": "If you were Mr. Kim, would you give the customer a discount? Why, or why not?",
-  "ask": 213.4,
-  "from": 218.2,
-  "to": 258.2
+  "ask": 216.1,
+  "from": 221.0,
+  "to": 261.0
  },
  {
   "n": 6,
   "part": 3,
   "q": "Some people like working from home. Others like working at the office. Which do you prefer, and why?",
-  "ask": 259.4,
-  "from": 265.4,
-  "to": 305.4
+  "ask": 262.1,
+  "from": 268.1,
+  "to": 308.1
  },
  {
   "n": 7,
   "part": 3,
   "q": "What do you think about people who are often late for meetings?",
-  "ask": 306.6,
-  "from": 309.9,
-  "to": 349.9
+  "ask": 309.3,
+  "from": 312.6,
+  "to": 352.6
  },
  {
   "n": 8,
   "part": 4,
   "q": "Imagine you ordered food at a restaurant, but the wrong dish arrived. What would you do?",
-  "ask": 351.1,
-  "from": 356.3,
-  "to": 396.3
+  "ask": 353.8,
+  "from": 359.1,
+  "to": 399.1
  },
  {
   "n": 9,
   "part": 5,
   "q": "Finally, please describe the place where you work now. What can you see around you?",
-  "ask": 397.5,
-  "from": 402.5,
-  "to": 442.5
+  "ask": 400.3,
+  "from": 405.2,
+  "to": 445.2
  }
 ]
