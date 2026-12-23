@@ -348,8 +348,8 @@ window.BUNDLES = [
         a: [
           { id: "b3-q3-1", en: "I drive to work.", ko: "차를 몰고 출근합니다.",
             w: [["I drive", "운전해서 갑니다"], ["to work.", "회사로"]] },
-          { id: "b3-q3-2", en: "It takes about an hour.", ko: "한 시간쯤 걸립니다.",
-            w: [["It takes", "(시간이) 걸립니다 (틀: It takes + 시간)"], ["about an hour.", "약 한 시간 (내 시간으로 바꾼다)"]] },
+          { id: "b3-q3-2", en: "It takes about fifty minutes.", ko: "50분쯤 걸립니다.",
+            w: [["It takes", "(시간이) 걸립니다 (틀: It takes + 시간)"], ["about fifty minutes.", "약 50분"]] },
           { id: "b3-q3-3", en: "I listen to English lessons on the way.", ko: "가는 길에 영어 수업을 듣습니다.",
             w: [["I listen to", "~을 듣습니다"], ["English lessons", "영어 수업"], ["on the way.", "가는 길에"]] }
         ]
