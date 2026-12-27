@@ -195,6 +195,19 @@ nav button[aria-current=page]{color:var(--acc-t)}
 .note b{font-weight:600;color:var(--ink)}
 .dscr .card-h+.line{padding-top:0}.dbar{margin:32px 4px 12px;font-size:13px;color:var(--mute);gap:12px}.dbar b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 
+/* 읽기 */
+.rp{font-size:17px;line-height:1.65;padding:4px 20px 20px}.rp p{margin:0 0 12px;white-space:pre-line}.rp p:last-child{margin:0}.rp p:first-child{font-weight:600}
+.rq{padding:20px;border-top:1px solid var(--line)}.card>.rq:first-child{border-top:0}
+.rq .qt{font-size:17px;line-height:1.5;font-weight:600;margin:0 0 12px}.rq .qt.big{font-size:20px;letter-spacing:-.01em;margin-bottom:20px}
+.op{display:flex;gap:12px;width:100%;min-height:48px;align-items:center;text-align:left;font-size:16px;line-height:1.4;padding:10px 14px;margin-top:8px;border-radius:12px;background:var(--s2);color:var(--ink);transition:background-color .16s var(--ease)}
+.op i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);width:12px;flex:none}
+.op.dk{color:var(--sub);font-size:15px}
+.op[aria-pressed=true]{background:var(--acc-soft);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.op.yes{background:var(--acc-soft);box-shadow:inset 0 0 0 1.5px var(--acc)}.op.bad{text-decoration:line-through;color:var(--sub)}
+.why{font-size:14px;line-height:1.6;color:var(--sub);margin:12px 0 0}.why b{font-weight:600;color:var(--ink)}
+.rw{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;line-height:1.5;color:var(--sub);margin:0;padding:16px 20px 20px;border-top:1px solid var(--line)}.rw dt{font-weight:600;color:var(--ink)}.rw dd{margin:0}
+.btn:disabled{opacity:.4}
+
 /* 기록 */
 .tiles{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
 .tile{background:var(--s1);border-radius:var(--r);box-shadow:var(--sh);outline:1px solid var(--line);outline-offset:-1px;padding:16px}
@@ -258,6 +271,7 @@ section.in{animation:rise .32s var(--ease)}
 
   <section id="t-talk" hidden><div id="talk"></div></section>
   <section id="t-long" hidden><div id="long"></div></section>
+  <section id="t-rc" hidden><div id="rc"></div></section>
   <section id="t-log" hidden><div id="log"></div></section>
 </main>
 
@@ -273,11 +287,13 @@ section.in{animation:rise .32s var(--ease)}
   <button data-t="read" aria-current="page"></button>
   <button data-t="talk"></button>
   <button data-t="long"></button>
+  <button data-t="rc"></button>
   <button data-t="log"></button>
 </nav>
 
 <script src="bundles.js"></script>
 <script src="daily.js"></script>
+<script src="reading.js"></script>
 <script src="media.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -287,6 +303,7 @@ const P={ // lucide 계열 선 아이콘
   book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
   mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
   head:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  page:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>',
   chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
   back:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   fwd:'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
@@ -388,9 +405,9 @@ main.addEventListener('timeupdate',()=>{renderProgress();const n=Date.now();if(n
 main.addEventListener('ended',()=>{M.want=false;dTick();renderPlayer()});
 
 // ---------- 머리 ----------
-const TITLES={read:[`${bn} · ${PLAN.stops.length}개 중 ${stopIdx+1}번째`,bt],talk:[`${bn} · ${U} ${B.items.length}개`,'말하기 점검'],long:[`${bn} · 운전 중에도`,'출퇴근 듣기'],log:[`${mdK(B.started)} 시작`,'기록']};
+const TITLES={read:[`${bn} · ${PLAN.stops.length}개 중 ${stopIdx+1}번째`,bt],talk:[`${bn} · ${U} ${B.items.length}개`,'말하기 점검'],long:[`${bn} · 운전 중에도`,'출퇴근 듣기'],rc:['20문항 · 15분 안팎','읽기 점검'],log:[`${mdK(B.started)} 시작`,'기록']};
 function header(t){const [c,h]=TITLES[t];$('#ctx').textContent=c;$('#h1').textContent=h;
-  const n=daysTo(B.test);$('#dday').replaceChildren(n>0?el('span',{},'점검까지 ',el('b',{textContent:n+'일'})):n===0?el('b',{textContent:'오늘 점검'}):el('span',{textContent:'점검 '+md(B.test)}));
+  const n=daysTo(B.test);if(t==='rc')$('#dday').replaceChildren();else $('#dday').replaceChildren(n>0?el('span',{},'점검까지 ',el('b',{textContent:n+'일'})):n===0?el('b',{textContent:'오늘 점검'}):el('span',{textContent:'점검 '+md(B.test)}));
   $('#route').hidden=t!=='read'}
 function buildRoute(){const st=PLAN.stops,n=st.length,today=day();
   const rail=el('div',{className:'rail'});
@@ -592,10 +609,57 @@ function buildLog(){
     cp,out,toast,
     el('p',{className:'note',style:'margin-top:16px',textContent:'화면을 만지거나 소리가 나는 동안, 그리고 내비로 넘어가 긴 음성이 재생되는 동안을 셉니다.'}))}
 function logText(){return ['[영어 드릴 기록 '+day()+']',...Object.keys(S.days).sort().map(d=>`${d}: ${Math.round(S.days[d]/60)}분`),
-  ...S.tests.map(t=>`말하기 ${t.d} ${t.t} ${t.b}: ${t.pass}/${t.total}${t.stuck.length?' 막힘 '+t.stuck.join(', '):''}`)].join('\n')}
+  ...S.tests.map(t=>`말하기 ${t.d} ${t.t} ${t.b}: ${t.pass}/${t.total}${t.stuck.length?' 막힘 '+t.stuck.join(', '):''}`),...(S.rc.done?[rcText()]:[])].join('\n')}
+
+// ---------- 읽기 점검 ----------
+// 푸는 중간 상태를 저장해 두어 앱을 닫았다 열어도 이어서 푼다. 시간은 이 화면을 보고 있는 동안만 센다.
+const RD=window.READING,LET='ABCD';
+const rcNew=()=>({id:RD.id,i:-1,ans:RD.pages.map(p=>p.q.map(()=>null)),sec:RD.pages.map(()=>0),done:null});
+if(!S.rc||S.rc.id!==RD.id)S.rc=rcNew();
+setInterval(()=>{const r=S.rc;if(cur==='rc'&&!document.hidden&&r.i>=0&&!r.done){r.sec[r.i]++;save()}},1000);
+function rcSum(r=S.rc){const o={s:[0,0],p:[0,0],k:{},dk:0,ss:0,ps:0};
+  RD.pages.forEach((pg,i)=>{const w=pg.p?'p':'s';o[w+'s']+=r.sec[i];pg.q.forEach((q,j)=>{const ok=r.ans[i][j]===q.c;o[w][1]++;if(ok)o[w][0]++;if(r.ans[i][j]===-1)o.dk++;const k=o.k[q.k]=o.k[q.k]||[0,0];k[1]++;if(ok)k[0]++})});return o}
+const rcText=()=>{const r=S.rc,o=rcSum();return `읽기 ${r.done} ${r.id}: 문장 ${o.s.join('/')} ${mmss(o.ss)}, 지문 ${o.p.join('/')} ${mmss(o.ps)}, 모르겠음 ${o.dk}, 답 ${r.ans.map(a=>a.map(x=>x===-1?'-':LET[x]).join('')).join(' ')}`};
+const rcPassage=pg=>el('div',{className:'rp',lang:'en'},...pg.p.map(t=>el('p',{textContent:t})));
+function rcQ(q,i,j,big){const box=el('div',{className:'rq'},el('p',{className:'qt'+(big?' big':''),lang:'en',textContent:q.q.replace('____','______')}));
+  const bs=[...q.o.map((t,n)=>[t,n]),['모르겠음',-1]].map(([t,n])=>{const b=el('button',{className:'op'+(n<0?' dk':'')},n<0?null:el('i',{textContent:LET[n]}),el('span',{lang:n<0?'ko':'en',textContent:t}));
+    b.setAttribute('aria-pressed',S.rc.ans[i][j]===n);b.onclick=()=>{S.rc.ans[i][j]=n;save();bs.forEach(x=>x.setAttribute('aria-pressed',x===b));rcNext()};return b});
+  box.append(...bs);return box}
+const rcNext=()=>{const b=$('#rcGo');if(b)b.disabled=S.rc.ans[S.rc.i].some(a=>a==null)};
+function buildRc(){const r=S.rc,root=$('#rc');
+  if(r.done)return rcResult(root);
+  if(r.i<0){const go=el('button',{className:'btn pri',textContent:'시작'});go.onclick=()=>{r.i=0;save();buildRc();scrollTo(0,0)};
+    root.replaceChildren(el('div',{className:'stage'},el('ol',{className:'steps'},
+      el('li',{},el('span',{className:'n num',textContent:'01'}),el('div',{},'빈칸 문장 10개, 지문 3개',el('small',{textContent:'이메일, 건물 공지, 비즈니스 글'}))),
+      el('li',{},el('span',{className:'n num',textContent:'02'}),el('div',{},'사전 없이 평소 속도로 풉니다',el('small',{textContent:'멈췄다가 이어서 풀어도 됩니다'}))),
+      el('li',{},el('span',{className:'n num',textContent:'03'}),el('div',{},'찍지 말고 "모르겠음"을 누르세요',el('small',{textContent:'풀이와 우리말 뜻은 끝난 뒤에 나옵니다'})))),
+      el('div',{className:'choices',style:'margin-top:0'},go)));return}
+  const pg=RD.pages[r.i],lastP=r.i===RD.pages.length-1,card=el('div',{className:'card'});
+  if(pg.p)card.append(el('div',{className:'card-h'},el('span',{textContent:pg.name})),rcPassage(pg));
+  pg.q.forEach((q,j)=>card.append(rcQ(q,r.i,j,!pg.p)));
+  const go=el('button',{className:'btn pri',id:'rcGo',textContent:lastP?'끝내고 결과 보기':'다음'});
+  go.onclick=()=>{if(lastP)r.done=day();else r.i++;save();buildRc();scrollTo(0,0)};
+  const bar=el('div',{className:'prog4',style:'margin-bottom:16px'},...RD.pages.map((_,n)=>el('i',{className:n<r.i?'done':''})));
+  root.replaceChildren(bar,card,el('div',{className:'choices',style:'margin-top:16px'},go));rcNext()}
+function rcResult(root){const r=S.rc,o=rcSum(),per=x=>Math.round(x);
+  const out=el('textarea',{className:'out',rows:4,readOnly:true,hidden:true}),toast=el('div',{className:'toast',role:'status'}),cp=el('button',{className:'btn copy',textContent:'결과 복사'});
+  cp.onclick=async()=>{out.value=rcText();out.hidden=false;out.select();let ok=false;try{await navigator.clipboard.writeText(out.value);ok=true}catch(e){ok=document.execCommand('copy')}
+    toast.textContent=ok?'복사했습니다. 대화창에 붙여 주세요':'위 글을 길게 눌러 복사해 주세요'};
+  const tile=(k,v,sec)=>el('div',{className:'tile'},el('div',{className:'k',textContent:k}),el('div',{className:'v num'},String(v[0]),el('small',{textContent:`/ ${v[1]}`})),el('div',{className:'k num',style:'margin-top:4px',textContent:`문항당 ${per(sec/v[1])}초`}));
+  let n=0;const rev=RD.pages.map((pg,i)=>{const c=el('div',{className:'card'});
+    if(pg.p)c.append(el('div',{className:'card-h'},el('span',{textContent:pg.name})),rcPassage(pg),el('div',{className:'more',textContent:'우리말'}),el('p',{className:'why',style:'margin:0;padding:12px 20px 20px',textContent:pg.ko}),
+      el('dl',{className:'rw'},...pg.words.flatMap(w=>[el('dt',{lang:'en',textContent:w[0]}),el('dd',{textContent:w[1]})])));
+    pg.q.forEach((q,j)=>{n++;const a=r.ans[i][j],ok=a===q.c;
+      c.append(el('div',{className:'rq'},el('p',{className:'qt',lang:'en',textContent:`${n}. ${q.q.replace('____','______')}`}),
+        ...q.o.map((t,m)=>m===q.c||m===a?el('div',{className:'op '+(m===q.c?'yes':'bad')},el('i',{textContent:LET[m]}),el('span',{lang:'en',textContent:t})):null),
+        el('p',{className:'why'},el('b',{textContent:ok?'맞음. ':a===-1?'모르겠음. ':'틀림. '}),q.why)))});return c});
+  root.replaceChildren(el('div',{className:'tiles',style:'grid-template-columns:1fr 1fr'},tile('빈칸 문장',o.s,o.ss),tile('지문',o.p,o.ps)),
+    el('p',{className:'note',style:'margin:16px 4px 0',textContent:`토익 읽기는 100문항 75분이라 문항당 평균 45초입니다. 20문항으로는 토익 점수를 짐작할 수 없고, 어휘·문법·속도 가운데 무엇부터 할지만 봅니다.`}),
+    el('div',{className:'list',style:'margin-top:16px'},...Object.entries(o.k).map(([k,v])=>el('div',{className:'row'},el('span',{textContent:k}),el('span',{className:'r num',textContent:v.join('/')})))),
+    cp,out,toast,el('h2',{textContent:'풀이'}),...rev)}
 
 // ---------- 탭 ----------
-const NAV={read:['book','문장'],talk:['mic','말하기'],long:['head','음성'],log:['chart','기록']};
+const NAV={read:['book','문장'],talk:['mic','말하기'],long:['head','음성'],rc:['page','읽기'],log:['chart','기록']};
 $$('nav button').forEach(b=>{const [k,l]=NAV[b.dataset.t];b.append(ic(k),l);b.onclick=()=>tab(b.dataset.t)});
 let cur='read';
 function tab(t){hideWord();if(t===cur&&t!=='talk'){scrollTo({top:0,behavior:'smooth'});return}
@@ -606,6 +670,7 @@ function tab(t){hideWord();if(t===cur&&t!=='talk'){scrollTo({top:0,behavior:'smo
   fxStop();
   if(t==='talk'){if(!main.paused)mainPause();if(!T)talkIntro();else if(T.shown)talkModel(T.shown.it,T.shown.q,T.shown.ok);else talkQ()}
   if(t==='log')buildLog();
+  if(t==='rc')buildRc();
   header(t);renderPlayer();scrollTo(0,0)}
 
 header('read');buildRoute();buildRead();buildLong();
