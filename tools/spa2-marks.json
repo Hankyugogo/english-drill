@@ -1,0 +1,94 @@
+[
+ {
+  "n": 1,
+  "part": 1,
+  "q": "Where is your hometown, and what is it like?",
+  "ask": 22.6,
+  "from": 25.0,
+  "to": 50.0
+ },
+ {
+  "n": 2,
+  "part": 1,
+  "q": "What do you usually watch on TV or on your phone?",
+  "ask": 51.2,
+  "from": 54.0,
+  "to": 79.0
+ },
+ {
+  "n": 3,
+  "part": 1,
+  "q": "Tell me about a gift you gave or received recently.",
+  "ask": 80.2,
+  "from": 83.2,
+  "to": 108.2
+ },
+ {
+  "n": 4,
+  "part": 2,
+  "q": "Now, please summarize the story.",
+  "ask": 167.4,
+  "from": 169.6,
+  "to": 214.6
+ },
+ {
+  "n": 5,
+  "part": 2,
+  "q": "What would you do if someone was sitting in your seat?",
+  "ask": 215.8,
+  "from": 218.5,
+  "to": 258.5
+ },
+ {
+  "n": 6,
+  "part": 3,
+  "q": "Some people plan everything carefully. Others decide things at the last minute. Which type are you, and why?",
+  "ask": 262.4,
+  "from": 269.0,
+  "to": 309.0
+ },
+ {
+  "n": 7,
+  "part": 3,
+  "q": "What do you think about ordering food from a machine instead of a person at a restaurant?",
+  "ask": 310.2,
+  "from": 315.1,
+  "to": 355.1
+ },
+ {
+  "n": 8,
+  "part": 4,
+  "q": "Imagine you saw a child crying alone in a shopping mall. What would you do?",
+  "ask": 359.0,
+  "from": 363.5,
+  "to": 403.5
+ },
+ {
+  "n": 9,
+  "part": 4,
+  "q": "If you could not use your phone for a week, what would be the hardest thing for you?",
+  "ask": 404.7,
+  "from": 408.8,
+  "to": 448.8
+ },
+ {
+  "pic": "m2",
+  "ask": 450.0
+ },
+ {
+  "n": 10,
+  "part": 5,
+  "q": "Please describe the picture.",
+  "ask": 453.0,
+  "from": 454.8,
+  "to": 499.8
+ },
+ {
+  "n": 11,
+  "part": 5,
+  "q": "Is your office similar to this one? How is it different?",
+  "ask": 500.9,
+  "from": 504.3,
+  "to": 539.3
+ }
+]

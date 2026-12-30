@@ -10,9 +10,9 @@
 import json, os, subprocess, sys, tempfile, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import bundles, daily, listen, reading
+from common import bundles, daily, listen, reading, mocks
 import tts
-from tts import SR, speak, sil, write_m4a
+from tts import SR, speak, speak_long, sil, write_m4a
 
 GAP_Q = 0.9   # 질문 뒤 쉼(초)
 GAP_A = 0.6   # 답 문장 사이 쉼(초)
@@ -42,13 +42,15 @@ for b in data:
         jobs.append((it['q'], 'Q', Q_SPEED))
         jobs += [(x, 'Q', Q_SPEED) for x in it['q'].get('alt', [])]
         jobs += [(a, 'A', A_SPEED) for a in it['a']]
+        if it.get('f'):   # 이어지는 질문과 그 답(듣고 요약, 그림 묶음)
+            jobs.append((it['f']['q'], 'Q', Q_SPEED)); jobs += [(a, 'A', A_SPEED) for a in it['f']['a']]
 for s, _, _ in jobs:
     w = ''.join(x[0] + ' ' for x in s['w']).strip()
     assert w == s['en'], (w, s['en'])
 
 clip = {}
 for s, role, speed in jobs:
-    clip[s['id']] = speak(role, s['en'], speed)
+    clip[s['id']] = speak_long(role, s['en'], speed) if s.get('p') else speak(role, s['en'], speed)   # p: 여러 문장으로 된 지문
     write_m4a(clip[s['id']], f"audio/{s['id']}.m4a")
 print('문장', len(jobs))
 
@@ -68,6 +70,13 @@ for b in data:
     for l in b['long']:
         pcm = decode(l['file'])
         media[l['file']] = {'dur': round(len(pcm) / SR, 2), 'peaks': peaks(pcm)}
+for m in mocks():   # 모의시험(tools/make_spa.py가 만든 것). 그림이 나오는 때를 함께 적는다
+    f = f"audio/{m['id']}.m4a"
+    if not os.path.exists(f): continue
+    pcm = decode(f); media[f] = {'dur': round(len(pcm) / SR, 2), 'peaks': peaks(pcm)}
+    marks = f"tools/{m['id']}-marks.json"
+    pics = [[x['ask'], x['pic']] for x in (json.load(open(marks)) if os.path.exists(marks) else []) if x.get('pic')]
+    if pics: media[f]['pic'] = pics
 for d in daily():   # 출근길 이어 듣기(tools/make_daily.py가 만든 것)
     f = f"audio/{d['id']}.m4a"
     if os.path.exists(f): pcm = decode(f); media[f] = {'dur': round(len(pcm) / SR, 2), 'peaks': peaks(pcm)}

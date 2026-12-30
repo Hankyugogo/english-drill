@@ -23,7 +23,7 @@ PROBLEMS = []   # (역할, 원문, 받아쓴 글)
 
 # 읽는 법을 바꿔 주는 말. 영어: 이름·지명·숫자. 받아쓰기로 견줘 가장 가깝게 들린 표기를 골랐다.
 SAY = {'Daelim': 'Dae-lim', 'Seongnam': 'Sung-nahm', 'DL E&C': 'D L E and C',
-       '2017': 'twenty seventeen', '2022': 'twenty twenty-two', '2023': 'twenty twenty-three', '2025': 'twenty twenty-five',
+       '2017': 'twenty seventeen', '2020': 'twenty twenty', '2022': 'twenty twenty-two', '2023': 'twenty twenty-three', '2025': 'twenty twenty-five',
        '572': 'five hundred seventy-two', '120 billion': 'one hundred twenty billion', '"unwind"': 'unwind', 'INVITATION TO BID': 'Invitation to bid.', '$20 million': 'twenty million dollars'}
 # 한국어 안내: 숫자와 영어 글자를 소리 나는 대로.
 KSAY = {'DL이앤씨': '디엘 이앤씨', 'AI': '에이아이', '6개 동 572세대': '여섯 개 동 오백칠십이 세대', '1,200억 원': '천이백억 원',
@@ -120,6 +120,14 @@ def speak(role, text, speed=1.0, tries=5):
 
 
 def sil(sec): return np.zeros(int(sec * SR), np.float32)
+
+
+def speak_long(role, text, speed=1.0, gap=.45):
+    """긴 글을 문장마다 읽어 잇는다(한 번에 읽히면 틀린 곳을 받아쓰기로 못 잡는다)."""
+    out = []
+    for s in re.split(r'(?<=[.!?])\s+', re.sub(r'\b(Mr|Mrs|Ms|Dr)\. ', r'\1 ', text)):
+        out += [speak(role, s, speed), sil(gap)]
+    return np.concatenate(out[:-1])
 
 
 def beep(hz=660, sec=.18, amp=.15):

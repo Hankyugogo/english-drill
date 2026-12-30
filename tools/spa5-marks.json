@@ -1,0 +1,134 @@
+[
+ {
+  "n": 1,
+  "part": 0,
+  "q": "How are you today?",
+  "ask": 21.9,
+  "from": 23.2,
+  "to": 33.2
+ },
+ {
+  "n": 2,
+  "part": 0,
+  "q": "Did you have any trouble getting here?",
+  "ask": 34.4,
+  "from": 36.5,
+  "to": 51.5
+ },
+ {
+  "n": 3,
+  "part": 1,
+  "q": "First, please introduce yourself briefly.",
+  "ask": 55.2,
+  "from": 57.5,
+  "to": 87.5
+ },
+ {
+  "n": 4,
+  "part": 1,
+  "q": "What do you usually do on your way home from work?",
+  "ask": 88.7,
+  "from": 91.4,
+  "to": 116.4
+ },
+ {
+  "n": 5,
+  "part": 1,
+  "q": "What was the last thing you bought for yourself?",
+  "ask": 117.6,
+  "from": 120.1,
+  "to": 145.1
+ },
+ {
+  "n": 6,
+  "part": 2,
+  "q": "Would you like me to read it again?",
+  "ask": 175.8,
+  "from": 177.7,
+  "to": 183.7
+ },
+ {
+  "n": 7,
+  "part": 2,
+  "q": "Now, please summarize the story.",
+  "ask": 210.4,
+  "from": 212.5,
+  "to": 257.5
+ },
+ {
+  "n": 8,
+  "part": 2,
+  "q": "If you were Maria, what would you do?",
+  "ask": 258.7,
+  "from": 260.8,
+  "to": 295.8
+ },
+ {
+  "n": 9,
+  "part": 2,
+  "q": "Is family more important than work to you? Why?",
+  "ask": 297.0,
+  "from": 300.0,
+  "to": 335.0
+ },
+ {
+  "n": 10,
+  "part": 3,
+  "q": "Do you think people should be able to choose their own working hours?",
+  "ask": 338.9,
+  "from": 342.5,
+  "to": 382.5
+ },
+ {
+  "n": 11,
+  "part": 3,
+  "q": "What could be a problem with that?",
+  "ask": 383.7,
+  "from": 385.6,
+  "to": 420.6
+ },
+ {
+  "n": 12,
+  "part": 4,
+  "q": "Imagine your company asked you to teach a one-hour class to new employees. What would you teach?",
+  "ask": 424.5,
+  "from": 430.3,
+  "to": 470.3
+ },
+ {
+  "n": 13,
+  "part": 4,
+  "q": "How would you prepare for it?",
+  "ask": 471.5,
+  "from": 473.3,
+  "to": 508.3
+ },
+ {
+  "pic": "m5",
+  "ask": 509.4
+ },
+ {
+  "n": 14,
+  "part": 5,
+  "q": "Please describe the graph.",
+  "ask": 512.2,
+  "from": 513.9,
+  "to": 563.9
+ },
+ {
+  "n": 15,
+  "part": 5,
+  "q": "Why do you think electricity use was the highest in July?",
+  "ask": 565.1,
+  "from": 568.2,
+  "to": 598.2
+ },
+ {
+  "n": 16,
+  "part": 5,
+  "q": "How can an office save electricity?",
+  "ask": 599.4,
+  "from": 601.5,
+  "to": 631.5
+ }
+]

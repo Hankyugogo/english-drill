@@ -196,6 +196,12 @@ nav button[aria-current=page]{color:var(--acc-t)}
 .tr[aria-current=true] .tt b{color:var(--acc-t)}
 .note{font-size:14px;color:var(--sub);line-height:1.6;margin:24px 4px 0}
 .note b{font-weight:600;color:var(--ink)}
+.pic{margin:0 16px 12px;border-radius:12px;overflow:hidden;background:#f6f3ec;outline:1px solid var(--line);outline-offset:-1px}.pic img{display:block;width:100%;height:auto;aspect-ratio:640/420}
+.stage .pic{margin:16px 0 0}.mpic{margin-top:16px}.mpic .pic{margin:0}.mpic p{font-size:13px;color:var(--mute);line-height:1.5;margin:0 4px}
+.line.pas{padding-right:20px}.line.pas .en{font-size:17px;font-weight:500;line-height:1.6;letter-spacing:0}.line.pas.shut .en,.line.pas.shut .ko{display:none}.line.pas .chip{display:block;margin-bottom:10px}.line.pas.shut .chip{margin-bottom:0}
+.line.fq{padding-top:12px;padding-bottom:12px}.line.fq .en{font-size:17px}
+.dial.sm{width:112px;height:112px;margin:12px auto 8px}.dial.sm .big{font-size:40px}.dial.sm .say{font-size:18px}.dial.sm .lab{font-size:12px}
+.qtext.pas{font-size:15px;font-weight:500;line-height:1.6;text-align:left}
 .dscr .card-h+.line{padding-top:0}.dbar{margin:32px 4px 12px;font-size:13px;color:var(--mute);gap:12px}.dbar b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 
 /* 읽기 */
@@ -346,15 +352,24 @@ const mmss=s=>isFinite(s)&&s>0?`${s/60|0}:${String(s%60|0).padStart(2,'0')}`:'0:
 const KEY='engdrill-v1';
 let S={days:{},tests:[],repeat:true};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-// 보는 묶음: 고른 적이 있으면 그것, 새 묶음이 생기면 새 묶음부터.
-if(S.seen!==ALL[ALL.length-1].id){S.seen=S.cur=ALL[ALL.length-1].id;save()}
-const B=ALL.find(b=>b.id===S.cur)||ALL[ALL.length-1],U=B.unit||'질문';
+// 보는 묶음: 고른 적이 있으면 그것. 노선의 날짜가 되어 다음 묶음 차례가 오면 그 묶음을 연다. 날짜가 안 된 묶음은 골라서 미리 볼 수 있다.
+const DUE=(()=>{const t=day();let d=ALL[0];ALL.forEach(b=>{const st=PLAN.stops.find(x=>x.id===b.id);if(!st||st.from<=t)d=b});return d})();
+if(S.seen!==DUE.id){S.seen=S.cur=DUE.id;save()}
+const B=ALL.find(b=>b.id===S.cur)||DUE,U=B.unit||'질문';
+// 묶음 종류에 따라 달라지는 말(sum 듣고 요약, pic 그림·도표).
+const KIND={sum:{hear:'이야기를 듣는 중',say:'세 문장으로 요약하세요',peek:'글 보기',s1:'이야기는 글 없이 소리로만 나옵니다',s2:'이야기가 끝나면 3초를 셉니다',s3:"It's about ~.부터"},
+  pic:{hear:'질문을 듣는 중',say:'그림을 설명하세요',peek:'질문 보기',s1:'그림을 보고 답합니다',s2:'질문이 끝나면 3초를 셉니다',s3:'This is a picture of ~.부터'}}[B.kind]
+  ||{hear:'질문을 듣는 중',say:'영어로 답하세요',peek:'질문 보기',s1:'묻는 말도 가끔 바뀝니다',s2:'질문이 끝나면 3초를 셉니다',s3:'막히면 Let me think for a second.부터'};
 const pickBundle=id=>{if(id===B.id)return;S.cur=id;save();location.reload()};
 // 출근길 이어 듣기: 한 회가 파일 하나. 끝까지 들으면 다음 날부터 다음 회가 나온다. 어느 묶음을 보든 음성 목록 맨 위에 둔다.
 const DAILY=window.DAILY||[];S.daily=S.daily||{};
 const dIdx=()=>{const i=DAILY.findIndex(d=>!S.daily[d.id]||S.daily[d.id]===day());return i<0?DAILY.length-1:i};
 const DI=dIdx(),D=DAILY[DI];
 if(D)B.long=[{file:`audio/${D.id}.m4a`,title:'오늘 이어 듣기',note:`${DI+1}회 ${D.topic} · 복습, 새 질문 ${D.fresh.length}개, 요약 ${D.sum.length}개`,daily:D.id},...B.long];
+// 모의시험: 날짜가 된 것 가운데 아직 끝까지 듣지 않은 것을 음성 목록 끝에 둔다. 모두 들었으면 가장 최근 것만 남긴다.
+const MOCKS=window.MOCKS||[];S.mock=S.mock||{};
+{const due=MOCKS.filter(m=>m.from<=day()&&MEDIA[`audio/${m.id}.m4a`]),todo=due.filter(m=>!S.mock[m.id]||S.mock[m.id]===day());   // 들은 날에는 남겨 둔다(녹음이 안 됐으면 다시 할 수 있게)
+  (todo.length?todo:due.slice(-1)).forEach(m=>B.long.push({file:`audio/${m.id}.m4a`,title:m.title,note:m.note,once:true,mock:m.id}))}
 const [bn,bt]=B.title.split(' · ');
 const stopIdx=PLAN.stops.findIndex(s=>s.id===B.id);
 
@@ -424,7 +439,7 @@ main.addEventListener('play',()=>{if(main.src===SILENT)return;if('mediaSession' 
 main.addEventListener('pause',()=>{if(main.src===SILENT)return;if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';renderPlayer();bgFlush();dTick()});
 main.addEventListener('loadedmetadata',()=>{pos();renderPlayer()});
 main.addEventListener('timeupdate',()=>{renderProgress();const n=Date.now();if(n-lastPos>5000){lastPos=n;pos();dTick()}});
-main.addEventListener('ended',()=>{M.want=false;dTick();renderPlayer()});
+main.addEventListener('ended',()=>{M.want=false;dTick();const l=M.i!=null?B.long[M.i]:null;if(l&&l.mock){S.mock[l.mock]=day();save()}renderPlayer()});
 
 // ---------- 머리 ----------
 const TITLES={read:[`${bn} · ${PLAN.stops.length}개 중 ${stopIdx+1}번째`,bt],talk:[`${bn} · ${U} ${B.items.length}개`,'말하기 점검'],long:[`${bn} · 운전 중에도`,'출퇴근 듣기'],rc:['','공부'],log:[`${mdK(B.started)} 시작`,'기록']};
@@ -463,23 +478,31 @@ function words(s){const en=el('div',{className:'en',lang:'en'});
   s.w.forEach(([t,m],i)=>{const c0=t.replace(/[.,?!]+$/,''),k=i||/^I\b/.test(c0)?c0:c0[0].toLowerCase()+c0.slice(1),sp=el('span',{className:'w'+(inVoc(k)?' kept':''),textContent:t,tabIndex:0});sp.dataset.k=k;
     const f=()=>showWord(sp,t,m,s.en,k);sp.onclick=e=>{e.stopPropagation();f()};sp.onkeydown=e=>{if(e.key==='Enter')f()};
     en.append(sp,i<s.w.length-1?' ':'')});return en}
-function line(s,isQ){
+function line(s,isQ,btn){
   const txt=el('div',{className:'txt'},words(s),el('div',{className:'ko',textContent:s.ko}));
   if(!isQ)txt.append(el('div',{className:'peek',role:'button',tabIndex:0,textContent:'영어 보기'}));
   if(isQ&&s.alt)s.alt.forEach(a=>txt.append(el('div',{className:'alt'},el('i',{textContent:'이렇게도'}),el('span',{lang:'en',textContent:a.en}))));
-  const row=el('div',{className:'line'+(isQ?' q':'')},txt);row.dataset.id=s.id;
-  if(!isQ){const b=el('button',{className:'ib',ariaLabel:'이 문장 듣기'},ic('vol'));
+  const row=el('div',{className:'line'+(isQ?' q':'')+(btn?' fq':'')},txt);row.dataset.id=s.id;
+  if(!isQ||btn){const b=el('button',{className:'ib',ariaLabel:'이 문장 듣기'},ic('vol'));
     b.onclick=e=>{e.stopPropagation();row.classList.contains('playing')?fxStop():playClip(s.id)};row.append(b)}
   row.onclick=()=>{if(row.closest('.ko-only')&&!isQ)row.classList.add('shown')};
   return row}
-function card(head,q,answers,{model,playQ}={}){
+function picEl(id){return el('div',{className:'pic'},el('img',{src:`pics/${id}.svg`,alt:'설명할 그림'}))}
+function card(head,q,answers,{model,playQ,it}={}){
   const c=el('div',{className:'card'}),h=el('div',{className:'card-h'},el('span',{textContent:head}));
   const b=el('button',{className:'ib',ariaLabel:head+' 이어 듣기'},ic('vol'));
   b.onclick=()=>b.classList.contains('on')?fxStop():(q?playCard(playQ||q,{btn:b}):playClip(answers[0].id,{btn:b}));
   if(q)h.append(b);c.append(h);c._btn=b;
-  if(q)c.append(line(model?Object.assign({},q,{alt:null}):q,true));
-  let more=false;answers.forEach((a,i)=>{if(a.x&&!more&&i>0&&!answers[i-1].x){more=true;c.append(el('div',{className:'more',textContent:'이어서 말하기'}))}c.append(line(a))});return c}
-function buildRead(){const r=$('#read');if(B.note)r.append(el('p',{className:'bnote',textContent:B.note}));if(B.rescue)r.append(card('막힐 때',null,[B.rescue]));B.items.forEach((it,n)=>r.append(card(U+' '+(n+1)+(it.tag?' · '+it.tag:''),it.q,it.a)))}
+  if(it&&it.pic)c.append(picEl(it.pic));
+  if(q){const ql=line(model?Object.assign({},q,{alt:null}):q,true);
+    if(q.p){ql.classList.add('pas');   // 지문은 듣고 요약해 본 뒤에 펴 본다
+      if(!model){ql.classList.add('shut');const t=el('button',{className:'chip',textContent:'글 보기'});t.setAttribute('aria-pressed',false);
+        t.onclick=e=>{e.stopPropagation();const shut=ql.classList.toggle('shut');t.textContent=shut?'글 보기':'글 접기';t.setAttribute('aria-pressed',!shut)};ql.querySelector('.txt').prepend(t)}}
+    c.append(ql)}
+  let more=false;answers.forEach((a,i)=>{if(a.x&&!more&&i>0&&!answers[i-1].x){more=true;c.append(el('div',{className:'more',textContent:'이어서 말하기'}))}c.append(line(a))});
+  if(it&&it.f){c.append(el('div',{className:'more',textContent:'이어지는 질문'}),line(it.f.q,true,true));it.f.a.forEach(a=>c.append(line(a)))}
+  return c}
+function buildRead(){const r=$('#read');if(B.note)r.append(el('p',{className:'bnote',textContent:B.note}));if(B.rescue)r.append(card('막힐 때',null,[B.rescue]));B.items.forEach((it,n)=>r.append(card(U+' '+(n+1)+(it.tag?' · '+it.tag:''),it.q,it.a,{it})))}
 function setView(ko){$('#vEn').setAttribute('aria-pressed',!ko);$('#vKo').setAttribute('aria-pressed',ko);
   $('#read').classList.toggle('ko-only',ko);$$('#read .line.shown').forEach(l=>l.classList.remove('shown'))}
 $('#vEn').onclick=()=>setView(false);$('#vKo').onclick=()=>setView(true);
@@ -493,9 +516,9 @@ function talkIntro(){fxStop();T=null;
   const lt=S.tests.filter(t=>t.b===B.id).pop();
   $('#talk').replaceChildren(el('div',{className:'stage'},
     el('ol',{className:'steps'},
-      el('li',{},el('span',{className:'n num',textContent:'01'}),el('div',{},`${U} ${B.items.length}개가 순서를 바꿔 나옵니다`,el('small',{textContent:'묻는 말도 가끔 바뀝니다'}))),
-      el('li',{},el('span',{className:'n num',textContent:'02'}),el('div',{},'질문이 끝나면 3초를 셉니다',el('small',{textContent:'화면을 보지 말고 소리 내어 답하세요'}))),
-      el('li',{},el('span',{className:'n num',textContent:'03'}),el('div',{},B.said||'세 문장 이상 말했으면 "말했다"',el('small',{lang:'en',textContent:'막히면 Let me think for a second.부터'})))),
+      el('li',{},el('span',{className:'n num',textContent:'01'}),el('div',{},`${U} ${B.items.length}개가 순서를 바꿔 나옵니다`,el('small',{textContent:KIND.s1}))),
+      el('li',{},el('span',{className:'n num',textContent:'02'}),el('div',{},KIND.s2,el('small',{textContent:B.kind==='pic'?'소리 내어 답하세요':'화면을 보지 말고 소리 내어 답하세요'}))),
+      el('li',{},el('span',{className:'n num',textContent:'03'}),el('div',{},B.said||'세 문장 이상 말했으면 "말했다"',el('small',{lang:'en',textContent:KIND.s3})))),
     el('div',{className:'choices',style:'margin-top:0'},go)),
     ...(lt?[el('p',{className:'last num',textContent:`지난번 ${md(lt.d)} ${lt.t} · ${lt.pass}/${lt.total}`})]:[]))}
 function talkStart(){const o=B.items.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
@@ -506,12 +529,12 @@ function dial(){const NS='http://www.w3.org/2000/svg',s=document.createElementNS
 function talkQ(){
   const it=B.items[T.o[T.i]],pool=[it.q,...(it.q.alt||[])],q=T.q&&T.qi===T.i?T.q:pool[Math.random()*pool.length|0];T.q=q;T.qi=T.i;let tm;
   const D=dial(),status=el('div',{className:'status',textContent:''});
-  const qtext=el('p',{className:'qtext',lang:'en',textContent:q.en,hidden:true});
+  const qtext=el('p',{className:'qtext'+(q.p?' pas':''),lang:'en',textContent:q.en,hidden:true});if(it.pic)D.box.classList.add('sm');
   const choices=el('div',{className:'choices',hidden:true});
-  const again=el('button',{textContent:'다시 듣기'}),peek=el('button',{textContent:'질문 보기'});
+  const again=el('button',{textContent:'다시 듣기'}),peek=el('button',{textContent:KIND.peek});
   const ask=()=>{clearInterval(tm);D.arc.classList.remove('run');choices.hidden=true;
-    D.c.replaceChildren(ic('head'),el('div',{className:'lab',textContent:'질문을 듣는 중'}));status.textContent='';
-    const go=()=>{let s=3;D.c.replaceChildren(el('div',{className:'big num',textContent:s}));status.textContent='영어로 답하세요';choices.hidden=false;
+    D.c.replaceChildren(ic('head'),el('div',{className:'lab',textContent:KIND.hear}));status.textContent='';
+    const go=()=>{let s=3;D.c.replaceChildren(el('div',{className:'big num',textContent:s}));status.textContent=KIND.say;choices.hidden=false;
       requestAnimationFrame(()=>requestAnimationFrame(()=>D.arc.classList.add('run')));
       tm=setInterval(()=>{s--;if(s>0)D.c.replaceChildren(el('div',{className:'big num',textContent:s}));else{clearInterval(tm);D.c.replaceChildren(el('div',{className:'say',textContent:'말하세요'}))}},1000)};
     playClip(q.id,{onend:go,onfail:()=>{qtext.hidden=false;peek.remove();status.textContent='소리를 받지 못해 글로 보여 드립니다';go()}})};
@@ -520,13 +543,13 @@ function talkQ(){
   choices.append(Object.assign(el('button',{className:'btn',textContent:'막혔다'}),{onclick:()=>pick(false)}),
                  Object.assign(el('button',{className:'btn pri',textContent:'말했다'}),{onclick:()=>pick(true)}));
   $('#talk').replaceChildren(el('div',{className:'stage'},prog4(),el('div',{className:'step num',textContent:`${T.i+1} / ${T.o.length}`}),
-    D.box,status,qtext,choices,el('div',{className:'links'},again,peek)));
+    ...(it.pic?[picEl(it.pic)]:[]),D.box,status,qtext,choices,el('div',{className:'links'},again,peek)));
   ask()}
 function talkModel(it,q,ok){
   const last=T.i===T.o.length-1;
   const next=el('button',{className:'btn pri',textContent:last?'결과 보기':'다음 '+U});
   next.onclick=()=>{fxStop();T.shown=null;if(last)talkEnd();else{T.i++;talkQ()}};
-  const c=card('모범 답',q,it.a,{model:true,playQ:it.q});
+  const c=card('모범 답',q,it.a,{model:true,playQ:it.q,it});
   $('#talk').replaceChildren(el('div',{className:'verdict '+(ok?'ok':'no'),textContent:ok?'말했다. 모범 답과 비교해 보세요':'막혔다. 따라 말해 보세요'}),c,el('div',{className:'choices',style:'margin-top:16px'},next));
   const m=MEDIA[`audio/${it.q.id}-all.m4a`];
   if(m)fxPlay(`audio/${it.q.id}-all.m4a`,m.segs,{btn:c._btn,from:Math.max(0,m.segs[1][1]-.1)});
@@ -559,6 +582,7 @@ function buildLong(){
     el('div',{className:'np'},el('div',{className:'k',id:'npK'}),el('div',{className:'t',id:'npT'}),el('div',{className:'n',id:'npN'}),
       waveEl,el('div',{className:'times num'},el('span',{id:'npC',textContent:'0:00'}),el('span',{id:'npD',textContent:'0:00'})),
       el('div',{className:'ctrl'},rep,back,pp,fwd,nx)),
+    el('div',{className:'mpic',id:'mpic',hidden:true}),
     tracks,
     el('p',{className:'note'},el('b',{textContent:'재생을 누른 뒤 내비로 넘어가도 계속 나옵니다. '}),'잠금 화면과 차량 화면에서도 멈추고 15초씩 옮길 수 있고, 끝나면 처음부터 다시 나옵니다.'+(D?' 오늘 이어 듣기는 끝까지 들으면 다음 날 다음 회로 바뀝니다.':'')),
     ...dailyScript());
@@ -586,7 +610,12 @@ function renderPlayer(){const i=M.i??0,l=B.long[i],playing=!main.paused;
   $('#bigPP').replaceChildren(solid(playing?'pause':'play'));$('#bigPP').ariaLabel=playing?'멈춤':'재생';
   $$('#long .tr').forEach((b,j)=>{const on=j===M.i;b.setAttribute('aria-current',on);b.querySelector('.no').replaceChildren(on&&playing?ic('wave'):document.createTextNode(j+1))});
   renderProgress()}
-function renderProgress(){const d=(M.i==null?(MEDIA[B.long[0].file]||{}).dur:main.duration||(MEDIA[B.long[M.i].file]||{}).dur)||0,c=M.i==null?0:main.currentTime,f=d?c/d:0;
+// 모의시험의 그림: 그림 과제에 이르면 보여 준다(MEDIA의 pic은 [나오는 때, 그림 id]).
+function mockPic(){const box=$('#mpic');if(!box)return;const l=M.i!=null?B.long[M.i]:null,ps=l&&(MEDIA[l.file]||{}).pic;
+  if(!ps){box.hidden=true;box.dataset.k='';return}
+  const now=ps.filter(x=>main.currentTime>=x[0]-.5).pop(),k=now?now[1]:'wait';box.hidden=false;if(box.dataset.k===k)return;box.dataset.k=k;
+  box.replaceChildren(now?picEl(k):el('p',{textContent:'마지막 과제에서 설명할 그림이 여기에 나옵니다. 화면을 켜 두세요.'}))}
+function renderProgress(){mockPic();const d=(M.i==null?(MEDIA[B.long[0].file]||{}).dur:main.duration||(MEDIA[B.long[M.i].file]||{}).dur)||0,c=M.i==null?0:main.currentTime,f=d?c/d:0;
   $('#miniPB').style.width=f*100+'%';$('#miniS').textContent=`${mmss(c)} / ${mmss(d)}`;
   if(!waveEl||!W.length)return;const k=Math.round(f*W.length);W.forEach((b,j)=>b.classList.toggle('on',j<k));
   $('#npC').textContent=mmss(c);$('#npD').textContent=mmss(d)}
@@ -617,7 +646,7 @@ function buildLog(){
   cp.onclick=async()=>{out.value=logText();out.hidden=false;out.select();let ok=false;
     try{await navigator.clipboard.writeText(out.value);ok=true}catch(e){ok=document.execCommand('copy')}
     toast.textContent=ok?'복사했습니다. 대화창에 붙여 주세요':'위 글을 길게 눌러 복사해 주세요'};
-  const st=PLAN.stops,map=el('div',{className:'line-map'});
+  const st=PLAN.stops,map=el('div',{className:'line-map'}),mk=MOCKS.filter(m=>m.id!=='spa1'&&m.from<PLAN.mock).map(m=>md(m.from));
   st.forEach((s,i)=>{const end=dAfter((st[i+1]||{from:PLAN.mock}).from,-1),best=S.tests.filter(t=>t.b===s.id).sort((a,b)=>b.pass-a.pass)[0];
     const state=today>end?'done':today>=s.from?'now':'';
     const has=ALL.some(b=>b.id===s.id),row=el('div',{className:'st '+state+(has?' tap':'')},el('span',{className:'dot'}),
@@ -634,6 +663,7 @@ function buildLog(){
       el('div',{className:'tile'},el('div',{className:'k',textContent:'최근 말하기'}),
         el('div',{className:'v num'},lt?String(lt.pass):'–',el('small',{textContent:lt?`/ ${lt.total} · ${md(lt.d)}`:''})))),
     el('h2',{textContent:'2월 면접까지'}),map,
+    ...(mk.length?[el('p',{className:'note',style:'margin:12px 4px 0',textContent:`모의시험은 ${mk.join(', ')}에 봅니다. 날짜가 되면 음성 목록 끝에 나옵니다.`})]:[]),
     el('h2',{textContent:'날짜별 연습 시간'}),
     el('div',{className:'list'},...(ds.length?ds.map(d=>el('div',{className:'row'},el('span',{className:'num',textContent:md(d)}),el('span',{className:'r num',textContent:S.days[d]<30?'1분 미만':Math.round(S.days[d]/60)+'분'}))):[el('div',{className:'empty',textContent:'아직 없습니다'})])),
     el('h2',{textContent:'말하기 결과'}),
@@ -905,9 +935,9 @@ function tab(t){hideWord();if(t==='rc'&&t===cur&&(rv==='part'||rv==='check')){rd
 
 header('read');buildRoute();buildRead();buildLong();
 // 카드·문장 소리를 미리 받아 둔다(누르자마자 나오게).
-setTimeout(()=>{B.items.forEach(it=>{[it.q,...(it.q.alt||[])].forEach(q=>src(`audio/${q.id}.m4a`).catch(()=>{}));src(`audio/${it.q.id}-all.m4a`).catch(()=>{});it.a.forEach(a=>src(`audio/${a.id}.m4a`).catch(()=>{}))});if(B.rescue)src(`audio/${B.rescue.id}.m4a`).catch(()=>{})},800);
+setTimeout(()=>{B.items.forEach(it=>{[it.q,...(it.q.alt||[])].forEach(q=>src(`audio/${q.id}.m4a`).catch(()=>{}));src(`audio/${it.q.id}-all.m4a`).catch(()=>{});it.a.concat(it.f?[it.f.q,...it.f.a]:[]).forEach(a=>src(`audio/${a.id}.m4a`).catch(()=>{}));if(it.pic)new Image().src=`pics/${it.pic}.svg`});if(B.rescue)src(`audio/${B.rescue.id}.m4a`).catch(()=>{})},800);
 // 긴 음성은 캐시에만 받아 둔다(터널에서도 나오게).
-setTimeout(()=>{B.long.forEach(l=>fetch(l.file).catch(()=>{}));const nx=DAILY[DI+1];if(nx)fetch(`audio/${nx.id}.m4a`).catch(()=>{});
+setTimeout(()=>{B.long.forEach(l=>{fetch(l.file).catch(()=>{});((MEDIA[l.file]||{}).pic||[]).forEach(x=>{new Image().src=`pics/${x[1]}.svg`})});const nx=DAILY[DI+1];if(nx)fetch(`audio/${nx.id}.m4a`).catch(()=>{});
   const l=LS[lsIdx()];[...l.s.map((_,i)=>l.id+'s'+i),l.id+'t'].forEach(f=>fetch(`audio/${f}.m4a`).catch(()=>{}))},3000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>

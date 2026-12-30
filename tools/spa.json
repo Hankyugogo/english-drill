@@ -1,24 +1,696 @@
 {
-  "spa1": {
-    "title": "진단 모의시험 1회",
-    "intro": "진단 모의시험입니다. 실제 시험처럼 처음 듣는 질문이 나옵니다. 신호음이 나면 영어로 답하고, 낮은 신호음이 나면 멈춥니다. 못 알아들었으면 못 알아들었다고 영어로 말하세요. 틀려도 되니 끝까지 말하세요.",
-    "steps": [
-      {"say": "Hello. Please have a seat. I'm going to ask you some questions. Let's begin."},
-      {"q": "First, could you tell me your name and what you do for work?", "sec": 25, "part": 1},
-      {"q": "Do you like listening to music? What kind of music do you like?", "sec": 25, "part": 1},
-      {"q": "Tell me about a restaurant you like. Why do you like it?", "sec": 25, "part": 1},
-      {"say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it. I will read it twice."},
-      {"passage": "Mr. Kim is a manager at a car parts company. Last month, an important delivery was two days late, because a supplier did not send the parts on time. The customer was upset and asked for a discount. Mr. Kim visited the customer in person and apologized. He also found a second supplier, so it would not happen again. In the end, the customer decided to keep working with his company."},
-      {"say": "I'll read it one more time."},
-      {"passage": "@prev"},
-      {"q": "Now, please summarize the story.", "sec": 45, "part": 2},
-      {"q": "If you were Mr. Kim, would you give the customer a discount? Why, or why not?", "sec": 40, "part": 2},
-      {"q": "Some people like working from home. Others like working at the office. Which do you prefer, and why?", "sec": 40, "part": 3},
-      {"q": "What do you think about people who are often late for meetings?", "sec": 40, "part": 3},
-      {"q": "Imagine you ordered food at a restaurant, but the wrong dish arrived. What would you do?", "sec": 40, "part": 4},
-      {"q": "Finally, please describe the place where you work now. What can you see around you?", "sec": 40, "part": 5},
-      {"say": "That's the end of the test. Thank you for your time."}
-    ],
-    "outro": "끝났습니다. 녹음을 멈추세요."
-  }
+ "spa1": {
+  "title": "진단 모의시험 1회",
+  "intro": "진단 모의시험입니다. 실제 시험처럼 처음 듣는 질문이 나옵니다. 신호음이 나면 영어로 답하고, 낮은 신호음이 나면 멈춥니다. 못 알아들었으면 못 알아들었다고 영어로 말하세요. 틀려도 되니 끝까지 말하세요.",
+  "steps": [
+   {
+    "say": "Hello. Please have a seat. I'm going to ask you some questions. Let's begin."
+   },
+   {
+    "q": "First, could you tell me your name and what you do for work?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "Do you like listening to music? What kind of music do you like?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "Tell me about a restaurant you like. Why do you like it?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it. I will read it twice."
+   },
+   {
+    "passage": "Mr. Kim is a manager at a car parts company. Last month, an important delivery was two days late, because a supplier did not send the parts on time. The customer was upset and asked for a discount. Mr. Kim visited the customer in person and apologized. He also found a second supplier, so it would not happen again. In the end, the customer decided to keep working with his company."
+   },
+   {
+    "say": "I'll read it one more time."
+   },
+   {
+    "passage": "@prev"
+   },
+   {
+    "q": "Now, please summarize the story.",
+    "sec": 45,
+    "part": 2
+   },
+   {
+    "q": "If you were Mr. Kim, would you give the customer a discount? Why, or why not?",
+    "sec": 40,
+    "part": 2
+   },
+   {
+    "q": "Some people like working from home. Others like working at the office. Which do you prefer, and why?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "q": "What do you think about people who are often late for meetings?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "q": "Imagine you ordered food at a restaurant, but the wrong dish arrived. What would you do?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "q": "Finally, please describe the place where you work now. What can you see around you?",
+    "sec": 40,
+    "part": 5
+   },
+   {
+    "say": "That's the end of the test. Thank you for your time."
+   }
+  ],
+  "outro": "끝났습니다. 녹음을 멈추세요."
+ },
+ "spa2": {
+  "title": "모의시험 2회",
+  "intro": "모의시험입니다. 처음 듣는 질문이 나옵니다. 신호음이 나면 영어로 답하고, 낮은 신호음이 나면 멈춥니다. 못 알아들었으면 영어로 되물으세요. 마지막 과제에서는 화면에 그림이 나옵니다. 틀려도 되니 끝까지 말하세요.",
+  "steps": [
+   {
+    "say": "Hello. Please have a seat. I'm going to ask you some questions. Let's begin."
+   },
+   {
+    "q": "Where is your hometown, and what is it like?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "What do you usually watch on TV or on your phone?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "Tell me about a gift you gave or received recently.",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it. I will read it twice."
+   },
+   {
+    "passage": "Paul took an early train to Busan for a meeting. When he found his seat, another man was sitting there. The man said the seat was his. They compared their tickets, and both tickets had the same seat number. So Paul called a train attendant. She checked the system and found that the man's ticket was for the next day. She helped the man find an empty seat, and Paul sat down and prepared for his meeting."
+   },
+   {
+    "say": "I'll read it one more time."
+   },
+   {
+    "passage": "@prev"
+   },
+   {
+    "q": "Now, please summarize the story.",
+    "sec": 45,
+    "part": 2
+   },
+   {
+    "q": "What would you do if someone was sitting in your seat?",
+    "sec": 40,
+    "part": 2
+   },
+   {
+    "say": "Next, I would like to hear your opinion."
+   },
+   {
+    "q": "Some people plan everything carefully. Others decide things at the last minute. Which type are you, and why?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "q": "What do you think about ordering food from a machine instead of a person at a restaurant?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "say": "Now, please imagine a situation."
+   },
+   {
+    "q": "Imagine you saw a child crying alone in a shopping mall. What would you do?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "q": "If you could not use your phone for a week, what would be the hardest thing for you?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "say": "Now, please look at the picture on the screen.",
+    "pic": "m2"
+   },
+   {
+    "q": "Please describe the picture.",
+    "sec": 45,
+    "part": 5
+   },
+   {
+    "q": "Is your office similar to this one? How is it different?",
+    "sec": 35,
+    "part": 5
+   },
+   {
+    "say": "That's the end of the test. Thank you for your time."
+   }
+  ],
+  "outro": "끝났습니다. 녹음을 멈추세요."
+ },
+ "spa3": {
+  "title": "모의시험 3회",
+  "intro": "모의시험입니다. 처음 듣는 질문이 나옵니다. 신호음이 나면 영어로 답하고, 낮은 신호음이 나면 멈춥니다. 못 알아들었으면 영어로 되물으세요. 마지막 과제에서는 화면에 그림이 나옵니다. 틀려도 되니 끝까지 말하세요.",
+  "steps": [
+   {
+    "say": "Hello. Please have a seat. I'm going to ask you some questions. Let's begin."
+   },
+   {
+    "q": "What do you usually wear to work?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "Tell me about the last photo you took.",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "What do you usually do on your birthday?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it. I will read it twice."
+   },
+   {
+    "passage": "Lisa bought a coffee maker at a department store. At home, she found a small crack in the glass pot. The next day, she went back and asked for a refund. But the clerk said no, because she had already thrown away the box. Lisa asked to speak to the manager. The manager looked at the receipt and the coffee maker. He could not give her a refund, but he offered a new one in exchange, and Lisa accepted."
+   },
+   {
+    "say": "I'll read it one more time."
+   },
+   {
+    "passage": "@prev"
+   },
+   {
+    "q": "Now, please summarize the story.",
+    "sec": 45,
+    "part": 2
+   },
+   {
+    "q": "Do you think the manager made a good decision? Why?",
+    "sec": 40,
+    "part": 2
+   },
+   {
+    "say": "Next, I would like to hear your opinion."
+   },
+   {
+    "q": "Is it better to live in an apartment or in a house? Why?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "q": "Do you think people should keep studying after they finish school? Why?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "say": "Now, please imagine a situation."
+   },
+   {
+    "q": "Imagine your taxi driver took a much longer way to the airport. What would you do?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "q": "If you had to choose between a higher salary and more vacation days, which would you choose?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "say": "Now, please look at the chart on the screen.",
+    "pic": "m3"
+   },
+   {
+    "q": "Please describe the chart.",
+    "sec": 45,
+    "part": 5
+   },
+   {
+    "q": "Why do you think the park has fewer visitors in winter?",
+    "sec": 35,
+    "part": 5
+   },
+   {
+    "say": "That's the end of the test. Thank you for your time."
+   }
+  ],
+  "outro": "끝났습니다. 녹음을 멈추세요."
+ },
+ "spa4": {
+  "title": "모의시험 4회",
+  "intro": "모의시험입니다. 처음 듣는 질문이 나옵니다. 신호음이 나면 영어로 답하고, 낮은 신호음이 나면 멈춥니다. 못 알아들었으면 영어로 되물으세요. 마지막 과제에서는 화면에 그림이 나옵니다. 틀려도 되니 끝까지 말하세요.",
+  "steps": [
+   {
+    "say": "Hello. Please have a seat. I'm going to ask you some questions. Let's begin."
+   },
+   {
+    "q": "What housework do you usually do at home?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "Which app do you use the most on your phone, and why?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "Tell me about a place you visited when you were a child.",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it. I will read it twice."
+   },
+   {
+    "passage": "Tony joined a gym near his office in January. He wanted to exercise after work, but the gym was always crowded in the evening, and he had to wait for every machine. He complained to the staff, but they could not do anything. So Tony changed his plan. He started going at six in the morning, before work. The gym was almost empty, and he could finish in forty minutes. Now he says he has more energy during the day."
+   },
+   {
+    "say": "I'll read it one more time."
+   },
+   {
+    "passage": "@prev"
+   },
+   {
+    "q": "Now, please summarize the story.",
+    "sec": 45,
+    "part": 2
+   },
+   {
+    "q": "If you were Tony, would you keep going to that gym, or find another one? Why?",
+    "sec": 40,
+    "part": 2
+   },
+   {
+    "say": "Next, I would like to hear your opinion."
+   },
+   {
+    "q": "Do you think the weather changes how people feel? Why?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "q": "Is competition between coworkers good or bad? What do you think?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "say": "Now, please imagine a situation."
+   },
+   {
+    "q": "What would you do if you forgot a close friend's birthday?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "q": "Imagine it snowed heavily and you couldn't get to work. What would you do?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "say": "Now, please look at the picture on the screen.",
+    "pic": "m4"
+   },
+   {
+    "q": "Please describe the picture.",
+    "sec": 45,
+    "part": 5
+   },
+   {
+    "q": "Do you like spending time in parks? Why, or why not?",
+    "sec": 35,
+    "part": 5
+   },
+   {
+    "say": "That's the end of the test. Thank you for your time."
+   }
+  ],
+  "outro": "끝났습니다. 녹음을 멈추세요."
+ },
+ "spa5": {
+  "title": "실전 모의 1",
+  "intro": "실전 모의시험입니다. 실제 시험처럼 인사부터 다섯 과제까지 이어집니다. 지문은 한 번 읽습니다. 다시 듣고 싶으면 신호음이 났을 때 영어로 부탁하세요. 마지막 과제에서는 화면에 그림이 나옵니다. 틀려도 되니 끝까지 말하세요.",
+  "steps": [
+   {
+    "say": "Hello. Please come in and have a seat."
+   },
+   {
+    "q": "How are you today?",
+    "sec": 10,
+    "part": 0
+   },
+   {
+    "q": "Did you have any trouble getting here?",
+    "sec": 15,
+    "part": 0
+   },
+   {
+    "say": "Okay. Let's start the test."
+   },
+   {
+    "q": "First, please introduce yourself briefly.",
+    "sec": 30,
+    "part": 1
+   },
+   {
+    "q": "What do you usually do on your way home from work?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "What was the last thing you bought for yourself?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it."
+   },
+   {
+    "passage": "Maria worked at a hotel in Seoul for eight years. Last spring, her company asked her to move to a new hotel in Jeju as a manager. The pay was higher, but her parents were sick, and she did not want to leave them. She explained this to her boss. He understood and offered her a different job in Seoul, training new staff. Maria accepted. She says she made the right choice."
+   },
+   {
+    "q": "Would you like me to read it again?",
+    "sec": 6,
+    "part": 2
+   },
+   {
+    "say": "Sure. Here it is again."
+   },
+   {
+    "passage": "@prev"
+   },
+   {
+    "q": "Now, please summarize the story.",
+    "sec": 45,
+    "part": 2
+   },
+   {
+    "q": "If you were Maria, what would you do?",
+    "sec": 35,
+    "part": 2
+   },
+   {
+    "q": "Is family more important than work to you? Why?",
+    "sec": 35,
+    "part": 2
+   },
+   {
+    "say": "Next, I would like to hear your opinion."
+   },
+   {
+    "q": "Do you think people should be able to choose their own working hours?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "q": "What could be a problem with that?",
+    "sec": 35,
+    "part": 3
+   },
+   {
+    "say": "Now, please imagine a situation."
+   },
+   {
+    "q": "Imagine your company asked you to teach a one-hour class to new employees. What would you teach?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "q": "How would you prepare for it?",
+    "sec": 35,
+    "part": 4
+   },
+   {
+    "say": "Now, please look at the graph on the screen.",
+    "pic": "m5"
+   },
+   {
+    "q": "Please describe the graph.",
+    "sec": 50,
+    "part": 5
+   },
+   {
+    "q": "Why do you think electricity use was the highest in July?",
+    "sec": 30,
+    "part": 5
+   },
+   {
+    "q": "How can an office save electricity?",
+    "sec": 30,
+    "part": 5
+   },
+   {
+    "say": "That's the end of the test. Thank you for your time. Have a nice day."
+   }
+  ],
+  "outro": "끝났습니다. 녹음을 멈추세요."
+ },
+ "spa6": {
+  "title": "실전 모의 2",
+  "intro": "실전 모의시험입니다. 실제 시험처럼 인사부터 다섯 과제까지 이어집니다. 지문은 한 번 읽습니다. 다시 듣고 싶으면 신호음이 났을 때 영어로 부탁하세요. 마지막 과제에서는 화면에 그림이 나옵니다. 틀려도 되니 끝까지 말하세요.",
+  "steps": [
+   {
+    "say": "Hello. Please come in and have a seat."
+   },
+   {
+    "q": "How are you feeling today?",
+    "sec": 10,
+    "part": 0
+   },
+   {
+    "q": "What did you do before you came here?",
+    "sec": 15,
+    "part": 0
+   },
+   {
+    "say": "Okay. Let's start the test."
+   },
+   {
+    "q": "Please tell me about a typical weekday for you.",
+    "sec": 30,
+    "part": 1
+   },
+   {
+    "q": "Do you like meeting new people? Why?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "What is something you want to buy this year?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it."
+   },
+   {
+    "passage": "Eric moved into a new apartment in the summer. One week later, the air conditioner stopped working. He called the building manager, and the manager promised to send a repairman the next day. But nobody came for three days, and the apartment was very hot. Eric called again and said he would stay at a hotel and send the bill to the building. The repairman came that afternoon, and the manager apologized."
+   },
+   {
+    "q": "Would you like me to read it again?",
+    "sec": 6,
+    "part": 2
+   },
+   {
+    "say": "Sure. Here it is again."
+   },
+   {
+    "passage": "@prev"
+   },
+   {
+    "q": "Now, please summarize the story.",
+    "sec": 45,
+    "part": 2
+   },
+   {
+    "q": "Do you think Eric did the right thing? Why?",
+    "sec": 35,
+    "part": 2
+   },
+   {
+    "q": "What would you do if a company did not keep its promise?",
+    "sec": 35,
+    "part": 2
+   },
+   {
+    "say": "Next, I would like to hear your opinion."
+   },
+   {
+    "q": "Do you think it's good for children to use smartphones?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "q": "At what age should a child get a phone, and why?",
+    "sec": 35,
+    "part": 3
+   },
+   {
+    "say": "Now, please imagine a situation."
+   },
+   {
+    "q": "Imagine you found a serious mistake in your boss's presentation, just before an important meeting. What would you do?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "q": "What if your boss did not listen to you?",
+    "sec": 35,
+    "part": 4
+   },
+   {
+    "say": "Now, please look at the picture on the screen.",
+    "pic": "m6"
+   },
+   {
+    "q": "Please describe the picture.",
+    "sec": 50,
+    "part": 5
+   },
+   {
+    "q": "What do you think the woman is doing?",
+    "sec": 30,
+    "part": 5
+   },
+   {
+    "q": "Have you ever worked in a place like this?",
+    "sec": 30,
+    "part": 5
+   },
+   {
+    "say": "That's the end of the test. Thank you for your time. Have a nice day."
+   }
+  ],
+  "outro": "끝났습니다. 녹음을 멈추세요."
+ },
+ "spa7": {
+  "title": "실전 모의 3",
+  "intro": "실전 모의시험입니다. 실제 시험처럼 인사부터 다섯 과제까지 이어집니다. 지문은 한 번 읽습니다. 다시 듣고 싶으면 신호음이 났을 때 영어로 부탁하세요. 마지막 과제에서는 화면에 그림이 나옵니다. 틀려도 되니 끝까지 말하세요.",
+  "steps": [
+   {
+    "say": "Hello. Please come in and have a seat."
+   },
+   {
+    "q": "How are you today?",
+    "sec": 10,
+    "part": 0
+   },
+   {
+    "q": "Is this your first time taking this test?",
+    "sec": 15,
+    "part": 0
+   },
+   {
+    "say": "Okay. Let's start the test."
+   },
+   {
+    "q": "Please tell me about your current job.",
+    "sec": 30,
+    "part": 1
+   },
+   {
+    "q": "What is your favorite room in your home, and why?",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "q": "Tell me about something you learned recently.",
+    "sec": 25,
+    "part": 1
+   },
+   {
+    "say": "Now, I'm going to read a short story. Listen carefully, because I will ask you to summarize it."
+   },
+   {
+    "passage": "Jason worked for a car company and wanted to join the overseas sales team. But he failed the company's English test twice. He felt embarrassed and thought about giving up. His team leader told him to study a little every day, instead of studying hard only before the test. So Jason listened to English for thirty minutes on the subway every morning. Six months later, he passed the test and joined the team."
+   },
+   {
+    "q": "Would you like me to read it again?",
+    "sec": 6,
+    "part": 2
+   },
+   {
+    "say": "Sure. Here it is again."
+   },
+   {
+    "passage": "@prev"
+   },
+   {
+    "q": "Now, please summarize the story.",
+    "sec": 45,
+    "part": 2
+   },
+   {
+    "q": "Why do you think Jason failed at first?",
+    "sec": 35,
+    "part": 2
+   },
+   {
+    "q": "What do you do when you want to give up?",
+    "sec": 35,
+    "part": 2
+   },
+   {
+    "say": "Next, I would like to hear your opinion."
+   },
+   {
+    "q": "Some people say the customer is always right. Do you agree?",
+    "sec": 40,
+    "part": 3
+   },
+   {
+    "q": "Can you give me an example from your work?",
+    "sec": 35,
+    "part": 3
+   },
+   {
+    "say": "Now, please imagine a situation."
+   },
+   {
+    "q": "Imagine you were asked to finish a three-month project in two months. What would you do?",
+    "sec": 40,
+    "part": 4
+   },
+   {
+    "q": "What would you tell your team?",
+    "sec": 35,
+    "part": 4
+   },
+   {
+    "say": "Now, please look at the chart on the screen.",
+    "pic": "m7"
+   },
+   {
+    "q": "Please describe the chart.",
+    "sec": 50,
+    "part": 5
+   },
+   {
+    "q": "If you were the team leader, which part would you increase, and why?",
+    "sec": 30,
+    "part": 5
+   },
+   {
+    "q": "Do you make a budget for your own money?",
+    "sec": 30,
+    "part": 5
+   },
+   {
+    "say": "That's the end of the test. Thank you for your time. Have a nice day."
+   }
+  ],
+  "outro": "끝났습니다. 녹음을 멈추세요."
+ }
 }

@@ -16,6 +16,7 @@ sil = lambda s: p.append(tts.sil(s))
 p.append(speak('K', S['intro'], 1.05)); sil(1.5)
 prev = None; qn = 0
 for st in S['steps']:
+    if st.get('pic'): marks.append({'pic': st['pic'], 'ask': pos()})   # 이때부터 화면에 그림을 보여 준다
     if 'say' in st: p.append(speak('Q', st['say'], 1.1)); sil(1.0)
     elif 'passage' in st:
         txt = prev if st['passage'] == '@prev' else st['passage']; prev = txt
@@ -31,5 +32,7 @@ p.append(speak('K', S['outro'], 1.05)); sil(1)
 write_m4a(np.concatenate(p), f'audio/{sid}.m4a', 56)
 json.dump(marks, open(f'tools/{sid}-marks.json', 'w'), ensure_ascii=False, indent=1)
 print(f'audio/{sid}.m4a  %d:%02d' % (pos() // 60, pos() % 60))
-for m in marks: print('  %d:%02d 질문 %d (과제 %d)' % (m['ask'] // 60, m['ask'] % 60, m['n'], m['part']))
+for m in marks:
+    if 'n' in m: print('  %d:%02d 질문 %d (과제 %d)' % (m['ask'] // 60, m['ask'] % 60, m['n'], m['part']))
+    else: print('  %d:%02d 그림 %s' % (m['ask'] // 60, m['ask'] % 60, m['pic']))
 tts.report()

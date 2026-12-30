@@ -1,4 +1,4 @@
-// 오늘 읽기. 하루 한 회: 문법 5문항(g), 짧은 지문(a, 110~140단어), 긴 지문(b, 200~240단어). 모두 직접 쓴 글이다(공개 저장소라 남의 글을 넣지 않는다).
+// 오늘 읽기. 하루 한 회: 문법 5문항(g), 짧은 지문(a, 130~150단어), 긴 지문(b, 220~235단어). 모두 직접 쓴 글이다(공개 저장소라 남의 글을 넣지 않는다).
 // c는 정답 번호, words는 지문에서 한 덩어리로 눌리는 말과 그 자리의 뜻(사전보다 먼저 쓴다), w는 어휘 문항을 틀렸을 때 단어장에 넣을 말이다.
 // 나머지 단어 뜻은 dict.js에 있다. 고친 뒤 `node tools/check_reading.mjs`로 빠진 단어와 정답 번호를 확인한다.
 window.RDAILY = [
@@ -203,6 +203,211 @@ window.RDAILY = [
         { q: "In the example, how much more interest is paid over two years at the higher rate?", o: ["$600,000", "$1.2 million", "$1.4 million", "$2.8 million"], c: 1, k: "세부", why: "한 해 차이가 60만 달러(140만 - 80만)이고 2년이면 120만 달러입니다. over the two years를 놓치지 마세요." },
         { q: "Why are slow sales a problem for the developer?", o: ["The building must be repaired.", "Workers ask for higher pay.", "The land becomes cheaper.", "The loan lasts longer and costs more interest."], c: 3, k: "추론", why: "분양이 더디면 has to keep the loan longer and pay even more interest. 대출을 오래 안을수록 이자가 늘어납니다." },
         { q: "What is a disadvantage of using more of a developer's own money?", o: ["There is less money for other projects.", "The interest rate goes up.", "The bank will not approve the loan.", "Units must be sold later."], c: 0, k: "세부", why: "leaves less for other projects. 앞 문장 Each choice has a price의 예입니다." }
+      ]
+    }
+  },
+  {
+    id: "r6", topic: "공정과 지연",
+    g: [
+      { q: "The crew kept working ____ it was getting dark.", o: ["despite", "in spite of", "due to", "even though"], c: 3, k: "접속사와 전치사", why: "빈칸 뒤에 it was getting, 주어와 동사가 왔습니다. 문장을 잇는 말은 even though뿐입니다. despite, in spite of, due to 뒤에는 명사만 옵니다(despite the darkness).", ko: "날이 어두워지고 있었는데도 작업조는 일을 계속했습니다." },
+      { q: "By the time the inspector arrived, the workers ____ the floor.", o: ["already clean", "had already cleaned", "have already cleaned", "are already cleaning"], c: 1, k: "시제", why: "검사관이 도착한 것(arrived)보다 먼저 끝난 일이라 had + 과거분사를 씁니다. By the time 뒤에 과거 문장이 오면, 그보다 앞선 일은 had cleaned 꼴로 말합니다.", ko: "검사관이 도착했을 때는 작업자들이 이미 바닥을 청소한 뒤였습니다." },
+      { q: "The schedule was changed because of an ____ delay in the delivery.", o: ["unexpected", "expect", "unexpectedly", "expectation"], c: 0, k: "품사", why: "an과 명사 delay 사이라 명사를 꾸미는 형용사 unexpected가 옵니다. unexpectedly는 동사나 문장 전체를 꾸밉니다.", ko: "납품이 뜻밖에 늦어져 일정이 바뀌었습니다." },
+      { q: "The manager suggested ____ the meeting until next week.", o: ["to postpone", "postpone", "postponing", "postponed"], c: 2, k: "동사 모양", why: "suggest 뒤에 동사가 오면 -ing를 씁니다(suggest postponing). recommend, consider, avoid도 같습니다. suggest to postpone이라고 하지 않습니다.", ko: "관리자는 회의를 다음 주로 미루자고 했습니다." },
+      { q: "The number of complaints ____ fallen since last year.", o: ["have", "has", "are", "were"], c: 1, k: "주어와 동사", why: "주어는 complaints가 아니라 The number(수)입니다. 하나로 치므로 has입니다. A number of complaints(여러 건의 민원)라면 have를 씁니다.", ko: "민원 건수는 지난해부터 줄었습니다." }
+    ],
+    a: {
+      name: "이메일",
+      p: ["To: Helen Moore\nFrom: Daniel Cho, Hillside Construction\nSubject: Delay in the steel delivery", "Dear Ms. Moore,",
+        "I am writing to inform you of a delay at the Fairview office site. The steel for the second floor was supposed to arrive on March 3, but the supplier now says it will be delivered on March 17. Without the steel, we cannot pour the concrete for that floor.",
+        "To make up for lost time, we plan to move the electrical work on the first floor forward and add a second crew on Saturdays for one month. If the steel arrives on the new date, the building will still be finished by August 30, as stated in the contract. The extra labor will not change the contract price.",
+        "I will send you an updated schedule by Friday. Please call me if you would like to discuss it.",
+        "Sincerely,\nDaniel Cho"],
+      ko: "페어뷰 사무소 현장의 지연을 알려 드립니다. 2층에 쓸 철골은 3월 3일에 오기로 되어 있었는데, 납품업체가 이제 3월 17일에 납품하겠다고 합니다. 철골이 없으면 그 층의 콘크리트를 칠 수 없습니다. 잃은 시간을 만회하려고 1층 전기 공사를 앞당기고, 한 달 동안 토요일에 작업조를 하나 더 넣을 계획입니다. 철골이 새 날짜에 오면 건물은 계약서에 적힌 대로 8월 30일까지 끝납니다. 추가 인건비 때문에 계약 금액이 바뀌지는 않습니다. 금요일까지 고친 일정표를 보내겠습니다. 상의하고 싶으시면 전화 주십시오.",
+      words: [["I am writing to", "~하려고 글을 씁니다(편지 첫머리)"], ["inform you of", "~을 알려 드리다"], ["was supposed to", "~하기로 되어 있었다"], ["pour the concrete", "콘크리트를 치다(타설하다)"], ["make up for lost time", "잃은 시간을 만회하다. make up for = 모자란 것을 메우다"], ["as stated in", "~에 적힌 대로"], ["updated schedule", "고친 일정표"], ["would like to", "~하고 싶다(정중한 말)"]],
+      q: [
+        { q: "Why did Mr. Cho write the e-mail?", o: ["To report a late delivery and a new plan", "To ask for more money", "To cancel the contract", "To introduce a new supplier"], c: 0, k: "요지", why: "첫 문단에서 납품 지연을 알리고(inform you of a delay), 둘째 문단에서 만회 계획을 적었습니다. 돈을 더 달라는 말은 없고 계약 금액은 그대로라고 했습니다." },
+        { q: "The phrase \"make up for lost time\" is closest in meaning to", o: ["explain why the work stopped", "pay workers for the hours they missed", "prepare a new contract", "recover the days that were lost"], c: 3, k: "어휘", w: "make up for lost time", why: "make up for는 모자란 것을 메운다는 말입니다. 잃은 시간을 메운다, 곧 늦어진 날짜를 되찾는다는 뜻입니다. make up에는 \"지어내다\"라는 뜻도 있지만 for lost time이 붙은 여기서는 맞지 않습니다. 뒤에 나오는 계획(전기 공사 앞당기기, 토요일 작업)이 실마리입니다." },
+        { q: "What is suggested about the cost of the extra Saturday work?", o: ["The client will pay half of it.", "The builder will cover it.", "It will be added to the contract price.", "It has not been estimated yet."], c: 1, k: "추론", why: "The extra labor will not change the contract price. 토요일 작업에 돈이 더 들지만 발주자가 낼 금액은 그대로이니, 그 비용은 시공사가 떠안는다는 뜻입니다." }
+      ]
+    },
+    b: {
+      name: "비즈니스 글",
+      p: ["The Tasks That Cannot Wait",
+        "A building project is made up of hundreds of tasks. Some can be done at any time, but others must follow a fixed order. Walls cannot be painted before they are built, and a roof cannot be added before the walls are up.",
+        "Planners look for the longest chain of tasks that depend on each other. This chain is called the critical path, and its length decides the earliest date on which the project can end. If a task on this path is three days late, the whole project is three days late.",
+        "Tasks that are not on the critical path have some extra time, which planners call float. Suppose the garden can be finished at any time in the last two months. A delay of one week there does no harm. However, float is not free time. Once it is used up, that task joins the critical path, and the next delay will push back the final date.",
+        "This is why good managers do not treat every delay in the same way. They first ask whether the late task is on the critical path. If it is, they may add workers or change the order of the work. If it is not, they check how much float remains. Spending money to speed up a task that has plenty of float is a common and expensive mistake."],
+      ko: "건축 공사는 수백 가지 작업으로 이루어집니다. 아무 때나 해도 되는 작업도 있지만, 정해진 순서를 따라야 하는 작업도 있습니다. 벽을 세우기 전에 칠할 수 없고, 벽이 서기 전에 지붕을 올릴 수 없습니다. 공정을 짜는 사람은 서로 물려 있는 작업의 가장 긴 사슬을 찾습니다. 이 사슬을 주공정이라 하고, 그 길이가 공사를 끝낼 수 있는 가장 이른 날짜를 정합니다. 이 경로의 작업 하나가 사흘 늦으면 공사 전체가 사흘 늦습니다. 주공정에 있지 않은 작업에는 여유 시간이 있고, 이를 플로트라고 부릅니다. 조경은 마지막 두 달 안에 언제 끝내도 된다고 합시다. 거기서 한 주 늦어도 해가 없습니다. 하지만 플로트는 공짜 시간이 아닙니다. 다 써 버리면 그 작업도 주공정에 들어가고, 다음 지연은 준공일을 뒤로 밉니다. 그래서 좋은 관리자는 모든 지연을 똑같이 다루지 않습니다. 먼저 늦어진 작업이 주공정에 있는지 묻습니다. 그렇다면 사람을 더 넣거나 작업 순서를 바꿉니다. 아니라면 플로트가 얼마나 남았는지 확인합니다. 플로트가 넉넉한 작업을 앞당기려고 돈을 쓰는 것은 흔하고 비싼 실수입니다.",
+      words: [["is made up of", "~로 이루어지다"], ["at any time", "아무 때나"], ["depend on each other", "서로 물려 있다, 서로에게 달려 있다"], ["critical path", "주공정(크리티컬 패스). 늦어지면 공사 전체가 늦어지는 작업의 줄"], ["float", "여유 시간(플로트). 늦어져도 끝나는 날짜에 영향이 없는 기간"], ["does no harm", "해가 없다"], ["used up", "다 써 버린"], ["push back", "뒤로 미루다"], ["final date", "끝나는 날짜, 준공일"], ["This is why", "그래서, 이것이 ~하는 까닭이다"], ["in the same way", "똑같이, 같은 방식으로"], ["speed up", "속도를 올리다, 앞당기다"], ["plenty of", "넉넉한, 많은"]],
+      q: [
+        { q: "What is the article mainly about?", o: ["How to hire good planners", "Why some delays matter more than others", "How to paint walls quickly", "Why gardens are finished last"], c: 1, k: "요지", why: "늦어진 작업이 주공정에 있느냐에 따라 공사 전체가 늦어지기도 하고 아무 해가 없기도 하다는 글입니다. 마지막 문단의 do not treat every delay in the same way가 요지입니다." },
+        { q: "What decides the earliest date on which a project can end?", o: ["The number of workers", "The size of the budget", "The length of the critical path", "The amount of float"], c: 2, k: "세부", why: "its length decides the earliest date on which the project can end. its는 the critical path를 가리킵니다." },
+        { q: "What happens when a task has used up all of its float?", o: ["Any further delay to it will delay the project.", "It is removed from the schedule.", "It becomes cheaper to finish.", "It no longer needs workers."], c: 0, k: "추론", why: "Once it is used up, that task joins the critical path, and the next delay will push back the final date. 여유를 다 쓰면 그다음 지연은 끝나는 날짜를 미룹니다." },
+        { q: "According to the article, what is a common mistake?", o: ["Asking whether a task is on the critical path", "Changing the order of the work", "Checking how much float remains", "Paying to speed up a task that is not urgent"], c: 3, k: "세부", why: "Spending money to speed up a task that has plenty of float is a common and expensive mistake. 여유가 넉넉한, 곧 급하지 않은 작업에 돈을 쓰는 것이 실수입니다. 나머지 셋은 좋은 관리자가 하는 일입니다." }
+      ]
+    }
+  },
+  {
+    id: "r7", topic: "현장 안전",
+    g: [
+      { q: "Workers must wear helmets ____ they are on the site.", o: ["during", "among", "while", "by"], c: 2, k: "접속사와 전치사", why: "뒤에 they are, 주어와 동사가 왔으니 while입니다. during 뒤에는 명사만 옵니다(during the work). 2회의 during the holiday와 견주어 보세요.", ko: "작업자는 현장에 있는 동안 안전모를 써야 합니다." },
+      { q: "All visitors ____ to sign in at the front gate.", o: ["are required", "require", "requiring", "have required"], c: 0, k: "능동과 수동", why: "방문객은 요구하는 쪽이 아니라 요구받는 쪽이라 be + required입니다. be required to ~ = ~해야 한다.", ko: "모든 방문객은 정문에서 이름을 적어야 합니다." },
+      { q: "This is the area ____ the accident happened last month.", o: ["which", "who", "what", "where"], c: 3, k: "관계사", why: "앞이 곳(area)이고 빈칸 뒤 문장(the accident happened)에 빠진 말이 없으니 where입니다. which를 쓰려면 in which가 되어야 합니다.", ko: "이곳이 지난달 사고가 난 구역입니다." },
+      { q: "The workers were told to protect ____ from falling objects.", o: ["they", "themselves", "their", "them"], c: 1, k: "대명사", why: "지키는 사람과 지켜지는 사람이 같으면 -self를 씁니다. the workers가 자기 몸을 지키는 것이라 themselves입니다. them을 쓰면 다른 사람들을 가리키게 됩니다.", ko: "작업자들은 떨어지는 물건으로부터 몸을 지키라는 말을 들었습니다." },
+      { q: "There was not ____ information about the new safety rules.", o: ["many", "few", "a few", "much"], c: 3, k: "수량", why: "information은 셀 수 없는 말이라 much를 씁니다. many, few, a few는 셀 수 있는 말(rules, reports) 앞에 옵니다.", ko: "새 안전 규칙에 관한 정보가 많지 않았습니다." }
+    ],
+    a: {
+      name: "안전 공지",
+      p: ["Safety Notice: Roof Work on the East Side",
+        "Roof work on the east side of Hillside Tower will begin on Monday, June 7, and continue for about three weeks. During this period, materials will be lifted by crane every morning between 7 A.M. and 11 A.M.",
+        "While the crane is working, nobody may walk through the marked area next to the east gate. Please use the north gate instead. Workers on the roof must wear a safety harness at all times and connect it to the safety line before they step onto the roof.",
+        "Last year, most of the accidents on our sites happened when people were in a hurry and cut corners. No deadline is worth an injury. If you see a danger, stop the work and tell your team leader right away. Nobody will be punished for stopping work for safety reasons."],
+      ko: "힐사이드 타워 동쪽 지붕 공사가 6월 7일 월요일에 시작되어 3주쯤 이어집니다. 이 기간에는 매일 아침 7시부터 11시 사이에 크레인으로 자재를 올립니다. 크레인이 움직이는 동안에는 동문 옆 표시 구역을 아무도 지나갈 수 없습니다. 북문을 이용해 주십시오. 지붕 위 작업자는 늘 안전대를 매고, 지붕에 올라서기 전에 안전줄에 걸어야 합니다. 지난해 우리 현장의 사고는 대부분 사람들이 서두르다 절차를 건너뛸 때 일어났습니다. 다치면서까지 지킬 마감은 없습니다. 위험을 보면 작업을 멈추고 바로 팀장에게 알리십시오. 안전 때문에 작업을 멈췄다고 불이익을 받는 사람은 없습니다.",
+      words: [["next to", "~ 옆에"], ["safety harness", "안전대(추락을 막는 몸 벨트)"], ["at all times", "늘, 항상"], ["safety line", "안전줄(구명줄)"], ["step onto", "~에 올라서다"], ["in a hurry", "서둘러, 급하게"], ["cut corners", "절차를 건너뛰다, 대충 하다. 시간이나 돈을 아끼려고 해야 할 일을 빼먹는다는 뜻"], ["is worth", "~할 값어치가 있다"], ["right away", "바로, 즉시"]],
+      q: [
+        { q: "What should people do while the crane is working?", o: ["Use the east gate", "Stay on the roof", "Enter through the north gate", "Wait in the office"], c: 2, k: "세부", why: "nobody may walk through the marked area next to the east gate. Please use the north gate instead. 동문 옆은 막히니 북문으로 다니라는 말입니다." },
+        { q: "The phrase \"cut corners\" is closest in meaning to", o: ["skipped steps to save time", "made materials shorter", "walked around the building", "reduced the number of workers"], c: 0, k: "어휘", w: "cut corners", why: "cut corners는 모퉁이를 가로질러 가듯 해야 할 절차를 빼먹는다는 말입니다. 앞의 in a hurry(서둘러)가 실마리입니다. 무엇을 자른다는 뜻이 아닙니다." },
+        { q: "What is stated about people who stop work because of a danger?", o: ["They must finish the task first.", "They will lose pay for the day.", "They must write a report.", "They will not be punished."], c: 3, k: "세부", why: "Nobody will be punished for stopping work for safety reasons. 안전 때문에 멈춘 사람은 불이익이 없다고 했습니다." }
+      ]
+    },
+    b: {
+      name: "비즈니스 글",
+      p: ["The Accident That Almost Happened",
+        "A worker drops a hammer from the third floor. It lands one meter from a coworker, and nobody is hurt. Many companies would forget the event by lunch. Careful companies write it down, because it is a near miss: an accident that almost happened.",
+        "In most cases, a serious accident is not the first sign of trouble. Before one person is badly hurt, there are usually many small injuries and even more near misses with the same cause. In this example, the cause may be a missing tool belt, a missing safety net, or a schedule that pushes people to hurry.",
+        "Near misses are useful because they are free lessons. The company can fix the cause before anyone pays for it with an injury. The difficulty is that workers often do not report them. Some are afraid of being blamed. Others think that nothing happened, so there is nothing to report.",
+        "Companies that want these reports make reporting easy and safe. A report takes one minute on a phone, and the worker's name is not required. Managers thank the people who report and share what was changed as a result. When workers see that a report leads to a new net and not to punishment, the number of reports goes up, and the number of injuries usually goes down."],
+      ko: "작업자가 3층에서 망치를 떨어뜨립니다. 망치는 동료에게서 1미터 떨어진 곳에 떨어지고 아무도 다치지 않습니다. 많은 회사는 점심때쯤이면 이 일을 잊습니다. 꼼꼼한 회사는 적어 둡니다. 이것이 아차사고, 곧 일어날 뻔한 사고이기 때문입니다. 대개 큰 사고는 문제의 첫 조짐이 아닙니다. 한 사람이 크게 다치기 전에 같은 원인으로 작은 부상이 여러 번 있고, 아차사고는 그보다 더 많습니다. 이 예에서 원인은 공구 벨트가 없어서일 수도, 안전망이 없어서일 수도, 사람을 서두르게 하는 일정일 수도 있습니다. 아차사고는 공짜 수업이라 쓸모가 있습니다. 누가 다쳐서 값을 치르기 전에 원인을 고칠 수 있습니다. 어려운 점은 작업자가 잘 알리지 않는다는 것입니다. 책임을 물을까 봐 두려워하는 사람도 있고, 아무 일도 없었으니 알릴 것도 없다고 여기는 사람도 있습니다. 이런 보고를 받고 싶은 회사는 보고를 쉽고 안전하게 만듭니다. 전화기로 1분이면 되고 이름을 적지 않아도 됩니다. 관리자는 알린 사람에게 고맙다고 하고, 그 결과 무엇을 바꿨는지 알립니다. 보고가 처벌이 아니라 새 안전망으로 이어지는 것을 보면 보고는 늘고 부상은 대개 줄어듭니다.",
+      words: [["write it down", "적어 두다"], ["near misses", "아차사고(여러 건)"], ["near miss", "아차사고. 사고가 날 뻔했지만 다친 사람은 없는 일"], ["In most cases", "대개"], ["sign of trouble", "문제의 조짐"], ["tool belt", "공구 벨트"], ["safety net", "안전망(추락 방지망)"], ["pays for it", "그 값을 치르다"], ["are afraid of", "~을 두려워하다"], ["as a result", "그 결과"], ["leads to", "~로 이어지다"], ["goes up", "늘다, 오르다"], ["goes down", "줄다, 내리다"]],
+      q: [
+        { q: "What is a \"near miss\"?", o: ["A small injury", "An accident that almost happened", "A tool that is missing", "A late report"], c: 1, k: "세부", why: "첫 문단 끝에서 a near miss: an accident that almost happened라고 풀어 주었습니다. 아무도 다치지 않았으니 small injury는 아닙니다." },
+        { q: "According to the article, why are near misses useful?", o: ["They show which workers are careless.", "They reduce the cost of tools.", "They make schedules shorter.", "They let a company fix a cause before someone is hurt."], c: 3, k: "세부", why: "they are free lessons. The company can fix the cause before anyone pays for it with an injury. 누가 다치기 전에 원인을 고칠 수 있다는 말입니다." },
+        { q: "Why do some workers not report near misses?", o: ["They fear being blamed.", "They are paid for each report.", "Reports take too long to read.", "Managers already know about them."], c: 0, k: "세부", why: "Some are afraid of being blamed. are afraid of를 fear로 바꿔 말했습니다." },
+        { q: "What will most likely happen when reporting is made easy and safe?", o: ["Workers will be punished more often.", "Fewer reports will be written.", "More reports and fewer injuries will follow.", "Every report will need a name."], c: 2, k: "추론", why: "마지막 문장에서 보고 건수는 늘고(goes up) 부상 건수는 대개 준다고(goes down) 했습니다." }
+      ]
+    }
+  },
+  {
+    id: "r8", topic: "하자와 보증",
+    g: [
+      { q: "____ two repairs, the door still does not close properly.", o: ["Although", "Despite", "Even though", "However"], c: 1, k: "접속사와 전치사", why: "빈칸 뒤가 two repairs, 명사뿐이라 Despite입니다. Although와 Even though 뒤에는 주어와 동사가 와야 합니다(Although it was repaired twice).", ko: "두 번이나 고쳤는데도 문이 여전히 제대로 닫히지 않습니다." },
+      { q: "The warranty ____ next month, so please call us before then.", o: ["expired", "has expired", "expiring", "expires"], c: 3, k: "시제", why: "next month, 앞으로의 일입니다. 정해진 일정은 현재형으로도 말합니다(The train leaves at six). expired와 has expired는 이미 끝났다는 뜻이라 next month와 맞지 않습니다.", ko: "보증이 다음 달에 끝나니 그 전에 전화 주십시오." },
+      { q: "Customers ____ in the new service plan should call this number.", o: ["interest", "interesting", "interested", "interests"], c: 2, k: "분사", why: "문장의 동사는 should call입니다. 빈칸은 customers를 꾸미는 말이고, 사람이 관심을 느끼는 쪽이면 interested입니다. interesting은 관심을 끄는 물건이나 일에 씁니다.", ko: "새 서비스 상품에 관심 있는 고객은 이 번호로 전화하십시오." },
+      { q: "Of all the defects reported this year, this one is the ____.", o: ["most serious", "serious", "more serious", "seriously"], c: 0, k: "비교", why: "Of all ~(~ 가운데)이 있고 앞에 the가 있으니 최상급입니다. the most serious = 가장 심각한. more serious는 둘을 견줄 때 씁니다.", ko: "올해 접수된 하자 가운데 이것이 가장 심각합니다." },
+      { q: "The technician will arrive ____ 2 P.M. and 4 P.M.", o: ["among", "from", "between", "during"], c: 2, k: "전치사", why: "between A and B = A와 B 사이에. from을 쓰면 뒤가 to가 됩니다(from 2 P.M. to 4 P.M.). among은 셋 이상 사이에 씁니다.", ko: "기술자는 오후 2시에서 4시 사이에 도착합니다." }
+    ],
+    a: {
+      name: "고객 편지",
+      p: ["Dear Ms. Carter,",
+        "Thank you for your letter of April 5 about the water leak under your kitchen window. Our records show that you moved in two years ago, so your apartment is still covered by our three-year warranty on windows and outside walls.",
+        "A technician will visit you on Tuesday, April 13, between 2 P.M. and 4 P.M. to find the cause. If the leak comes from a defect in our work or materials, we will repair it at no charge. Please note that the warranty does not cover normal wear and tear, such as marks on the floor, or damage caused by changes that the owner has made.",
+        "If Tuesday is not convenient, please call our service center by Friday to choose another date.",
+        "Sincerely,\nMark Evans\nCustomer Service, Hillside Homes"],
+      ko: "주방 창문 아래 누수를 알려 주신 4월 5일 편지 잘 받았습니다. 기록을 보니 2년 전에 입주하셔서, 창문과 외벽에 적용되는 3년 보증 기간 안에 있습니다. 기술자가 4월 13일 화요일 오후 2시에서 4시 사이에 방문해 원인을 찾겠습니다. 누수가 저희 시공이나 자재의 하자에서 비롯됐다면 무상으로 고쳐 드립니다. 다만 바닥의 자국 같은 통상적인 마모, 그리고 소유자가 고친 부분 때문에 생긴 손상은 보증 대상이 아닙니다. 화요일이 어려우시면 금요일까지 서비스 센터에 전화해 다른 날짜를 정해 주십시오.",
+      words: [["moved in", "입주하다, 이사 오다"], ["is still covered by", "아직 ~의 적용을 받다"], ["three-year warranty", "3년 보증"], ["at no charge", "무상으로, 돈을 받지 않고"], ["Please note that", "~을 알아 두십시오"], ["wear and tear", "(오래 써서 생기는) 통상적인 마모. 하자나 사고가 아니라 쓰다 보면 생기는 닳음"], ["such as", "~ 같은"], ["caused by", "~ 때문에 생긴"], ["service center", "서비스 센터"], ["Customer Service", "고객 서비스(부서)"]],
+      q: [
+        { q: "What is indicated about the apartment?", o: ["It was sold last month.", "It is still under warranty.", "It is more than three years old.", "It has new windows."], c: 1, k: "세부", why: "your apartment is still covered by our three-year warranty. 입주한 지 2년이라 3년 보증 기간 안입니다. be covered by a warranty를 be under warranty로 바꿔 말했습니다." },
+        { q: "The phrase \"wear and tear\" is closest in meaning to", o: ["clothes worn by workers", "a mistake made by the builder", "damage from ordinary use over time", "a crack caused by an accident"], c: 2, k: "어휘", w: "wear and tear", why: "wear는 닳다, tear는 찢어지다입니다. 둘을 묶어 \"쓰다 보면 저절로 생기는 닳음\"을 뜻합니다. 앞의 normal(통상적인)과 뒤의 예(바닥의 자국)가 실마리입니다. 시공사 잘못이 아니라서 보증에서 빠집니다." },
+        { q: "What should Ms. Carter do if she cannot be home on Tuesday?", o: ["Call the service center by Friday", "Write another letter", "Wait for the technician to call", "Visit the office in person"], c: 0, k: "세부", why: "If Tuesday is not convenient, please call our service center by Friday. not convenient(형편이 안 되는)를 cannot be home으로 바꿔 물었습니다." }
+      ]
+    },
+    b: {
+      name: "비즈니스 글",
+      p: ["After the Keys Are Handed Over",
+        "A builder's job does not end on the day the client receives the keys. Most construction contracts include a warranty period, often one or two years, during which the builder must come back and fix defects at its own cost.",
+        "To make sure this happens, the client usually keeps part of the payment. For example, the client may hold back 5 percent of the contract price until the warranty period ends. The builder gets this money only after the defects have been repaired. In some contracts, the builder provides a bank guarantee instead, so that it can be paid in full earlier.",
+        "Not every problem is a defect. A defect is work that does not match the drawings or the agreed quality, such as a roof that leaks or a door that does not close. Damage caused by the owner's own use is different. If the owner blocks a drain and water enters the basement, the builder is not responsible.",
+        "Disagreements are common because the cause is not always clear. A crack in a wall may come from poor work or from heavy equipment that the owner installed later. For this reason, both sides should inspect the building together before the keys change hands and write down its condition, with photographs. A clear record on the first day prevents many arguments in the second year."],
+      ko: "시공사의 일은 발주자가 열쇠를 받는 날 끝나지 않습니다. 건설 계약에는 대개 하자보증 기간이 있고, 흔히 1~2년입니다. 이 기간에 시공사는 다시 와서 자기 비용으로 하자를 고쳐야 합니다. 이것을 확실히 하려고 발주자는 보통 대금의 일부를 남겨 둡니다. 예를 들어 보증 기간이 끝날 때까지 계약 금액의 5%를 주지 않고 둘 수 있습니다. 시공사는 하자를 고친 뒤에야 이 돈을 받습니다. 어떤 계약에서는 시공사가 대금을 일찍 다 받으려고 은행 보증서를 대신 냅니다. 모든 문제가 하자는 아닙니다. 하자는 도면이나 약속한 품질과 맞지 않는 시공입니다. 비가 새는 지붕이나 닫히지 않는 문이 그 예입니다. 소유자가 쓰다가 생긴 손상은 다릅니다. 소유자가 배수구를 막아 지하실에 물이 들어왔다면 시공사 책임이 아닙니다. 원인이 늘 분명하지는 않아서 다툼이 잦습니다. 벽의 균열은 부실한 시공에서 올 수도 있고, 소유자가 나중에 들인 무거운 장비에서 올 수도 있습니다. 그래서 열쇠가 넘어가기 전에 양쪽이 함께 건물을 점검하고 상태를 사진과 함께 적어 두어야 합니다. 첫날의 분명한 기록이 2년째의 많은 다툼을 막습니다.",
+      words: [["Handed Over", "넘겨주다(hand over)"], ["warranty period", "하자보증 기간"], ["at its own cost", "자기 비용으로"], ["make sure", "확실히 하다"], ["For example", "예를 들어"], ["hold back", "주지 않고 남겨 두다(유보하다)"], ["bank guarantee", "은행 보증서"], ["in full", "전액, 남김없이"], ["such as", "~ 같은"], ["caused by", "~ 때문에 생긴"], ["come from", "~에서 비롯되다"], ["For this reason", "이런 이유로"], ["change hands", "주인이 바뀌다, 넘어가다"], ["write down", "적어 두다"]],
+      q: [
+        { q: "What is the article mainly about?", o: ["How builders choose a bank", "Why roofs often leak", "How to take good photographs", "How defects are handled after a building is finished"], c: 3, k: "요지", why: "첫 문장이 요지입니다. 열쇠를 넘긴 뒤에도 시공사의 일이 끝나지 않는다고 했고, 이어서 보증 기간, 남겨 두는 돈, 하자의 뜻, 다툼을 막는 법을 다룹니다." },
+        { q: "Why does a client keep part of the payment?", o: ["To make sure the builder repairs defects", "To pay for the keys", "To buy insurance", "To lower the contract price"], c: 0, k: "세부", why: "To make sure this happens, the client usually keeps part of the payment. this는 앞 문장의 \"다시 와서 하자를 고치는 일\"입니다." },
+        { q: "Which problem is NOT the builder's responsibility?", o: ["A roof that leaks", "A door that does not close", "Water damage from a drain the owner blocked", "Work that does not match the drawings"], c: 2, k: "세부", why: "If the owner blocks a drain and water enters the basement, the builder is not responsible. 나머지 셋은 도면이나 약속한 품질과 맞지 않는 시공, 곧 하자입니다." },
+        { q: "What does the writer recommend?", o: ["Keeping the full payment for two years", "Recording the building's condition before it is handed over", "Installing heavy equipment early", "Hiring a second builder"], c: 1, k: "세부", why: "both sides should inspect the building together before the keys change hands and write down its condition. 넘겨받기 전에 건물 상태를 함께 기록하라는 말입니다." }
+      ]
+    }
+  },
+  {
+    id: "r9", topic: "환율과 자재값",
+    g: [
+      { q: "The price will not change ____ the exchange rate moves by more than five percent.", o: ["without", "unless", "besides", "despite"], c: 1, k: "접속사와 전치사", why: "뒤에 the exchange rate moves, 주어와 동사가 왔으니 접속사 unless(~하지 않는 한)입니다. without, besides, despite 뒤에는 명사만 옵니다(without a change in the rate).", ko: "환율이 5퍼센트 넘게 움직이지 않는 한 가격은 바뀌지 않습니다." },
+      { q: "Copper prices ____ by 20 percent since January.", o: ["rise", "rose", "are rising", "have risen"], c: 3, k: "시제", why: "since January(1월부터 지금까지)가 있으니 have + 과거분사입니다. rose는 last year처럼 끝난 때와 씁니다.", ko: "구리 가격은 1월부터 20퍼센트 올랐습니다." },
+      { q: "The company made a ____ decision to buy materials early.", o: ["wise", "wisely", "wisdom", "wisest"], c: 0, k: "품사", why: "a와 명사 decision 사이라 형용사 wise입니다. wisest는 최상급이라 앞에 the가 와야 합니다.", ko: "그 회사는 자재를 일찍 사는 현명한 결정을 내렸습니다." },
+      { q: "The supplier agreed ____ the price for six months.", o: ["keeping", "keep", "to keep", "kept"], c: 2, k: "동사 모양", why: "agree 뒤에는 to + 동사가 옵니다. decide, plan, promise, offer도 같습니다. 6회의 suggest + -ing와 견주어 보세요.", ko: "납품업체는 여섯 달 동안 가격을 유지하기로 했습니다." },
+      { q: "Material costs account ____ about half of the total budget.", o: ["to", "with", "of", "for"], c: 3, k: "전치사", why: "account for = (비율을) 차지하다. 한 덩어리로 익힙니다. account for 30 percent of sales처럼 씁니다.", ko: "자재비가 전체 예산의 절반쯤을 차지합니다." }
+    ],
+    a: {
+      name: "가격 인상 안내",
+      p: ["To: Laura Bennett, Purchasing Manager\nFrom: James Porter, Porter Steel Supply\nSubject: Price change from July 1", "Dear Ms. Bennett,",
+        "I am writing to let you know that the prices of our imported steel products will rise by 6 percent on July 1. Our costs have gone up for two reasons. The exchange rate has moved against us since January, and shipping companies have raised their fees.",
+        "Orders that we receive by June 20 will be filled at the current prices, as long as delivery is taken before the end of August. If you would like to lock in a price for a longer period, we can offer a six-month contract at 4 percent above the current prices.",
+        "We have delayed this increase for as long as we could. Please contact me if you would like to discuss your orders.",
+        "Sincerely,\nJames Porter"],
+      ko: "7월 1일부터 저희 수입 철강 제품 가격이 6% 오른다는 것을 알려 드립니다. 원가가 오른 이유는 두 가지입니다. 1월부터 환율이 저희에게 불리하게 움직였고, 해운사가 운임을 올렸습니다. 6월 20일까지 받은 주문은 8월 말 전에 물건을 받아 가시는 조건으로 지금 가격에 납품합니다. 더 긴 기간 동안 가격을 묶어 두고 싶으시면 지금 가격보다 4% 높은 값으로 6개월 계약을 해 드릴 수 있습니다. 이번 인상은 미룰 수 있는 데까지 미뤘습니다. 주문을 상의하고 싶으시면 연락 주십시오.",
+      words: [["I am writing to", "~하려고 글을 씁니다(편지 첫머리)"], ["let you know", "알려 드리다"], ["gone up", "오르다(go up)"], ["exchange rate", "환율"], ["moved against us", "우리에게 불리하게 움직였다"], ["be filled", "fill an order = 주문대로 납품하다"], ["as long as", "~하는 한, ~라는 조건으로. for as long as we could = 할 수 있는 데까지 오래"], ["delivery is taken", "take delivery = 물건을 받다(인수하다)"], ["lock in a price", "가격을 묶어 두다. 앞으로 바뀌지 않게 미리 정해 둔다는 뜻"], ["six-month contract", "6개월 계약"], ["would like to", "~하고 싶다(정중한 말)"]],
+      q: [
+        { q: "What is one reason for the price increase?", o: ["A new tax", "Higher shipping fees", "A shortage of workers", "A fire at a factory"], c: 1, k: "세부", why: "shipping companies have raised their fees. 이유 둘은 환율과 해운 운임입니다." },
+        { q: "How can a customer buy at the current prices?", o: ["By signing a six-month contract", "By paying in advance", "By ordering more than last year", "By ordering by June 20 and taking delivery before the end of August"], c: 3, k: "세부", why: "Orders that we receive by June 20 will be filled at the current prices, as long as delivery is taken before the end of August. 조건이 둘입니다. 6개월 계약은 지금 가격보다 4% 비쌉니다." },
+        { q: "The phrase \"lock in a price\" is closest in meaning to", o: ["fix a price so that it will not change", "keep a price secret", "pay a price in cash", "compare a price with others"], c: 0, k: "어휘", w: "lock in a price", why: "lock은 자물쇠로 잠그다입니다. 가격을 잠가 둔다, 곧 앞으로 오르더라도 바뀌지 않게 지금 정해 둔다는 뜻입니다. for a longer period(더 긴 기간 동안)가 실마리입니다." }
+      ]
+    },
+    b: {
+      name: "비즈니스 글",
+      p: ["When the Currency Falls, Who Pays?",
+        "Many building materials cross a border before they reach a site. Copper, wood, and elevator parts are often priced in dollars. When the local currency falls against the dollar, the same materials cost more, even if their dollar price has not changed.",
+        "Take a builder whose imported materials cost $1 million. If the dollar becomes 10 percent more expensive between the bid and the order, the builder needs 10 percent more local money for the same materials. If the planned profit on the job was smaller than that extra amount, the profit is gone.",
+        "Builders protect themselves in three main ways. First, they can buy early and store the materials, although storage costs money and space. Second, they can agree with a bank on a fixed exchange rate for a future date. The bank charges a fee, but the builder knows the cost in advance. Third, they can add a clause to the contract that lets the price move when the exchange rate changes by more than a set amount.",
+        "Each method moves the risk to someone else, who will want to be paid for carrying it. A client who refuses any price clause may simply receive higher bids, because every bidder adds a margin for the unknown. The real question is not how to remove the risk, but who can carry it at the lowest cost."],
+      ko: "많은 건축 자재는 현장에 닿기 전에 국경을 넘습니다. 구리, 목재, 엘리베이터 부품은 흔히 달러로 값이 매겨집니다. 자국 통화가 달러에 견주어 떨어지면, 달러 가격이 그대로여도 같은 자재가 더 비싸집니다. 수입 자재비가 100만 달러인 시공사를 봅시다. 입찰과 주문 사이에 달러가 10% 비싸지면, 같은 자재를 사는 데 자국 돈이 10% 더 듭니다. 그 공사에서 계획한 이익이 이 추가 금액보다 작았다면 이익은 사라집니다. 시공사가 스스로를 지키는 방법은 크게 세 가지입니다. 첫째, 일찍 사서 쌓아 둘 수 있습니다. 다만 보관에는 돈과 자리가 듭니다. 둘째, 앞날의 환율을 은행과 미리 정해 둘 수 있습니다. 은행은 수수료를 받지만 시공사는 비용을 미리 알게 됩니다. 셋째, 환율이 정해진 폭보다 크게 바뀌면 가격을 조정할 수 있다는 조항을 계약에 넣을 수 있습니다. 어느 방법이든 위험을 다른 누군가에게 넘기는 것이고, 그쪽은 위험을 지는 값을 받으려 합니다. 가격 조정 조항을 모두 거절하는 발주자는 더 높은 입찰가를 받게 될 수 있습니다. 입찰자마다 모르는 일에 대비해 여유분을 얹기 때문입니다. 따져야 할 것은 위험을 어떻게 없애느냐가 아니라, 누가 가장 싼 값에 위험을 질 수 있느냐입니다.",
+      words: [["priced in dollars", "달러로 값이 매겨진"], ["local currency", "자국 통화, 그 나라 돈"], ["falls against", "~에 견주어 (값이) 떨어지다"], ["even if", "~이더라도"], ["local money", "자국 돈"], ["is gone", "사라지다"], ["exchange rate", "환율"], ["in advance", "미리"], ["set amount", "정해진 금액(폭)"], ["someone else", "다른 누군가"], ["price clause", "가격 조정 조항"], ["margin for the unknown", "모르는 일에 대비한 여유분"]],
+      q: [
+        { q: "What is the article mainly about?", o: ["How to import copper", "Why banks charge fees", "How builders deal with exchange-rate risk", "Why bids are always too high"], c: 2, k: "요지", why: "환율 때문에 자재값이 오르는 까닭을 설명하고, 시공사가 그 위험에 대비하는 세 가지 방법과 누가 위험을 질지를 다룹니다." },
+        { q: "Why can imported materials cost more when their dollar price is the same?", o: ["The local currency has fallen.", "The supplier has changed.", "The quality has improved.", "The tax rate has changed."], c: 0, k: "세부", why: "When the local currency falls against the dollar, the same materials cost more, even if their dollar price has not changed. 같은 달러를 사는 데 자국 돈이 더 들기 때문입니다." },
+        { q: "What is a disadvantage of buying materials early?", o: ["The bank charges a fee.", "Storage costs money and space.", "The client may refuse.", "The materials may be priced in dollars."], c: 1, k: "세부", why: "they can buy early and store the materials, although storage costs money and space. 수수료를 받는 것은 은행과 환율을 정해 두는 둘째 방법입니다." },
+        { q: "What may happen if a client refuses any price clause?", o: ["The exchange rate will stop moving.", "The bank will pay the difference.", "Builders will store less material.", "Bidders may raise their prices to cover the risk."], c: 3, k: "추론", why: "A client who refuses any price clause may simply receive higher bids, because every bidder adds a margin for the unknown. 입찰자가 위험 몫을 값에 얹는다는 말입니다." }
+      ]
+    }
+  },
+  {
+    id: "r10", topic: "협상과 회의",
+    g: [
+      { q: "____ of lowering the price, the supplier offered free delivery.", o: ["Rather", "Although", "Instead", "Despite"], c: 2, k: "접속사와 전치사", why: "빈칸 뒤에 of가 있습니다. instead of + 명사(-ing) = ~하는 대신. Although 뒤에는 주어와 동사가 오고, Despite 뒤에는 of 없이 바로 명사가 옵니다. Rather는 rather than으로 씁니다.", ko: "납품업체는 가격을 내리는 대신 무료 배송을 제안했습니다." },
+      { q: "The two companies ____ an agreement last Friday.", o: ["reach", "reached", "have reached", "will reach"], c: 1, k: "시제", why: "last Friday처럼 끝난 때가 있으면 과거형입니다. have reached는 since, already처럼 지금까지 이어지는 말과 쓰고, last Friday와는 함께 쓰지 않습니다. 9회의 since January와 견주어 보세요.", ko: "두 회사는 지난 금요일에 합의에 이르렀습니다." },
+      { q: "Both sides want to avoid ____ time in long meetings.", o: ["wasting", "waste", "to waste", "wasted"], c: 0, k: "동사 모양", why: "avoid 뒤에는 -ing가 옵니다. suggest, consider, finish도 같습니다.", ko: "양쪽 모두 긴 회의로 시간을 낭비하지 않으려 합니다." },
+      { q: "We had the contract ____ by a lawyer before signing.", o: ["check", "checking", "to check", "checked"], c: 3, k: "분사", why: "have + 물건 + 과거분사 = (남에게 맡겨) ~되게 하다. 계약서는 검토되는 쪽이라 checked입니다. I had my car repaired와 같은 모양입니다.", ko: "서명하기 전에 변호사에게 계약서를 검토받았습니다." },
+      { q: "The talks ended ____, and both sides were satisfied.", o: ["success", "successful", "successfully", "succeed"], c: 2, k: "품사", why: "동사 ended를 꾸미는 자리라 부사 successfully입니다. The talks ended로 문장이 이미 갖춰졌으니 남는 자리는 부사입니다.", ko: "협상은 잘 끝났고 양쪽 모두 만족했습니다." }
+    ],
+    a: {
+      name: "회의 요약",
+      p: ["To: Project team\nFrom: Susan Reed\nSubject: Summary of the meeting with Grant Supply",
+        "Here is a summary of our meeting with Grant Supply on Tuesday.",
+        "We asked for a 10 percent discount on the window order. Mr. Grant refused, and for a while it seemed that we might have to walk away. In the end, we met halfway. Grant Supply will reduce the price by 5 percent, and we will pay within 30 days, not 60.",
+        "Two points are still open. First, Grant Supply wants to deliver all the windows in one shipment, but we asked for three because we have little storage space. Second, we have not agreed on who pays if a window breaks on the way to the site.",
+        "Mr. Grant will send a written offer by Monday. Please read it carefully before our next meeting on Thursday at 10 A.M."],
+      ko: "화요일에 그랜트 서플라이와 한 회의를 요약합니다. 우리는 창호 주문에 10% 할인을 요청했습니다. 그랜트 씨가 거절해서 한동안은 협상을 접어야 할 것처럼 보였습니다. 결국 서로 한 발씩 물러섰습니다. 그랜트 서플라이는 가격을 5% 내리고, 우리는 60일이 아닌 30일 안에 대금을 주기로 했습니다. 두 가지는 아직 정해지지 않았습니다. 첫째, 그랜트 서플라이는 창호를 한 번에 다 납품하고 싶어 하지만, 우리는 보관할 자리가 적어 세 번에 나눠 달라고 했습니다. 둘째, 현장으로 오는 길에 창호가 깨지면 누가 부담할지 합의하지 못했습니다. 그랜트 씨가 월요일까지 서면 제안을 보냅니다. 목요일 오전 10시 다음 회의 전에 꼼꼼히 읽어 주십시오.",
+      words: [["Here is", "여기 ~이 있습니다, ~을 보냅니다"], ["asked for", "~을 요청하다"], ["for a while", "한동안"], ["walk away", "(협상을) 그만두고 떠나다"], ["In the end", "결국"], ["met halfway", "서로 조금씩 양보해 중간에서 합의하다(meet halfway)"], ["are still open", "아직 정해지지 않았다"], ["storage space", "보관할 자리"], ["agreed on", "~에 합의하다"], ["on the way to", "~로 가는 길에"], ["written offer", "서면 제안"]],
+      q: [
+        { q: "What did Grant Supply agree to do?", o: ["Lower the price by 10 percent", "Lower the price by 5 percent", "Deliver in three shipments", "Pay for broken windows"], c: 1, k: "세부", why: "Grant Supply will reduce the price by 5 percent. 10%는 우리가 처음 요청한 폭이고, 나눠 납품하는 것과 파손 부담은 아직 정해지지 않았습니다." },
+        { q: "The phrase \"met halfway\" is closest in meaning to", o: ["stopped the meeting in the middle", "traveled the same distance", "each gave up part of what it wanted", "agreed to meet again"], c: 2, k: "어휘", w: "met halfway", why: "meet halfway는 길 한가운데서 만나듯 양쪽이 조금씩 양보한다는 말입니다. 바로 뒤 문장에서 한쪽은 값을 5% 내리고 다른 쪽은 돈을 빨리 주기로 한 것이 그 내용입니다." },
+        { q: "What has NOT been decided yet?", o: ["The size of the discount", "When payment is due", "The time of the next meeting", "Who pays for damage during delivery"], c: 3, k: "세부", why: "Two points are still open. 납품 횟수와, 오는 길에 깨지면 누가 내는지가 남았습니다. 할인 폭(5%), 지급 기한(30일), 다음 회의(목요일 10시)는 정해졌습니다." }
+      ]
+    },
+    b: {
+      name: "비즈니스 글",
+      p: ["Before You Sit Down at the Table",
+        "Many people think that a negotiation is won at the table by the person who talks best. In fact, most of the work is done before the meeting begins.",
+        "The first step is to know what you will do if there is no deal. Suppose you are buying a truck, and another seller has offered the same model for $50,000. That offer is your best alternative. You should not pay more than that, and you can leave calmly if the price stays higher. A buyer with no alternative has to accept almost anything.",
+        "The second step is to guess the other side's alternative. A seller who has three other buyers will not move much. A seller whose truck has sat unsold for six months may be more flexible than the first price suggests.",
+        "The third step is to look for things that are cheap for one side and valuable to the other. Early payment may matter a great deal to a small seller, while a longer warranty may matter more to the buyer. When each side gives what costs it little, both can come out ahead.",
+        "Finally, write down your limit before the meeting, and do not change it without a real reason. People who decide their limit during the talks usually decide under pressure, and they often regret it."],
+      ko: "협상은 말을 가장 잘하는 사람이 협상 자리에서 이긴다고 생각하는 사람이 많습니다. 사실 일의 대부분은 회의가 시작되기 전에 끝납니다. 첫 단계는 거래가 깨지면 무엇을 할지 아는 것입니다. 트럭을 사려는데 다른 판매자가 같은 모델을 5만 달러에 주겠다고 했다고 합시다. 그 제안이 가장 좋은 대안입니다. 그보다 더 주어서는 안 되고, 값이 그 위에 머물면 차분히 자리를 떠도 됩니다. 대안이 없는 구매자는 거의 무엇이든 받아들여야 합니다. 둘째 단계는 상대의 대안을 짐작하는 것입니다. 다른 구매자가 셋이나 있는 판매자는 별로 움직이지 않습니다. 트럭이 여섯 달째 안 팔린 판매자는 처음 부른 값이 보여 주는 것보다 유연할 수 있습니다. 셋째 단계는 한쪽에는 싸고 다른 쪽에는 값진 것을 찾는 것입니다. 작은 판매자에게는 빠른 지급이 아주 중요할 수 있고, 구매자에게는 긴 보증이 더 중요할 수 있습니다. 서로 자기에게 부담이 적은 것을 내주면 양쪽 모두 이득을 봅니다. 끝으로, 회의 전에 한계선을 적어 두고 진짜 이유 없이 바꾸지 마십시오. 협상 도중에 한계를 정하는 사람은 대개 압박 속에서 정하고, 흔히 후회합니다.",
+      words: [["Sit Down", "앉다"], ["at the table", "협상 자리에서"], ["In fact", "사실은"], ["no deal", "거래(합의)가 없음"], ["best alternative", "가장 좋은 대안. 이 거래가 안 될 때 택할 다른 길"], ["has to", "~해야 한다"], ["sat unsold", "팔리지 않은 채 있었다"], ["look for", "~을 찾다"], ["a great deal", "아주 많이"], ["come out ahead", "이득을 보다"], ["write down", "적어 두다"], ["under pressure", "압박을 받는 상태에서"]],
+      q: [
+        { q: "What is the main point of the article?", o: ["Good talkers always win.", "Trucks are hard to sell.", "Preparation matters more than talking.", "Sellers should never lower prices."], c: 2, k: "요지", why: "첫 문단의 most of the work is done before the meeting begins가 요지이고, 뒤에 나오는 단계가 모두 회의 전에 할 준비입니다." },
+        { q: "In the truck example, what is the buyer's best alternative?", o: ["Another seller's offer of $50,000", "Paying more than $50,000", "Waiting six months", "Buying a different model"], c: 0, k: "세부", why: "another seller has offered the same model for $50,000. That offer is your best alternative. 이 거래가 안 되면 택할 다른 길이 대안입니다." },
+        { q: "Why might a seller be more flexible than the first price suggests?", o: ["The seller has three other buyers.", "The seller offers a long warranty.", "The seller wants early delivery.", "The seller has had trouble finding a buyer."], c: 3, k: "추론", why: "whose truck has sat unsold for six months. 여섯 달째 안 팔렸다는 것은 살 사람을 못 찾았다는 뜻이고, 그런 판매자는 값을 내릴 여지가 큽니다." },
+        { q: "Why should you write down your limit before the meeting?", o: ["To show it to the other side", "To avoid deciding under pressure", "To make the meeting shorter", "To change it more easily"], c: 1, k: "세부", why: "People who decide their limit during the talks usually decide under pressure. 자리에서 정하면 압박 속에서 정하게 되니 미리 적어 두라는 말입니다." }
       ]
     }
   }

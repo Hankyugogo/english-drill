@@ -112,5 +112,115 @@ window.LISTEN = [
         { q: "What will the man probably do next?", o: ["Reserve a room", "Fix the air conditioner", "Move some chairs", "Call the visitors"], c: 0, k: "다음에 할 일", why: "I'll book it for you. book을 reserve로 바꿔 말했습니다. 대화 끝의 I'll ~이 다음에 할 일입니다." }
       ]
     }
+  },
+  {
+    id: "l6", topic: "회의와 일정", v: ["A", "Q"],
+    s: [
+      { q: "What time does the budget meeting start?", o: ["In the large meeting room.", "At ten thirty, I think.", "Yes, it started well."], c: 1, k: "때를 묻는 말", why: "What time은 시각을 묻습니다. 시각으로 답한 둘째 응답이 맞습니다. 첫 응답은 Where에 맞는 답이고, What, When, Where로 묻는 말에는 Yes로 답하지 않습니다.", ko: ["예산 회의는 몇 시에 시작하나요?", "큰 회의실에서요.", "열 시 반일 거예요.", "네, 잘 시작됐어요."] },
+      { q: "Who's taking notes at the meeting today?", o: ["It's Mark's turn.", "On the notice board.", "About an hour."], c: 0, k: "사람을 묻는 말", why: "Who는 사람을 묻습니다. It's Mark's turn은 \"마크 차례예요\"라는 뜻입니다. notice는 notes와 소리가 비슷한 함정입니다.", ko: ["오늘 회의에서 누가 기록하나요?", "마크 차례예요.", "게시판에요.", "한 시간쯤요."] },
+      { q: "Can we push the deadline back a week?", o: ["He pushed the door open.", "I came back last week.", "I'll have to ask the client first."], c: 2, k: "돌려 말하는 답", why: "Yes나 No 없이 \"먼저 발주자에게 물어봐야 한다\"로 답했습니다. 아직 모른다는 말입니다. push back = (날짜를) 뒤로 미루다. 나머지는 push와 back, week를 되풀이한 함정입니다.", ko: ["마감을 한 주 미룰 수 있을까요?", "그가 문을 밀어서 열었어요.", "저는 지난주에 돌아왔어요.", "먼저 발주자에게 물어봐야 해요."] },
+      { q: "Has the agenda been sent out yet?", o: ["Wasn't Helen going to do that?", "Yes, I sent a gift.", "To the second floor."], c: 0, k: "되묻는 답", why: "질문에 질문으로 답했습니다. \"헬렌이 하기로 하지 않았나요?\"는 나는 보내지 않았고 헬렌이 맡은 줄 알았다는 뜻입니다. 실제 대화에서는 이렇게 되묻는 답이 자주 나옵니다. sent a gift는 sent를 되풀이한 함정입니다.", ko: ["안건은 벌써 보냈나요?", "헬렌이 하기로 하지 않았나요?", "네, 선물을 보냈어요.", "2층으로요."] },
+      { q: "Should we meet before lunch or after?", o: ["I had a sandwich.", "After would be better for me.", "Yes, we should."], c: 1, k: "고르는 말", why: "A or B?에는 하나를 고릅니다. After would be better는 \"점심 뒤가 낫겠다\"입니다. 고르라는 말에는 Yes로 답하지 않습니다.", ko: ["점심 전에 만날까요, 뒤에 만날까요?", "샌드위치를 먹었어요.", "저는 뒤가 더 좋아요.", "네, 그래야죠."] },
+      { q: "The client moved the site visit to Friday, didn't they?", o: ["It's a nice site.", "Yes, the movie was good.", "No, it's still on Thursday."], c: 2, k: "확인하는 말", why: "끝의 didn't they?는 \"그렇죠?\" 하고 확인하는 말입니다. 아니면 No로 답하고 맞는 내용을 덧붙입니다. movie는 moved와 소리가 비슷한 함정입니다.", ko: ["발주자가 현장 방문을 금요일로 옮겼죠?", "좋은 현장이에요.", "네, 영화가 좋았어요.", "아니요, 그대로 목요일이에요."] }
+    ],
+    t: {
+      name: "대화 · 겹친 회의",
+      lines: [["W", "Daniel, do you have a minute? I need to change the time of tomorrow's design review."], ["N", "Sure. It's at two o'clock, right? What's the problem?"], ["W", "The client wants to visit the site at the same time, and I have to be there."], ["N", "I see. How about four o'clock? The meeting room is free after three thirty."], ["W", "Four is too late for the engineers. Two of them leave at four thirty to catch the company bus."], ["N", "Then let's do it in the morning. I can book the room from ten to eleven."], ["W", "Ten works. Could you send a new invitation to everyone?"], ["N", "No problem. I'll send it right now and attach the drawings."]],
+      ko: "여: 대니얼, 잠깐 시간 있어요? 내일 설계 검토 회의 시간을 바꿔야 해요. / 남: 그럼요. 두 시죠? 무슨 일이에요? / 여: 발주자가 같은 시간에 현장에 오겠다고 해서 제가 거기 있어야 해요. / 남: 그렇군요. 네 시는 어때요? 회의실은 세 시 반 뒤로 비어 있어요. / 여: 네 시는 엔지니어들한테 너무 늦어요. 두 명이 통근 버스를 타려고 네 시 반에 나가요. / 남: 그러면 오전에 하죠. 열 시부터 열한 시까지 방을 잡을 수 있어요. / 여: 열 시 좋아요. 모두에게 새 초대 메일을 보내 주시겠어요? / 남: 그럼요. 지금 바로 보내고 도면도 붙일게요.",
+      words: [["do you have a minute", "잠깐 시간 있어요?"], ["design review", "설계 검토 회의"], ["have to", "~해야 한다"], ["How about", "~는 어때요?"], ["catch the company bus", "통근 버스를 타다"], ["Ten works", "열 시면 된다. ~ works = ~가 괜찮다"], ["No problem", "문제없어요, 그럼요"], ["right now", "지금 바로"]],
+      q: [
+        { q: "Why does the woman want to change the meeting time?", o: ["The room is not available.", "She has to be at the site with the client.", "The drawings are not ready.", "The engineers are away."], c: 1, k: "까닭", why: "The client wants to visit the site at the same time, and I have to be there. 발주자의 현장 방문과 시간이 겹쳤습니다." },
+        { q: "Why is four o'clock a problem?", o: ["Some engineers leave soon after that.", "The room is booked.", "The client will arrive then.", "The woman has another meeting."], c: 0, k: "세부", why: "Two of them leave at four thirty to catch the company bus. 엔지니어 둘이 네 시 반에 나가야 해서 네 시에 시작하면 너무 늦습니다. 회의실은 세 시 반 뒤로 비어 있다고 했습니다." },
+        { q: "What will the man probably do next?", o: ["Call the client", "Visit the site", "Print the drawings", "Send a new invitation"], c: 3, k: "다음에 할 일", why: "Could you send a new invitation to everyone?에 남자가 I'll send it right now라고 답했습니다. 대화 끝의 I'll ~이 다음에 할 일입니다." }
+      ]
+    }
+  },
+  {
+    id: "l7", topic: "구매와 배송", v: ["Q", "W"],
+    s: [
+      { q: "How much does the delivery cost?", o: ["It's free for orders over a hundred dollars.", "In about three days.", "By truck."], c: 0, k: "값을 묻는 말", why: "How much는 값을 묻습니다. \"100달러 넘는 주문은 무료\"가 값에 맞는 답입니다. In about three days는 When에, By truck은 How에 맞는 답입니다.", ko: ["배송비는 얼마인가요?", "100달러 넘는 주문은 무료예요.", "사흘쯤 뒤에요.", "트럭으로요."] },
+      { q: "When will the new desks be delivered?", o: ["To the fourth floor.", "Twenty of them.", "They should be here by Wednesday."], c: 2, k: "때를 묻는 말", why: "When은 때를 묻습니다. should be here by Wednesday는 \"수요일까지는 올 것이다\"입니다. 첫 응답은 Where에, 둘째는 How many에 맞는 답입니다.", ko: ["새 책상은 언제 배달되나요?", "4층으로요.", "스무 개요.", "수요일까지는 올 거예요."] },
+      { q: "Did you order the printer paper?", o: ["The elevator is out of order.", "I thought we still had plenty.", "Please read the paper."], c: 1, k: "돌려 말하는 답", why: "Yes나 No 없이 \"아직 넉넉한 줄 알았다\"로 답했습니다. 주문하지 않았다는 말입니다. out of order는 \"고장 난\"이라는 뜻으로, order를 되풀이한 함정입니다.", ko: ["프린터 용지를 주문했나요?", "엘리베이터가 고장 났어요.", "아직 넉넉한 줄 알았어요.", "그 신문을 읽어 보세요."] },
+      { q: "Which supplier gave us the lowest price?", o: ["The one in Fairview.", "It was a low table.", "Twice a year."], c: 0, k: "어느 것인지 묻는 말", why: "Which supplier는 어느 업체인지 묻습니다. the one은 supplier를 받는 말입니다. low는 lowest를 되풀이한 함정이고, Twice a year는 How often에 맞는 답입니다.", ko: ["어느 납품업체가 가장 낮은 값을 냈나요?", "페어뷰에 있는 곳요.", "낮은 탁자였어요.", "한 해에 두 번요."] },
+      { q: "Why hasn't the shipment arrived yet?", o: ["At the back gate.", "Yes, it arrived early.", "The truck broke down on the way."], c: 2, k: "까닭을 묻는 말", why: "Why에는 Because 없이 까닭만 말해도 됩니다. \"오는 길에 트럭이 고장 났다\"가 까닭입니다. break down = 고장 나다. Why로 묻는 말에는 Yes로 답하지 않습니다.", ko: ["물건이 왜 아직 안 왔나요?", "뒷문에서요.", "네, 일찍 도착했어요.", "오는 길에 트럭이 고장 났어요."] },
+      { q: "Could you sign for the package when it comes?", o: ["The sign is on the wall.", "Sure. Where should I put it?", "It comes in three colors."], c: 1, k: "부탁", why: "Could you ~?는 부탁입니다. Sure로 받아들이고 \"어디에 둘까요?\" 하고 되물었습니다. sign for = 받았다고 서명하다. 첫 응답의 sign은 \"표지판\"입니다.", ko: ["택배가 오면 서명하고 받아 주시겠어요?", "표지판은 벽에 있어요.", "그럼요. 어디에 둘까요?", "세 가지 색으로 나와요."] }
+    ],
+    t: {
+      name: "음성 메시지 · 덜 온 의자",
+      lines: [["N", "Hello, this is James from Porter Office Supply."], ["N", "I'm calling about the order that we delivered to your office this morning."], ["N", "You ordered thirty chairs, but we found out that only twenty were on the truck."], ["N", "I'm very sorry about the mistake."], ["N", "The other ten chairs are in our warehouse, and we can deliver them on Thursday morning."], ["N", "If you need them sooner, you can pick them up yourself today or tomorrow, and we'll take five percent off the bill."], ["N", "Please call me back and tell me which you prefer."], ["N", "My number is on the invoice. Thank you."]],
+      ko: "안녕하세요, 포터 오피스 서플라이의 제임스입니다. 오늘 아침 사무실로 배달해 드린 주문 일로 전화드렸습니다. 의자 서른 개를 주문하셨는데, 트럭에 스무 개만 실려 있었다는 것을 알았습니다. 실수해서 정말 죄송합니다. 나머지 열 개는 저희 창고에 있고, 목요일 아침에 배달해 드릴 수 있습니다. 더 빨리 필요하시면 오늘이나 내일 직접 가져가셔도 되고, 그러면 청구 금액에서 5퍼센트를 빼 드리겠습니다. 다시 전화해서 어느 쪽이 좋은지 알려 주십시오. 제 번호는 송장에 있습니다. 고맙습니다.",
+      words: [["I'm calling about", "~ 일로 전화하다"], ["found out", "알게 되다(find out)"], ["I'm very sorry about", "~은 정말 죄송합니다"], ["pick them up", "(직접) 가져가다"], ["take five percent off", "5퍼센트를 깎아 주다"], ["call me back", "나에게 다시 전화하다"]],
+      q: [
+        { q: "Why is the speaker calling?", o: ["To ask for a payment", "To offer a new product", "To report that part of an order is missing", "To change a delivery address"], c: 2, k: "요지", why: "You ordered thirty chairs, but only twenty were on the truck. 주문한 것 가운데 일부가 빠졌다는 연락입니다." },
+        { q: "How many chairs were delivered this morning?", o: ["Ten", "Twenty", "Thirty", "Forty"], c: 1, k: "세부", why: "only twenty were on the truck. 서른은 주문한 수, 열은 창고에 남은 수입니다." },
+        { q: "What does the speaker offer if the listener picks up the chairs?", o: ["A lower bill", "Free delivery next time", "Ten extra chairs", "A new invoice"], c: 0, k: "바꿔 말하기", why: "we'll take five percent off the bill. 청구 금액에서 5퍼센트를 빼 준다는 말을 a lower bill로 바꿔 말했습니다." }
+      ]
+    }
+  },
+  {
+    id: "l8", topic: "고객 응대", v: ["W", "N"],
+    s: [
+      { q: "How can I help you today?", o: ["Yes, it was helpful.", "I'd like to return this jacket.", "Today is Tuesday."], c: 1, k: "도움을 묻는 말", why: "How can I help you?는 가게나 창구에서 \"무엇을 도와드릴까요?\" 하고 묻는 말입니다. 원하는 일을 말하면 됩니다. I'd like to ~ = ~하고 싶습니다. helpful은 help를 되풀이한 함정입니다.", ko: ["무엇을 도와드릴까요?", "네, 도움이 됐어요.", "이 재킷을 반품하고 싶어요.", "오늘은 화요일이에요."] },
+      { q: "Do you have this model in a larger size?", o: ["Let me check in the back.", "It's a large company.", "About the same price."], c: 0, k: "돌려 말하는 답", why: "Yes나 No 없이 \"뒤에서 확인해 보겠다\"로 답했습니다. 있는지 아직 모른다는 말입니다. large는 larger를 되풀이한 함정입니다.", ko: ["이 모델로 더 큰 치수가 있나요?", "뒤에서 확인해 볼게요.", "큰 회사예요.", "값은 비슷해요."] },
+      { q: "Where should I send the repair bill?", o: ["By the end of the week.", "He's a good builder.", "To our head office, please."], c: 2, k: "곳을 묻는 말", why: "Where는 곳을 묻습니다. To our head office가 보낼 곳입니다. builder는 bill과 소리가 비슷한 함정이고, By the end of the week는 When에 맞는 답입니다.", ko: ["수리비 청구서는 어디로 보낼까요?", "이번 주 말까지요.", "그는 좋은 시공자예요.", "저희 본사로 보내 주세요."] },
+      { q: "Why don't you try restarting the machine?", o: ["I already did, twice.", "Because it was expensive.", "He started last month."], c: 0, k: "제안", why: "Why don't you ~?는 \"~해 보면 어때요?\"라는 제안입니다. \"벌써 두 번 해 봤다\"가 맞는 답입니다. 이유를 묻는 말이 아니라서 Because로 답하지 않습니다.", ko: ["기계를 껐다 켜 보면 어때요?", "벌써 해 봤어요, 두 번이나요.", "비쌌기 때문이에요.", "그는 지난달에 시작했어요."] },
+      { q: "Would you like a refund or a new one?", o: ["Yes, I would.", "I found it yesterday.", "I'd rather have a new one."], c: 2, k: "고르는 말", why: "A or B?에는 하나를 고릅니다. I'd rather have ~ = ~ 쪽이 좋겠다. 고르라는 말에 Yes, I would만으로는 답이 되지 않습니다. found는 refund와 소리가 비슷한 함정입니다.", ko: ["환불해 드릴까요, 새것으로 드릴까요?", "네, 그러고 싶어요.", "어제 찾았어요.", "새것으로 받는 편이 좋겠어요."] },
+      { q: "This is the third time I've called about the same problem.", o: ["Three times a day.", "I'm very sorry. Let me look into it right away.", "At the same time tomorrow."], c: 1, k: "질문이 아닌 말", why: "묻는 말이 아니라 불만입니다. 사과하고 바로 알아보겠다는 응답이 맞습니다. look into = 알아보다, 조사하다. 나머지는 time과 same을 되풀이한 함정입니다.", ko: ["같은 문제로 전화한 게 이번이 세 번째예요.", "하루에 세 번요.", "정말 죄송합니다. 바로 알아보겠습니다.", "내일 같은 시간에요."] }
+    ],
+    t: {
+      name: "대화 · 잘못 나온 청구서",
+      lines: [["A", "Hello, I'm calling about my bill for March. I think there's a mistake."], ["Q", "I'm sorry to hear that. Could you tell me what's wrong?"], ["A", "I was charged for two repair visits, but your technician only came once."], ["Q", "Let me check. Yes, I see two visits here, one on Monday and one on Thursday."], ["A", "Nobody came on Thursday. That visit was canceled because the part hadn't arrived."], ["Q", "You're right. I can see the note now. I'll take the second visit off your bill."], ["A", "Thank you. Will I get a new bill?"], ["Q", "Yes, we'll e-mail it to you by tomorrow. And the technician will call you when the part comes in."]],
+      ko: "여: 여보세요, 3월 청구서 일로 전화했어요. 잘못된 데가 있는 것 같아요. / 남: 그러셨군요, 죄송합니다. 어디가 잘못됐는지 말씀해 주시겠어요? / 여: 수리 방문이 두 번으로 청구됐는데, 기술자는 한 번만 왔어요. / 남: 확인해 보겠습니다. 네, 월요일에 한 번, 목요일에 한 번, 두 번으로 나와 있네요. / 여: 목요일에는 아무도 안 왔어요. 부품이 안 와서 그 방문은 취소됐어요. / 남: 맞습니다. 이제 메모가 보이네요. 두 번째 방문은 청구서에서 빼겠습니다. / 여: 고마워요. 청구서를 새로 받게 되나요? / 남: 네, 내일까지 이메일로 보내 드리겠습니다. 부품이 들어오면 기술자가 전화드릴 겁니다.",
+      words: [["I'm calling about", "~ 일로 전화하다"], ["I'm sorry to hear that", "그러셨군요, 죄송합니다(안 좋은 일을 들었을 때)"], ["what's wrong", "무엇이 잘못됐는지"], ["was charged for", "~의 요금이 청구되다"], ["You're right", "맞습니다"], ["take the second visit off your bill", "두 번째 방문을 청구서에서 빼다"], ["e-mail it to you", "그것을 이메일로 보내다"], ["comes in", "(물건이) 들어오다"]],
+      q: [
+        { q: "What is the woman calling about?", o: ["A late technician", "A broken part", "A mistake on her bill", "A new service plan"], c: 2, k: "요지", why: "I'm calling about my bill for March. I think there's a mistake. 청구서가 잘못됐다는 전화입니다." },
+        { q: "Why was the Thursday visit canceled?", o: ["The part had not arrived.", "The woman was not at home.", "The technician was sick.", "The bill was not paid."], c: 0, k: "까닭", why: "That visit was canceled because the part hadn't arrived. 부품이 오지 않아 취소됐습니다." },
+        { q: "What will the company send the woman?", o: ["A new part", "A refund", "A list of technicians", "A corrected bill"], c: 3, k: "바꿔 말하기", why: "Will I get a new bill?에 Yes, we'll e-mail it to you라고 답했습니다. 잘못 들어간 방문을 뺀 새 청구서를 a corrected bill로 바꿔 말했습니다." }
+      ]
+    }
+  },
+  {
+    id: "l9", topic: "교육과 인사", v: ["N", "A"],
+    s: [
+      { q: "Who's in charge of the new employee training?", o: ["It's free of charge.", "On the train.", "Helen, from human resources."], c: 2, k: "사람을 묻는 말", why: "Who's in charge of ~? = 누가 ~을 맡고 있나요? 사람을 답한 셋째 응답이 맞습니다. free of charge(무료)는 charge를 되풀이한 함정이고, train은 training과 소리가 비슷합니다.", ko: ["신입 직원 교육은 누가 맡고 있나요?", "무료예요.", "기차에서요.", "인사팀의 헬렌이요."] },
+      { q: "How long have you worked in this department?", o: ["Since last spring.", "About five kilometers.", "It's a long report."], c: 0, k: "기간을 묻는 말", why: "How long have you ~?는 지금까지의 기간을 묻습니다. Since last spring(지난봄부터)처럼 시작한 때로 답해도 됩니다. five kilometers는 거리이고, long은 질문의 낱말을 되풀이한 함정입니다.", ko: ["이 부서에서 일한 지 얼마나 됐나요?", "지난봄부터요.", "5킬로미터쯤요.", "긴 보고서예요."] },
+      { q: "Are you going to apply for the manager position?", o: ["Please reply by Friday.", "I'm still thinking about it.", "The manager is in a meeting."], c: 1, k: "돌려 말하는 답", why: "Yes나 No 없이 \"아직 생각 중이다\"로 답했습니다. reply는 apply와 소리가 비슷한 함정이고, 셋째 응답은 manager를 되풀이했습니다.", ko: ["관리자 자리에 지원할 건가요?", "금요일까지 답해 주세요.", "아직 생각하고 있어요.", "관리자는 회의 중이에요."] },
+      { q: "When is the safety training scheduled?", o: ["In the main hall.", "It takes two hours.", "Didn't you get the e-mail?"], c: 2, k: "되묻는 답", why: "질문에 질문으로 답했습니다. \"메일 못 받았어요?\"는 일정이 메일에 적혀 있다는 뜻입니다. 첫 응답은 Where에, 둘째는 How long에 맞는 답입니다.", ko: ["안전 교육은 언제로 잡혀 있나요?", "대강당에서요.", "두 시간 걸려요.", "메일 못 받았어요?"] },
+      { q: "Why don't you take a few days off?", o: ["Because the switch is off.", "I will, once this project is finished.", "For a few dollars."], c: 1, k: "제안", why: "Why don't you ~?는 \"~하면 어때요?\"라는 제안입니다. I will은 \"그럴게요\"이고, once ~는 \"~하고 나면\"입니다. take a few days off = 며칠 쉬다. 첫 응답의 off는 \"꺼진\"입니다.", ko: ["며칠 쉬면 어때요?", "스위치가 꺼져 있어서요.", "그럴게요, 이 프로젝트가 끝나면요.", "몇 달러에요."] },
+      { q: "The new assistant learns quickly, doesn't she?", o: ["Yes, she's picked up everything in a week.", "No, she picked it up at the station.", "The lesson starts at nine."], c: 0, k: "확인하는 말", why: "끝의 doesn't she?는 \"그렇죠?\" 하고 확인하는 말입니다. 맞으면 Yes로 답합니다. 여기서 pick up은 \"(일을) 익히다\"이고, 둘째 응답의 pick up은 \"(물건을) 찾아오다\"입니다.", ko: ["새 보조 직원은 빨리 배우죠?", "네, 한 주 만에 다 익혔어요.", "아니요, 역에서 찾아왔어요.", "수업은 아홉 시에 시작해요."] }
+    ],
+    t: {
+      name: "대화 · 첫 출근",
+      lines: [["W", "Good morning, Mark. Welcome to the team. I'm Laura, your guide this week."], ["Q", "Thank you, Laura. I'm glad to be here. Where should I start?"], ["W", "First, you need to pick up your ID card at the security office on the first floor."], ["Q", "Okay. Do I need it today?"], ["W", "Yes. Without it, you can't enter the site. After that, there's a safety class at eleven. Every new employee has to take it."], ["Q", "How long is the class?"], ["W", "About ninety minutes. Then we'll have lunch with the team, and in the afternoon I'll show you around the site."], ["Q", "That sounds great. Should I bring anything?"], ["W", "Just your safety shoes. We'll give you a helmet."]],
+      ko: "여: 좋은 아침이에요, 마크. 우리 팀에 온 걸 환영해요. 저는 이번 주에 안내를 맡은 로라예요. / 남: 고마워요, 로라. 오게 되어 기쁩니다. 어디서부터 시작하면 될까요? / 여: 먼저 1층 보안실에서 출입증을 받아야 해요. / 남: 알겠습니다. 오늘 필요한가요? / 여: 네. 출입증이 없으면 현장에 못 들어가요. 그다음 열한 시에 안전 교육이 있어요. 신입 직원은 모두 들어야 해요. / 남: 교육은 얼마나 걸리나요? / 여: 90분쯤요. 그러고 나서 팀과 점심을 먹고, 오후에는 제가 현장을 안내할게요. / 남: 좋네요. 가져올 게 있나요? / 여: 안전화만요. 안전모는 저희가 드려요.",
+      words: [["Good morning", "좋은 아침입니다(아침 인사)"], ["Welcome to", "~에 온 것을 환영합니다"], ["I'm glad to", "~해서 기쁘다"], ["pick up", "받아 가다, 찾아가다"], ["ID card", "출입증, 신분증"], ["security office", "보안실"], ["After that", "그다음에"], ["has to", "~해야 한다"], ["show you around", "~를 데리고 다니며 안내하다"], ["That sounds great", "좋습니다"], ["safety shoes", "안전화"]],
+      q: [
+        { q: "Where should the man go first?", o: ["To the safety class", "To the site", "To the security office", "To the lunch room"], c: 2, k: "세부", why: "First, you need to pick up your ID card at the security office. First가 순서를 알려 줍니다. 안전 교육은 그다음입니다." },
+        { q: "What is true about the safety class?", o: ["All new employees must take it.", "It lasts all afternoon.", "It is only for managers.", "It is held at the site."], c: 0, k: "바꿔 말하기", why: "Every new employee has to take it. has to를 must로, every를 all로 바꿔 말했습니다. 길이는 90분쯤입니다." },
+        { q: "What should the man bring?", o: ["A helmet", "Safety shoes", "His lunch", "His ID card"], c: 1, k: "세부", why: "Just your safety shoes. We'll give you a helmet. 안전모는 회사가 주고, 출입증은 보안실에서 받습니다." }
+      ]
+    }
+  },
+  {
+    id: "l10", topic: "시설과 안전", v: ["A", "N"],
+    s: [
+      { q: "Where's the nearest fire exit?", o: ["It was a small fire.", "At the end of this hallway.", "In ten minutes."], c: 1, k: "곳을 묻는 말", why: "Where는 곳을 묻습니다. at the end of this hallway = 이 복도 끝에. 첫 응답은 fire를 되풀이한 함정이고, In ten minutes는 When에 맞는 답입니다.", ko: ["가장 가까운 비상구는 어디인가요?", "작은 불이었어요.", "이 복도 끝에 있어요.", "10분 뒤에요."] },
+      { q: "How often are the fire alarms tested?", o: ["It was very loud.", "By the building manager.", "On the first Monday of every month."], c: 2, k: "횟수를 묻는 말", why: "How often은 얼마나 자주인지 묻습니다. \"매달 첫 월요일\"이 맞는 답입니다. By the building manager는 누가 하는지를 말한 것이라 Who에 맞는 답입니다.", ko: ["화재 경보기는 얼마나 자주 점검하나요?", "소리가 아주 컸어요.", "건물 관리자가요.", "매달 첫 월요일에요."] },
+      { q: "Isn't the parking garage closed this week?", o: ["Only the second level is.", "I parked near the gate.", "Close the door, please."], c: 0, k: "아니냐고 묻는 말", why: "Isn't ~?로 물어도 답하는 법은 같습니다. Only the second level is 뒤에는 closed가 빠져 있습니다. \"2층만 닫았다\"는 말입니다. parked와 Close는 질문의 낱말을 되풀이한 함정입니다.", ko: ["이번 주에 주차장은 닫지 않나요?", "2층만 닫았어요.", "저는 문 근처에 주차했어요.", "문을 닫아 주세요."] },
+      { q: "Who do I call if the lights go out?", o: ["The light is green.", "Try the maintenance office.", "I'll go out for lunch."], c: 1, k: "사람을 묻는 말", why: "Who do I call ~?은 누구에게 전화할지 묻습니다. 사람 이름 대신 부서를 알려 주어도 맞는 답입니다. go out은 질문에서는 \"(불이) 꺼지다\", 셋째 응답에서는 \"나가다\"입니다.", ko: ["불이 나가면 누구에게 전화하나요?", "불이 초록색이에요.", "시설 관리실에 해 보세요.", "점심 먹으러 나갈게요."] },
+      { q: "Would you mind turning the heat down a little?", o: ["Not at all. Is it too warm in here?", "Turn left at the corner.", "Yes, it was a little down."], c: 0, k: "부탁", why: "Would you mind ~ing?는 \"~해 주시겠어요?\"라는 부탁입니다. 들어주려면 Not at all(전혀 꺼리지 않는다)로 답합니다. Yes로 답하면 싫다는 뜻이 됩니다. turn down = (온도나 소리를) 낮추다.", ko: ["난방을 조금 낮춰 주시겠어요?", "그럼요. 여기가 너무 더운가요?", "모퉁이에서 왼쪽으로 도세요.", "네, 조금 내려갔어요."] },
+      { q: "The stairs on the east side are wet.", o: ["It's on the west side.", "They were very fast.", "I'll put up a warning sign."], c: 2, k: "질문이 아닌 말", why: "묻는 말은 아니지만 위험을 알리는 말입니다. \"경고 표지를 세우겠다\"는 응답이 맞습니다. put up = (표지를) 세우다, 붙이다. west side는 east side와 헷갈리게 한 함정입니다.", ko: ["동쪽 계단이 젖어 있어요.", "그건 서쪽에 있어요.", "그들은 아주 빨랐어요.", "경고 표지를 세울게요."] }
+    ],
+    t: {
+      name: "안내 · 소방 훈련",
+      lines: [["W", "Attention, please. This is a message for everyone in Fairview Tower."], ["W", "A fire drill will take place tomorrow morning at ten o'clock."], ["W", "When you hear the alarm, please stop working and walk to the nearest stairs."], ["W", "Do not use the elevators, and do not go back for your bags or coats."], ["W", "Each floor has a leader in an orange jacket. Please follow your floor leader to the parking lot behind the building."], ["W", "The leaders will count everyone there, so please stay with your group."], ["W", "The drill will take about twenty minutes."], ["W", "The front desk and the coffee shop on the first floor will be closed during that time."], ["W", "Thank you."]],
+      ko: "안내 말씀 드립니다. 페어뷰 타워에 계신 모든 분께 알립니다. 내일 아침 열 시에 소방 훈련이 있습니다. 경보가 울리면 하던 일을 멈추고 가장 가까운 계단으로 걸어가십시오. 엘리베이터는 타지 말고, 가방이나 외투를 가지러 돌아가지 마십시오. 층마다 주황색 재킷을 입은 인솔자가 있습니다. 인솔자를 따라 건물 뒤 주차장으로 가십시오. 인솔자가 거기서 인원을 세니 자기 조와 함께 있어 주십시오. 훈련은 20분쯤 걸립니다. 그동안 1층 안내 데스크와 커피숍은 문을 닫습니다. 감사합니다.",
+      words: [["Attention, please", "안내 말씀 드립니다(방송 첫머리)"], ["fire drill", "소방 훈련"], ["drill", "(여기서는) 훈련"], ["take place", "열리다, 진행되다"], ["go back for", "~을 가지러 돌아가다"], ["parking lot", "주차장"], ["stay with", "~와 함께 있다"], ["front desk", "안내 데스크"], ["coffee shop", "커피숍"]],
+      q: [
+        { q: "What is the announcement mainly about?", o: ["A broken elevator", "A fire drill", "A new coffee shop", "A parking problem"], c: 1, k: "요지", why: "A fire drill will take place tomorrow morning at ten o'clock. 소방 훈련 안내입니다." },
+        { q: "What are listeners told NOT to do?", o: ["Walk to the stairs", "Follow the floor leader", "Stay with their group", "Go back to get their bags"], c: 3, k: "세부", why: "do not go back for your bags or coats. 가방이나 외투를 가지러 돌아가지 말라고 했습니다. 나머지 셋은 하라고 한 일입니다." },
+        { q: "Where will people be counted?", o: ["In the parking lot", "At the front desk", "On the first floor", "In the coffee shop"], c: 0, k: "세부", why: "follow your floor leader to the parking lot. The leaders will count everyone there. there는 주차장입니다." }
+      ]
+    }
   }
 ];

@@ -1,0 +1,94 @@
+[
+ {
+  "n": 1,
+  "part": 1,
+  "q": "What do you usually wear to work?",
+  "ask": 22.6,
+  "from": 24.4,
+  "to": 49.4
+ },
+ {
+  "n": 2,
+  "part": 1,
+  "q": "Tell me about the last photo you took.",
+  "ask": 50.6,
+  "from": 52.8,
+  "to": 77.8
+ },
+ {
+  "n": 3,
+  "part": 1,
+  "q": "What do you usually do on your birthday?",
+  "ask": 78.9,
+  "from": 81.2,
+  "to": 106.2
+ },
+ {
+  "n": 4,
+  "part": 2,
+  "q": "Now, please summarize the story.",
+  "ask": 166.0,
+  "from": 168.2,
+  "to": 213.2
+ },
+ {
+  "n": 5,
+  "part": 2,
+  "q": "Do you think the manager made a good decision? Why?",
+  "ask": 214.4,
+  "from": 217.4,
+  "to": 257.4
+ },
+ {
+  "n": 6,
+  "part": 3,
+  "q": "Is it better to live in an apartment or in a house? Why?",
+  "ask": 261.3,
+  "from": 264.6,
+  "to": 304.6
+ },
+ {
+  "n": 7,
+  "part": 3,
+  "q": "Do you think people should keep studying after they finish school? Why?",
+  "ask": 305.8,
+  "from": 309.8,
+  "to": 349.8
+ },
+ {
+  "n": 8,
+  "part": 4,
+  "q": "Imagine your taxi driver took a much longer way to the airport. What would you do?",
+  "ask": 353.7,
+  "from": 358.6,
+  "to": 398.6
+ },
+ {
+  "n": 9,
+  "part": 4,
+  "q": "If you had to choose between a higher salary and more vacation days, which would you choose?",
+  "ask": 399.8,
+  "from": 404.7,
+  "to": 444.7
+ },
+ {
+  "pic": "m3",
+  "ask": 445.9
+ },
+ {
+  "n": 10,
+  "part": 5,
+  "q": "Please describe the chart.",
+  "ask": 448.8,
+  "from": 450.7,
+  "to": 495.7
+ },
+ {
+  "n": 11,
+  "part": 5,
+  "q": "Why do you think the park has fewer visitors in winter?",
+  "ask": 496.8,
+  "from": 499.7,
+  "to": 534.7
+ }
+]
