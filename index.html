@@ -214,6 +214,11 @@ nav button[aria-current=page]{color:var(--acc-t)}
 .rl{padding:4px 16px}.rl .tr{min-height:64px}.rl .d{color:var(--sub)}.rl>div+.tr{border-top:1px solid var(--line)}.rl .d.go{color:var(--acc-t);font-weight:600}
 .up{display:flex;align-items:center;min-height:44px;margin:-8px 0 8px;font-size:14px;color:var(--sub)}
 .op:disabled{color:inherit;cursor:default}.mini-act{font-size:14px;color:var(--mute);min-height:44px;margin-bottom:-12px}
+.lrow{display:flex;align-items:center;gap:8px;margin-top:8px}.lrow.in{padding:4px 20px 16px;margin:0}
+.lsn{flex:1;display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:12px;background:var(--s2);color:var(--ink);font-size:16px;font-weight:600;text-align:left}.lsn span{flex:1}.lsn small{font-size:13px;font-weight:400;color:var(--mute)}.lsn.on{color:var(--acc-t)}
+.abc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.abc .op{margin:0;min-height:72px;justify-content:center;font-size:20px;font-weight:600}.abc+.op{justify-content:center}
+.op small{display:block;font-size:14px;color:var(--sub)}
+.rp.tk p{font-weight:400}.tk i{font-style:normal;font-size:13px;color:var(--mute);margin-right:10px}.tk p:has(i){display:flex;align-items:baseline}
 .rk{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-bottom:4px}
 .vr{display:flex;align-items:center;gap:8px;padding:8px 4px 8px 16px;min-height:60px}.vr+.vr{border-top:1px solid var(--line)}
 .vr .vt{flex:1;min-width:0;text-align:left}.vr b{display:block;font-size:17px;font-weight:600;line-height:1.4}.vr span{display:block;font-size:14px;line-height:1.45;color:var(--sub)}
@@ -308,6 +313,7 @@ section.in{animation:rise .32s var(--ease)}
 <script src="daily.js"></script>
 <script src="reading.js"></script>
 <script src="rdaily.js"></script>
+<script src="listen.js"></script>
 <script src="dict.js"></script>
 <script src="media.js"></script>
 <script>
@@ -421,7 +427,7 @@ main.addEventListener('timeupdate',()=>{renderProgress();const n=Date.now();if(n
 main.addEventListener('ended',()=>{M.want=false;dTick();renderPlayer()});
 
 // ---------- 머리 ----------
-const TITLES={read:[`${bn} · ${PLAN.stops.length}개 중 ${stopIdx+1}번째`,bt],talk:[`${bn} · ${U} ${B.items.length}개`,'말하기 점검'],long:[`${bn} · 운전 중에도`,'출퇴근 듣기'],rc:['','읽기'],log:[`${mdK(B.started)} 시작`,'기록']};
+const TITLES={read:[`${bn} · ${PLAN.stops.length}개 중 ${stopIdx+1}번째`,bt],talk:[`${bn} · ${U} ${B.items.length}개`,'말하기 점검'],long:[`${bn} · 운전 중에도`,'출퇴근 듣기'],rc:['','공부'],log:[`${mdK(B.started)} 시작`,'기록']};
 function header(t){const [c,h]=t==='rc'?rdTitle():TITLES[t];$('#ctx').textContent=c;$('#h1').textContent=h;
   const n=daysTo(B.test);if(t==='rc')$('#dday').replaceChildren();else $('#dday').replaceChildren(n>0?el('span',{},'점검까지 ',el('b',{textContent:n+'일'})):n===0?el('b',{textContent:'오늘 점검'}):el('span',{textContent:'점검 '+md(B.test)}));
   $('#route').hidden=t!=='read'}
@@ -632,7 +638,7 @@ function buildLog(){
     el('div',{className:'list'},...(ds.length?ds.map(d=>el('div',{className:'row'},el('span',{className:'num',textContent:md(d)}),el('span',{className:'r num',textContent:S.days[d]<30?'1분 미만':Math.round(S.days[d]/60)+'분'}))):[el('div',{className:'empty',textContent:'아직 없습니다'})])),
     el('h2',{textContent:'말하기 결과'}),
     el('div',{className:'list'},...(ts.length?ts.map(t=>el('div',{className:'row'},el('span',{className:'num',textContent:md(t.d)+' '+t.t}),el('span',{className:'r num',textContent:`${t.pass}/${t.total}`+(t.stuck.length?' · 막힘 '+t.stuck.map(s=>s.replace('질문 ','')).join(','):'')}))):[el('div',{className:'empty',textContent:'아직 없습니다'})])),
-    el('h2',{textContent:'읽기 결과'}),
+    el('h2',{textContent:'읽기와 듣기 결과'}),
     el('div',{className:'list'},...(rdRows().length?rdRows().map(x=>el('div',{className:'row'},el('span',{textContent:x[0]}),el('span',{className:'r num',textContent:x[1]}))):[el('div',{className:'empty',textContent:'아직 없습니다'})])),
     cp,out,toast,
     el('p',{className:'note',style:'margin-top:16px',textContent:'화면을 만지거나 소리가 나는 동안, 그리고 내비로 넘어가 긴 음성이 재생되는 동안을 셉니다.'}))}
@@ -685,20 +691,24 @@ function rcResult(root){const r=S.rc,o=rcSum(),per=x=>Math.round(x);
     el('div',{className:'list',style:'margin-top:16px'},...Object.entries(o.k).map(([k,v])=>el('div',{className:'row'},el('span',{textContent:k}),el('span',{className:'r num',textContent:v.join('/')})))),
     cp,out,toast,el('h2',{textContent:'풀이'}),...rev)}
 
-const rcNotes=pg=>[el('div',{className:'more',textContent:'우리말'}),el('p',{className:'why',style:'margin:0;padding:12px 20px 20px',textContent:pg.ko}),
+const rcNotes=pg=>[el('div',{className:'more',textContent:'우리말'}),el('p',{className:'why',style:'margin:0;padding:12px 20px 20px;white-space:pre-line',textContent:pg.lines?pg.ko.replaceAll(' / ','\n'):pg.ko}),
   el('dl',{className:'rw'},...pg.words.flatMap(w=>[el('dt',{lang:'en',textContent:w[0]}),el('dd',{textContent:w[1]})]))];
 
 // ---------- 오늘 읽기 ----------
 // 한 회 = 문법 5(g) + 짧은 지문(a) + 긴 지문(b). 셋은 따로 해도 되고, 셋을 다 끝내면 다음 날 다음 회가 나온다.
-const RS=window.RDAILY,DIC=window.WORDS,PARTS=['g','a','b'];
+const RS=window.RDAILY,LS=window.LISTEN,DIC=window.WORDS;
+// 듣기 회(LS)는 짧은 질문(s)과 긴 듣기(t) 두 부분이고 읽기와 따로 넘어간다. 푼 상태는 읽기와 같은 S.rd에 회 id로 둔다. rp는 답하기 전에 다시 들은 횟수.
+LS.forEach(s=>s.t.p=s.t.lines.map(l=>l[1]));
+const partsOf=s=>s.s?['s','t']:['g','a','b'],setOf=id=>RS.find(x=>x.id===id)||LS.find(x=>x.id===id);
 S.rd=S.rd||{};S.wr=S.wr||{};
-const rst=(id,k)=>{const o=S.rd[id]=S.rd[id]||{},s=RS.find(x=>x.id===id);return o[k]=o[k]||{ans:(k==='g'?s.g:s[k].q).map(()=>null),sec:0,done:null,look:[]}};
+const rst=(id,k)=>{const o=S.rd[id]=S.rd[id]||{},s=setOf(id);return o[k]=o[k]||{ans:qsOf(s,k).map(()=>null),sec:0,done:null,look:[],rp:[]}};
 const pst=(id,k)=>(S.rd[id]||{})[k];
-const setDone=s=>{const ds=PARTS.map(k=>(pst(s.id,k)||{}).done);return ds.every(Boolean)?ds.sort()[2]:null};
-const rdIdx=()=>{const i=RS.findIndex(s=>{const d=setDone(s);return !d||d===day()});return i<0?RS.length-1:i};
-const qsOf=(s,k)=>k==='g'?s.g:s[k].q;
+const setDone=s=>{const ds=partsOf(s).map(k=>(pst(s.id,k)||{}).done);return ds.every(Boolean)?ds.sort().pop():null};
+const idxIn=A=>{const i=A.findIndex(s=>{const d=setDone(s);return !d||d===day()});return i<0?A.length-1:i};
+const rdIdx=()=>idxIn(RS),lsIdx=()=>idxIn(LS);
+const qsOf=(s,k)=>k==='g'?s.g:k==='s'?s.s:s[k].q;
 const hits=(s,k)=>{const t=pst(s.id,k),q=qsOf(s,k);return [q.filter((x,j)=>t&&t.ans[j]===x.c).length,q.length]};
-const PN=(s,k)=>k==='g'?'문법 5문항':(k==='a'?'짧은 지문':'긴 지문')+' · '+s[k].name;
+const PT={g:'문법 5문항',a:'짧은 지문',b:'긴 지문',s:'짧은 질문',t:'긴 듣기'};
 let rv='home',ro=null,fl=null; // 보는 화면(home, part, check, voc, wr), 열린 부분 {s,k}, 카드 확인 중인 것
 setInterval(()=>{if(cur!=='rc'||rv!=='part'||document.hidden||Date.now()-last>180000)return;const t=rst(ro.s.id,ro.k);if(!t.done){t.sec++;save()}},1000);
 
@@ -715,8 +725,8 @@ function tapText(t,phrases=[],look=()=>{}){const ph=phrases.map(p=>[p[0].toLower
       out.push(sp);at=re.lastIndex=i+n}
     if(at<s.length)out.push(s.slice(at))});return out}
 
-// 오답노트: 열쇠 r1g0(회·문법 번호) 또는 rc3(점검 문장). {d 넣은 날, miss 틀린 횟수, ok 맞힌 날들, out 해결한 날}. 서로 다른 날 두 번 맞히면 빠진다.
-const wrQ=k=>{const m=/^(r\d+)g(\d)$/.exec(k);if(m){const s=RS.find(x=>x.id===m[1]);return s&&s.g[+m[2]]}const c=/^rc(\d+)$/.exec(k);return c&&RD.pages[+c[1]]&&RD.pages[+c[1]].q[0]};
+// 오답노트: 열쇠 r1g0(회·문법 번호), l1s0(듣기 회·짧은 질문 번호) 또는 rc3(점검 문장). {d 넣은 날, miss 틀린 횟수, ok 맞힌 날들, out 해결한 날}. 서로 다른 날 두 번 맞히면 빠진다.
+const wrQ=k=>{const m=/^(r\d+)g(\d)$/.exec(k);if(m){const s=RS.find(x=>x.id===m[1]);return s&&s.g[+m[2]]}const l=/^(l\d+)s(\d)$/.exec(k);if(l){const s=LS.find(x=>x.id===l[1]);return s&&s.s[+l[2]]}const c=/^rc(\d+)$/.exec(k);return c&&RD.pages[+c[1]]&&RD.pages[+c[1]].q[0]};
 const wrAdd=(k,miss=1,d=day())=>{const w=S.wr[k];S.wr[k]={d,miss:(w?w.miss:0)+miss,ok:[],out:null};save()};
 const wrLive=()=>Object.keys(S.wr).filter(k=>!S.wr[k].out&&wrQ(k));
 const vocLive=()=>Object.keys(S.voc).filter(k=>!S.voc[k].out);
@@ -727,25 +737,51 @@ function vocFromQ(pg,q){if(!q.w)return false;const w=pg.words.find(x=>x[0].toLow
   vocAdd(k,w[1],pg.p.flatMap(sentences).map(x=>x.trim()).find(x=>x.toLowerCase().includes(k))||'');return true}
 rcSeed();
 
-const rdTitle=()=>{const s=RS[rdIdx()];return rv==='part'?[`${RS.indexOf(ro.s)+1}회 ${ro.s.topic}`,ro.k==='g'?'문법 5문항':ro.k==='a'?'짧은 지문':'긴 지문']:rv==='check'?['20문항','읽기 점검']:rv==='voc'?['누르며 모은 말','단어장']:rv==='wr'?['틀린 문법 문제','오답노트']:[`${RS.length}회 중 ${rdIdx()+1}회 · ${s.topic}`,'오늘 읽기']};
-function rdGo(v,o=null){rv=v;ro=o;fl=null;hideWord();buildRc();header('rc');scrollTo(0,0)}
+const rdTitle=()=>{const s=RS[rdIdx()];return rv==='part'?[`${ro.s.s?'듣기 ':''}${(ro.s.s?LS:RS).indexOf(ro.s)+1}회 ${ro.s.topic}`,PT[ro.k]]:rv==='check'?['20문항','읽기 점검']:rv==='voc'?['누르며 모은 말','단어장']:rv==='wr'?['틀린 문법과 듣기','오답노트']:[`읽기 ${rdIdx()+1}회 ${s.topic} · 듣기 ${lsIdx()+1}회 ${LS[lsIdx()].topic}`,'오늘 공부']};
+function rdGo(v,o=null){fxStop();rv=v;ro=o;fl=null;hideWord();buildRc();header('rc');scrollTo(0,0)}
 const segN=n=>n?el('small',{className:'num',textContent:n}):null;
 function rdCounts(){const g=$('#rseg');if(!g)return;const mk=(v,t,n)=>{const b=el('button',{},t,segN(n));b.setAttribute('aria-pressed',rv===v);b.onclick=()=>rdGo(v);return b};
   g.replaceChildren(mk('home','오늘'),mk('voc','단어장',vocLive().length+vocBack().length),mk('wr','오답노트',wrLive().length))}
 function buildRc(){const root=$('#rc'),body=el('div',{id:'rcBody'});
-  if(rv==='part'||rv==='check'){const up=el('button',{className:'up',textContent:'‹ 오늘 읽기'});up.onclick=()=>rdGo('home');root.replaceChildren(up,body);rv==='part'?rdPart(body):buildCheck();return}
-  root.replaceChildren(el('div',{className:'seg rseg',id:'rseg',role:'group',ariaLabel:'읽기 화면'}),body);rdCounts();
+  if(rv==='part'||rv==='check'){const up=el('button',{className:'up',textContent:'‹ 오늘 공부'});up.onclick=()=>rdGo('home');root.replaceChildren(up,body);rv==='part'?rdPart(body):buildCheck();return}
+  root.replaceChildren(el('div',{className:'seg rseg',id:'rseg',role:'group',ariaLabel:'공부 화면'}),body);rdCounts();
   ({home:rdHome,voc:vocView,wr:wrView})[rv](body)}
 const trow=(no,t,n,d,go,f)=>{const b=el('button',{className:'tr'},el('span',{className:'no num',textContent:no}),el('span',{className:'tt'},el('b',{textContent:t}),n?el('span',{textContent:n}):null),el('span',{className:'d num'+(go?' go':''),textContent:d}));b.onclick=f;return b};
-function rdHome(body){const i=rdIdx(),s=RS[i],all=RS.every(setDone);
-  const rowsOf=s=>PARTS.map((k,n)=>{const t=pst(s.id,k),h=hits(s,k),on=t&&!t.done&&(t.sec>0||t.ans.some(a=>a!=null));
-    return trow(n+1,k==='g'?'문법 5문항':k==='a'?'짧은 지문':'긴 지문',k==='g'?'누르면 바로 풀이가 나옵니다':`${s[k].name} · ${s[k].p.join(' ').split(/\s+/).length}단어, ${s[k].q.length}문항`,t&&t.done?h.join('/'):on?'이어서':'시작',!(t&&t.done),()=>rdGo('part',{s,k}))});
-  const others=RS.filter(x=>x!==s).map(x=>{const n=PARTS.filter(k=>(pst(x.id,k)||{}).done).length,h=PARTS.filter(k=>(pst(x.id,k)||{}).done).map(k=>hits(x,k)).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
-    const box=el('div',{hidden:true},...rowsOf(x)),b=trow(RS.indexOf(x)+1,x.topic,'',n?h.join('/'):'',false,()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden)});b.setAttribute('aria-expanded',false);return [b,box]}).flat();
+function rdHome(body){const s=RS[rdIdx()],l=LS[lsIdx()];
+  const sub=(s,k)=>k==='g'?'누르면 바로 풀이가 나옵니다':k==='s'?`${s.s.length}문항 · 질문과 응답을 소리로만`:k==='t'?`${s.t.name} · ${s.t.q.length}문항`:`${s[k].name} · ${s[k].p.join(' ').split(/\s+/).length}단어, ${s[k].q.length}문항`;
+  const rowsOf=s=>partsOf(s).map((k,n)=>{const t=pst(s.id,k),on=t&&!t.done&&(t.sec>0||t.ans.some(a=>a!=null));
+    return trow(n+1,PT[k],sub(s,k),t&&t.done?hits(s,k).join('/'):on?'이어서':'시작',!(t&&t.done),()=>{rdGo('part',{s,k});if(k==='s')autoPlay()})});
+  const fold=A=>x=>{const d=partsOf(x).filter(k=>(pst(x.id,k)||{}).done),h=d.map(k=>hits(x,k)).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
+    const box=el('div',{hidden:true},...rowsOf(x)),b=trow(A.indexOf(x)+1,x.topic,'',d.length?h.join('/'):'',false,()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden)});b.setAttribute('aria-expanded',false);return [b,box]};
   const o=rcSum(),ck=trow('',S.rc.done?'읽기 점검':'읽기 점검 20문항','',S.rc.done?`${md(S.rc.done)} ${o.s[0]+o.p[0]}/20`:'열기',false,()=>rdGo('check'));
-  body.append(el('div',{className:'card rl'},...rowsOf(s)),
-    el('p',{className:'note',style:'margin:12px 4px 0',textContent:all?'다섯 회를 모두 끝냈습니다. 기록 탭의 "기록 복사"를 대화창에 붙여 주시면 다음 회를 만듭니다.':'모르는 단어는 눌러서 뜻을 보고 단어장에 담으세요. 셋을 다 끝내면 다음 날 다음 회로 넘어갑니다.'}),
-    el('h2',{textContent:'다른 회'}),el('div',{className:'card rl'},...others,ck))}
+  const ra=RS.every(setDone),la=LS.every(setDone),h2=t=>el('h2',{textContent:t});
+  body.append(Object.assign(h2('읽기'),{style:'margin-top:0'}),el('div',{className:'card rl'},...rowsOf(s)),h2('듣기'),el('div',{className:'card rl'},...rowsOf(l)),
+    el('p',{className:'note',style:'margin:12px 4px 0',textContent:ra||la?`${ra&&la?'읽기와 듣기':ra?'읽기':'듣기'} 다섯 회를 모두 끝냈습니다. 기록 탭의 "기록 복사"를 대화창에 붙여 주시면 다음 회를 만듭니다.`:'읽기와 듣기는 따로 넘어갑니다. 끝낸 쪽만 다음 날 다음 회가 나옵니다.'}),
+    h2('다른 읽기'),el('div',{className:'card rl'},...RS.filter(x=>x!==s).flatMap(fold(RS)),ck),h2('다른 듣기'),el('div',{className:'card rl'},...LS.filter(x=>x!==l).flatMap(fold(LS))))}
+
+// ---------- 듣기 ----------
+// 화면에 있는 첫 듣기 단추를 누른 것과 같다(문항이 열리면 바로 소리가 나온다).
+const autoPlay=()=>{const b=$('#rc .lsn');if(b)b.click()};
+// 듣기 단추. 누르면 처음부터, 나오는 중에 누르면 멈춘다. onplay는 새로 틀 때마다 부른다.
+function lsn(file,label,onplay){const d=Math.round((MEDIA[file]||{}).dur||0),t=el('span'),b=el('button',{className:'lsn'},ic('vol'),t,el('small',{className:'num',textContent:d?mmss(d):''}));
+  const set=x=>t.textContent=x;set(label);b._label=x=>{label=x;if(!b.classList.contains('on'))set(x)};
+  new MutationObserver(()=>set(b.classList.contains('on')?'멈춤':label)).observe(b,{attributes:true,attributeFilter:['class']});
+  b.onclick=()=>{if(b.classList.contains('on'))return fxStop();onplay&&onplay();fxPlay(file,null,{btn:b,onfail:()=>set('소리를 받지 못했습니다. 다시 누르세요')})};return b}
+const slow=()=>{const b=el('button',{className:'chip num',textContent:'0.75×',ariaLabel:'느리게 듣기'});b.setAttribute('aria-pressed',rate<1);b.onclick=()=>{$('#speed').click();b.setAttribute('aria-pressed',rate<1)};return b};
+// 짧은 질문 한 문항. 답하기 전에는 글이 없고, 고르면 질문과 응답 글, 풀이가 나온다. onpick은 gCard와 같다.
+function lCard(key,q,head,picked,onpick,onplay){const id=key,box=el('div',{className:'rq'}),mid=el('div'),b=lsn(`audio/${id}.m4a`,picked!=null?'다시 듣기':'듣기',()=>onplay&&onplay());
+  const hd=el('span',{className:'rk',textContent:head+(picked==null?' · 한 번 듣고 고르세요':' · '+q.k)});
+  const line=(t,ko,n,a)=>el('div',{className:'op'+(n===q.c?' yes':'')},el('i',{textContent:LET[n]}),el('span',{},el('span',{lang:'en'},...tapText(t)),el('small',{textContent:ko+(n===a&&n!==q.c?' · 내가 고른 답':'')})));
+  const end=(n,extra)=>{b._label('다시 듣기');hd.textContent=head+' · '+q.k;mid.replaceChildren(el('p',{className:'qt',lang:'en',style:'margin:16px 0 0'},...tapText(q.q)),el('p',{className:'why',style:'margin:2px 0 12px',textContent:q.ko[0]}),...q.o.map((t,m)=>line(t,q.ko[m+1],m,n)),
+    el('p',{className:'why'},el('b',{textContent:n===q.c?'맞음. ':n===-1?'모르겠음. ':'틀림. '}),q.why),...(extra?[extra]:[]))};
+  const pick=n=>()=>{const x=onpick(n===q.c,n);end(n,x)};
+  if(picked!=null)end(picked,onpick(picked===q.c,picked,true));
+  else mid.append(el('div',{className:'abc'},...[0,1,2].map(n=>{const k=el('button',{className:'op',textContent:LET[n],ariaLabel:'응답 '+LET[n]});k.onclick=pick(n);return k})),Object.assign(el('button',{className:'op dk',textContent:'모르겠음'}),{onclick:pick(-1)}));
+  box.append(hd,el('div',{className:'lrow'},b,slow()),mid);return box}
+// 끝낸 회의 다시 듣기 음성을 출퇴근 음성 목록 끝에 붙인다. 끝에만 더하므로 나오던 소리의 순서는 그대로다.
+function addRe(s){if(!s||!setDone(s))return;const f=`audio/${s.id}-re.m4a`;if(!MEDIA[f]||B.long.some(l=>l.file===f))return;
+  B.long.push(s.s?{file:f,title:'푼 듣기 다시 듣기',note:`듣기 ${LS.indexOf(s)+1}회 ${s.topic} · 질문에 소리 내어 답하기`}:{file:f,title:'읽은 글 듣기',note:`읽기 ${RS.indexOf(s)+1}회 ${s.topic} · 짧은 지문, 긴 지문`});buildLong()}
+[RS,LS].forEach(A=>addRe(A.filter(setDone).sort((a,b)=>setDone(a).localeCompare(setDone(b))).pop()));
 
 // 고르면 바로 풀이가 나오는 문법 문제. onpick(맞았는지, 고른 번호)이 돌려주는 요소를 풀이 밑에 붙인다.
 function gCard(q,head,picked,onpick){const box=el('div',{className:'rq'}),why=el('div');let bs;
@@ -758,9 +794,24 @@ function gCard(q,head,picked,onpick){const box=el('div',{className:'rq'}),why=el
 const act=(t,f)=>{const b=el('button',{className:'mini-act',textContent:t});b.onclick=()=>f(b);return b};
 const said=t=>el('p',{className:'why',style:'margin-top:4px;color:var(--mute)',textContent:t});
 
-function nextBtn(){const {s,k}=ro,n=PARTS.slice(PARTS.indexOf(k)+1).concat(PARTS).find(x=>x!==k&&!(pst(s.id,x)||{}).done);
-  const b=el('button',{className:'btn pri',textContent:n?'다음: '+(n==='g'?'문법':n==='a'?'짧은 지문':'긴 지문'):'오늘 읽기 끝'});b.onclick=()=>n?rdGo('part',{s,k:n}):rdGo('home');return el('div',{className:'choices',style:'margin-top:16px'},b)}
+function nextBtn(){const {s,k}=ro,ps=partsOf(s),n=ps.slice(ps.indexOf(k)+1).concat(ps).find(x=>x!==k&&!(pst(s.id,x)||{}).done);
+  if(!n)addRe(s);
+  const b=el('button',{className:'btn pri',textContent:n?'다음: '+(n==='g'?'문법':PT[n]):s.s?'듣기 끝':'읽기 끝'});b.onclick=()=>{if(!n)return rdGo('home');rdGo('part',{s,k:n});if(n==='s')autoPlay()};return el('div',{className:'choices',style:'margin-top:16px'},b)}
+// 짧은 질문은 한 문항씩 나오고 '다음'을 누르면 바로 다음 소리가 나온다. 다 풀면 여섯 문항을 한 번에 본다.
+function shortPart(body){const {s}=ro,t=rst(s.id,'s'),i=t.done?-1:Math.max(0,ro.i??t.ans.findIndex(a=>a==null));
+  const card=j=>{const key=s.id+'s'+j,q=s.s[j];return lCard(key,q,String(j+1),t.ans[j],(ok,n,old)=>{
+    if(!old){t.ans[j]=n;if(!ok)wrAdd(key);save();foot()}
+    if(!ok)return said(S.wr[key]&&!S.wr[key].out?'오답노트에 넣었습니다.':'오답노트에서 해결한 문제입니다.');
+    return S.wr[key]?null:act('헷갈렸음, 오답노트에 넣기',b=>{wrAdd(key,0);b.replaceWith(said('오답노트에 넣었습니다.'))})},()=>{if(t.ans[j]==null){t.rp[j]=(t.rp[j]??-1)+1;save()}})};
+  if(t.done){const h=hits(s,'s'),r=t.rp.filter(x=>x>0).length;
+    body.append(el('p',{className:'last num',style:'margin:0 0 16px',textContent:`${h[1]}개 중 ${h[0]}개 맞음 · ${mmss(t.sec)}${r?` · 답하기 전에 다시 들은 문제 ${r}개`:''}`}),el('div',{className:'card'},...s.s.map((_,j)=>card(j))),nextBtn());return}
+  const f=el('div'),foot=()=>{if(t.ans[i]==null)return;const left=t.ans.findIndex(a=>a==null),b=el('button',{className:'btn pri',textContent:left<0?'결과 보기':'다음'});
+    b.onclick=()=>{if(left<0){t.done=day();save();rdGo('part',{s,k:'s'})}else{rdGo('part',{s,k:'s',i:left});autoPlay()}};f.replaceChildren(el('div',{className:'choices',style:'margin-top:16px'},b))};
+  body.append(el('div',{className:'prog4',style:'margin-bottom:16px'},...s.s.map((_,n)=>el('i',{className:t.ans[n]!=null&&n!==i?'done':''}))),el('div',{className:'card'},card(i)),f);foot()}
+const WHO={A:'여',W:'여',Q:'남',N:'남'};
+const talkText=(pg,look)=>{const two=new Set(pg.lines.map(l=>WHO[l[0]])).size>1;return el('div',{className:'rp tk',lang:'en'},...(two?pg.lines.map(l=>el('p',{},el('i',{lang:'ko',textContent:WHO[l[0]]}),el('span',{},...tapText(l[1],pg.words,look)))):[el('p',{},...pg.lines.flatMap(l=>[...tapText(l[1],pg.words,look),' '])) ]))};
 function rdPart(body){const {s,k}=ro,t=rst(s.id,k);
+  if(k==='s')return shortPart(body);
   if(k==='g'){const foot=el('div'),fin=()=>{if(t.ans.some(a=>a==null))return;if(!t.done){t.done=day();save()}
       const h=hits(s,k);foot.replaceChildren(el('p',{className:'last num',textContent:`${h[1]}개 중 ${h[0]}개 맞음 · ${mmss(t.sec)}`}),nextBtn())};
     body.append(el('div',{className:'card'},...s.g.map((q,j)=>{const key=s.id+'g'+j;return gCard(q,`${j+1} · ${q.k}`,t.ans[j],(ok,n,old)=>{
@@ -768,7 +819,10 @@ function rdPart(body){const {s,k}=ro,t=rst(s.id,k);
       if(!ok)return said(S.wr[key]&&!S.wr[key].out?'오답노트에 넣었습니다.':'오답노트에서 해결한 문제입니다.');
       return S.wr[key]?null:act('헷갈렸음, 오답노트에 넣기',b=>{wrAdd(key,0);b.replaceWith(said('오답노트에 넣었습니다.'))})})})),foot);fin();return}
   const pg=s[k],look=w=>{if(!t.done&&!t.look.includes(w)){t.look.push(w);save()}};
-  const card=el('div',{className:'card'},el('div',{className:'card-h'},el('span',{textContent:pg.name}),el('span',{style:'padding-right:16px',textContent:'단어를 누르면 뜻'})),rcPassage(pg,look));
+  const hear=k==='t',au=`audio/${s.id}${k}.m4a`;
+  const lb=lsn(au,t.done?(hear?'다시 듣기':'소리로 듣기'):'듣기',()=>{if(hear&&!t.done){t.rp[0]=(t.rp[0]??-1)+1;save()}}),lr=el('div',{className:'lrow in'},lb,slow());
+  const card=el('div',{className:'card'},el('div',{className:'card-h'},el('span',{textContent:pg.name}),el('span',{style:'padding-right:16px',textContent:hear&&!t.done?'문항을 먼저 봐도 됩니다':'단어를 누르면 뜻'})),
+    ...(hear?[lr,...(t.done?[talkText(pg,look)]:[])]:[...(t.done&&MEDIA[au]?[lr]:[]),rcPassage(pg,look)]));
   if(!t.done){const go=el('button',{className:'btn pri',textContent:'채점하기'}),chk=()=>go.disabled=t.ans.some(a=>a==null);
     pg.q.forEach((q,j)=>{const bs=[...q.o.map((x,n)=>[x,n]),['모르겠음',-1]].map(([x,n])=>{const b=el('button',{className:'op'+(n<0?' dk':'')},n<0?null:el('i',{textContent:LET[n]}),el('span',{lang:n<0?'ko':'en',textContent:x}));
       b.setAttribute('aria-pressed',t.ans[j]===n);b.onclick=()=>{t.ans[j]=n;save();bs.forEach(y=>y.setAttribute('aria-pressed',y===b));chk()};return b});
@@ -778,7 +832,7 @@ function rdPart(body){const {s,k}=ro,t=rst(s.id,k);
   const h=hits(s,k),n=pg.p.join(' ').split(/\s+/).length;
   const res=el('div',{className:'tiles',style:'grid-template-columns:1fr 1fr;margin-bottom:12px'},
     el('div',{className:'tile'},el('div',{className:'k',textContent:'정답'}),el('div',{className:'v num'},String(h[0]),el('small',{textContent:`/ ${h[1]}`}))),
-    el('div',{className:'tile'},el('div',{className:'k',textContent:'걸린 시간'}),el('div',{className:'v num',textContent:mmss(t.sec)}),el('div',{className:'k num',style:'margin-top:4px',textContent:`눌러 본 단어 ${t.look.length}개`})));
+    el('div',{className:'tile'},el('div',{className:'k',textContent:'걸린 시간'}),el('div',{className:'v num',textContent:mmss(t.sec)}),el('div',{className:'k num',style:'margin-top:4px',textContent:hear?`답하기 전에 ${(t.rp[0]||0)+1}번 들음`:`눌러 본 단어 ${t.look.length}개`})));
   const rev=el('div',{className:'card'},...pg.q.map((q,j)=>{const a=t.ans[j];return el('div',{className:'rq'},el('p',{className:'qt',lang:'en',textContent:`${j+1}. ${q.q}`}),
     ...q.o.map((x,m)=>m===q.c||m===a?el('div',{className:'op '+(m===q.c?'yes':'bad')},el('i',{textContent:LET[m]}),el('span',{lang:'en',textContent:x})):null),
     el('p',{className:'why'},el('b',{textContent:a===q.c?'맞음. ':a===-1?'모르겠음. ':'틀림. '}),q.why),a!==q.c&&q.w&&S.voc[q.w.toLowerCase()]?said('단어장에 넣었습니다.'):null)}));
@@ -813,29 +867,29 @@ function vocCard(body){const k=fl.q[0];
 
 // ---------- 오답노트 ----------
 function wrView(body){const today=day(),live=wrLive(),due=live.filter(k=>!S.wr[k].ok.includes(today)),got=live.filter(k=>S.wr[k].ok.includes(today)),gone=Object.keys(S.wr).filter(k=>S.wr[k].out&&wrQ(k));
-  const src=k=>k.startsWith('rc')?'읽기 점검':`${RS.findIndex(s=>k.startsWith(s.id+'g'))+1}회`;
-  if(!live.length&&!gone.length){body.append(el('div',{className:'list'},el('div',{className:'empty',textContent:'아직 틀린 문제가 없습니다. 문법에서 틀리거나 "모르겠음"을 누르면 여기에 모입니다.'})));return}
+  const src=k=>k.startsWith('rc')?'읽기 점검':k[0]==='l'?`듣기 ${LS.findIndex(s=>k.startsWith(s.id+'s'))+1}회`:`${RS.findIndex(s=>k.startsWith(s.id+'g'))+1}회`;
+  if(!live.length&&!gone.length){body.append(el('div',{className:'list'},el('div',{className:'empty',textContent:'아직 틀린 문제가 없습니다. 문법이나 듣기에서 틀리거나 "모르겠음"을 누르면 여기에 모입니다.'})));return}
   body.append(el('p',{className:'note',style:'margin:0 4px 12px',textContent:'서로 다른 날 두 번 맞히면 빠집니다.'}));
   if(due.length)body.append(el('div',{className:'card'},...due.map(k=>{const w=S.wr[k],q=wrQ(k);
-    return gCard(q,`${src(k)} · ${q.k}${w.miss>1?` · ${w.miss}번 틀림`:''}`,null,ok=>{if(ok){w.ok.push(today);if(w.ok.length>1)w.out=today}else{w.ok=[];w.miss++}save();rdCounts();
+    const hd=`${src(k)}${k[0]==='l'?'':' · '+q.k}${w.miss>1?` · ${w.miss}번 틀림`:''}`;return (k[0]==='l'?(...a)=>lCard(k,...a):gCard)(q,hd,null,ok=>{if(ok){w.ok.push(today);if(w.ok.length>1)w.out=today}else{w.ok=[];w.miss++}save();rdCounts();
       if(!ok)return said('다음에 다시 나옵니다.');if(w.out)return said('두 번 맞혀 오답노트에서 뺐습니다.');
       return act('이제 알겠음, 지금 빼기',b=>{w.out=today;save();rdCounts();b.replaceWith(said('오답노트에서 뺐습니다.'))})})})));
   else if(live.length)body.append(el('div',{className:'list'},el('div',{className:'empty',textContent:'오늘 몫은 다 맞혔습니다.'})));
-  const rows=(a,f)=>el('div',{className:'list'},...a.map(k=>{const q=wrQ(k),r=el('div',{className:'vr'+(f?' gone':'')},el('div',{className:'vt'},el('b',{lang:'en',style:'font-size:15px',textContent:q.q.replace('____',q.o[q.c])}),el('span',{textContent:q.k})));
+  const rows=(a,f)=>el('div',{className:'list'},...a.map(k=>{const q=wrQ(k),r=el('div',{className:'vr'+(f?' gone':'')},el('div',{className:'vt'},el('b',{lang:'en',style:'font-size:15px',textContent:k[0]==='l'?`${q.q} ${q.o[q.c]}`:q.q.replace('____',q.o[q.c])}),el('span',{textContent:q.k})));
     if(f){const b=el('button',{className:'back',textContent:'되돌리기'});b.onclick=()=>{S.wr[k].out=null;S.wr[k].ok=[];save();buildRc()};r.append(b)}return r}));
   if(got.length)body.append(el('h2',{textContent:`오늘 맞힌 문제 ${got.length}`}),rows(got));
   if(gone.length)body.append(el('h2',{textContent:`해결한 문제 ${gone.length}`}),rows(gone,true))}
 
 // ---------- 기록 탭과 기록 복사에 넣을 말 ----------
-const NM={g:'문법',a:'짧은',b:'긴'};
-const rdRows=()=>[...(S.rc.done?[['점검 '+md(S.rc.done),(o=>`${o.s[0]+o.p[0]}/20`)(rcSum())]]:[]),...RS.flatMap((s,i)=>{const d=PARTS.filter(k=>(pst(s.id,k)||{}).done);return d.length?[[`${i+1}회 ${s.topic}`,d.map(k=>`${NM[k]} ${hits(s,k).join('/')}`).join(' · ')]]:[]})];
-const rdText=()=>{const o=RS.flatMap((s,i)=>{const d=PARTS.filter(k=>(pst(s.id,k)||{}).done);return d.length?[`읽기 ${s.id} ${s.topic}: `+d.map(k=>{const t=pst(s.id,k);return `${NM[k]} ${hits(s,k).join('/')} ${mmss(t.sec)} ${t.ans.map(x=>x===-1?'-':LET[x]).join('')}${k==='g'?'':` 본단어 ${t.look.length}`} (${md(t.done)})`}).join(', ')]:[]});
+const NM={g:'문법',a:'짧은',b:'긴',s:'짧은 질문',t:'긴 듣기'};
+const rdRows=()=>[...(S.rc.done?[['점검 '+md(S.rc.done),(o=>`${o.s[0]+o.p[0]}/20`)(rcSum())]]:[]),...[...RS,...LS].flatMap(s=>{const d=partsOf(s).filter(k=>(pst(s.id,k)||{}).done);return d.length?[[`${s.s?`듣기 ${LS.indexOf(s)+1}`:RS.indexOf(s)+1}회 ${s.topic}`,d.map(k=>`${NM[k]} ${hits(s,k).join('/')}`).join(' · ')]]:[]})];
+const rdText=()=>{const o=[...RS,...LS].flatMap(s=>{const d=partsOf(s).filter(k=>(pst(s.id,k)||{}).done);return d.length?[`${s.s?'듣기':'읽기'} ${s.id} ${s.topic}: `+d.map(k=>{const t=pst(s.id,k);return `${NM[k]} ${hits(s,k).join('/')} ${mmss(t.sec)} ${t.ans.map(x=>x===-1?'-':LET[x]).join('')}${k==='g'?'':k==='s'?` 다시들음 ${t.rp.filter(x=>x>0).length}`:k==='t'?` 다시들음 ${t.rp[0]||0}`:` 본단어 ${t.look.length}`} (${md(t.done)})`}).join(', ')]:[]});
   const v=vocLive(),g=Object.keys(S.voc).filter(k=>S.voc[k].out),w=wrLive();
   if(v.length||g.length)o.push(`단어장: 외울 것 ${v.length}${v.length?' ('+v.join(', ')+')':''}, 외운 것 ${g.length}${g.length?' ('+g.join(', ')+')':''}`);
   if(Object.keys(S.wr).length)o.push(`오답노트: 남은 것 ${w.length}${w.length?' ('+w.map(k=>`${k}×${S.wr[k].miss}`).join(', ')+')':''}, 해결 ${Object.keys(S.wr).length-w.length}`);return o};
 
 // ---------- 탭 ----------
-const NAV={read:['book','문장'],talk:['mic','말하기'],long:['head','음성'],rc:['page','읽기'],log:['chart','기록']};
+const NAV={read:['book','문장'],talk:['mic','말하기'],long:['head','음성'],rc:['page','공부'],log:['chart','기록']};
 $$('nav button').forEach(b=>{const [k,l]=NAV[b.dataset.t];b.append(ic(k),l);b.onclick=()=>tab(b.dataset.t)});
 let cur='read';
 function tab(t){hideWord();if(t==='rc'&&t===cur&&(rv==='part'||rv==='check')){rdGo('home');return}if(t===cur&&t!=='talk'){scrollTo({top:0,behavior:'smooth'});return}
@@ -853,7 +907,8 @@ header('read');buildRoute();buildRead();buildLong();
 // 카드·문장 소리를 미리 받아 둔다(누르자마자 나오게).
 setTimeout(()=>{B.items.forEach(it=>{[it.q,...(it.q.alt||[])].forEach(q=>src(`audio/${q.id}.m4a`).catch(()=>{}));src(`audio/${it.q.id}-all.m4a`).catch(()=>{});it.a.forEach(a=>src(`audio/${a.id}.m4a`).catch(()=>{}))});if(B.rescue)src(`audio/${B.rescue.id}.m4a`).catch(()=>{})},800);
 // 긴 음성은 캐시에만 받아 둔다(터널에서도 나오게).
-setTimeout(()=>{B.long.forEach(l=>fetch(l.file).catch(()=>{}));const nx=DAILY[DI+1];if(nx)fetch(`audio/${nx.id}.m4a`).catch(()=>{})},3000);
+setTimeout(()=>{B.long.forEach(l=>fetch(l.file).catch(()=>{}));const nx=DAILY[DI+1];if(nx)fetch(`audio/${nx.id}.m4a`).catch(()=>{});
+  const l=LS[lsIdx()];[...l.s.map((_,i)=>l.id+'s'+i),l.id+'t'].forEach(f=>fetch(`audio/${f}.m4a`).catch(()=>{}))},3000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>

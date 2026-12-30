@@ -7,6 +7,7 @@
   A 내 답      F1  영어
   Q 면접관     M1  영어
   K 한국어 안내 M5  한국어
+  W, N 듣기 연습에 섞는 다른 여자·남자 목소리(F3, M4)  영어
 
 합성한 소리는 문장마다 받아쓰기(mlx-whisper)로 대조한다. 틀리면 다시 뽑고, 끝까지 안 맞으면 PROBLEMS에 남긴다.
 같은 문장은 ~/.cache/engdrill-tts 에 두고 다시 쓴다."""
@@ -15,7 +16,7 @@ import numpy as np
 
 SR = 44100
 MODEL = 'supertonic-3'
-VOICE = {'A': ('F1', 'en'), 'Q': ('M1', 'en'), 'K': ('M5', 'ko')}
+VOICE = {'A': ('F1', 'en'), 'Q': ('M1', 'en'), 'K': ('M5', 'ko'), 'W': ('F3', 'en'), 'N': ('M4', 'en')}
 CACHE = os.path.expanduser('~/.cache/engdrill-tts')
 os.makedirs(CACHE, exist_ok=True)
 PROBLEMS = []   # (역할, 원문, 받아쓴 글)
@@ -23,7 +24,7 @@ PROBLEMS = []   # (역할, 원문, 받아쓴 글)
 # 읽는 법을 바꿔 주는 말. 영어: 이름·지명·숫자. 받아쓰기로 견줘 가장 가깝게 들린 표기를 골랐다.
 SAY = {'Daelim': 'Dae-lim', 'Seongnam': 'Sung-nahm', 'DL E&C': 'D L E and C',
        '2017': 'twenty seventeen', '2022': 'twenty twenty-two', '2023': 'twenty twenty-three', '2025': 'twenty twenty-five',
-       '572': 'five hundred seventy-two', '120 billion': 'one hundred twenty billion', '"unwind"': 'unwind'}
+       '572': 'five hundred seventy-two', '120 billion': 'one hundred twenty billion', '"unwind"': 'unwind', 'INVITATION TO BID': 'Invitation to bid.', '$20 million': 'twenty million dollars'}
 # 한국어 안내: 숫자와 영어 글자를 소리 나는 대로.
 KSAY = {'DL이앤씨': '디엘 이앤씨', 'AI': '에이아이', '6개 동 572세대': '여섯 개 동 오백칠십이 세대', '1,200억 원': '천이백억 원',
         '2017년': '이천십칠 년', '2022년': '이천이십이 년', '2023년 5월': '이천이십삼 년 오월', '2025년 10월': '이천이십오 년 시월',
@@ -70,8 +71,10 @@ def hear(w, lang):
 _W = dict(zip('zero one two three four five six seven eight nine ten eleven twelve'.split(), map(str, range(13))))
 _W.update(zip('twenty thirty forty fifty sixty seventy eighty ninety'.split(), map(str, range(20, 100, 10))))
 _W.update(zip('thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(), map(str, range(13, 20))))
+_W.update({'5th': 'fifth', '8th': 'eighth', '10th': 'tenth', 'miss': 'ms'})
 def _words(s):
-    s = s.lower().replace('’', "'").replace('-', ' ').replace('alright', 'all right').replace('cancelled', 'canceled').replace('mister', 'mr')
+    s = re.sub(r'\$([\d,.]*\d)( million| billion)?', r'\1\2 dollars', s)   # 받아쓰기는 fifty dollars를 $50로 적는다
+    s = s.lower().replace('’', "'").replace('-', ' ').replace('alright', 'all right').replace('cancelled', 'canceled').replace('mister', 'mr').replace('%', ' percent').replace("s' ", 's ')
     s = re.sub(r"\bok\b", 'okay', re.sub(r"[^0-9a-z' ]", ' ', s))
     return [_W.get(x, x) for x in s.split()]
 
@@ -96,7 +99,9 @@ def speak(role, text, speed=1.0, tries=5):
     say = spoken(text, role)
     f = f"{CACHE}/{hashlib.sha1(f'{MODEL}|{voice}|{lang}|{speed}|{say}'.encode()).hexdigest()}.flac"
     if os.path.exists(f):
-        if os.path.exists(f + '.bad'): PROBLEMS.append((role, text, open(f + '.bad').read()))   # 지난번에 안 맞은 채 저장된 것
+        if os.path.exists(f + '.bad'):   # 지난번에 안 맞은 채 저장된 것. 대조 규칙을 고쳤을 수 있어 다시 견준다
+            h = open(f + '.bad').read()
+            if (match_en(text, h) if lang == 'en' else match_ko(say, h)) < (1.0 if lang == 'en' else .8): PROBLEMS.append((role, text, h))
         return sf.read(f, dtype='float32')[0]
     tts, style = _engine(voice)
     best = None

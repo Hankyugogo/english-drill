@@ -10,7 +10,7 @@
 import json, os, subprocess, sys, tempfile, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import bundles, daily
+from common import bundles, daily, listen, reading
 import tts
 from tts import SR, speak, sil, write_m4a
 
@@ -71,6 +71,11 @@ for b in data:
 for d in daily():   # 출근길 이어 듣기(tools/make_daily.py가 만든 것)
     f = f"audio/{d['id']}.m4a"
     if os.path.exists(f): pcm = decode(f); media[f] = {'dur': round(len(pcm) / SR, 2), 'peaks': peaks(pcm)}
+for s in listen() + reading():   # 듣기와 읽은 글(tools/make_listen.py가 만든 것). 다시 듣기만 음성 목록에 나오므로 파형을 넣는다
+    short = [f"{s['id']}s{i}" for i in range(len(s['s']))] + [s['id'] + 't'] if 's' in s else [s['id'] + 'a', s['id'] + 'b']
+    for n in short + [s['id'] + '-re']:
+        f = f'audio/{n}.m4a'
+        if os.path.exists(f): pcm = decode(f); media[f] = {'dur': round(len(pcm) / SR, 2), **({'peaks': peaks(pcm)} if n.endswith('-re') else {})}
 
 with open('media.js', 'w') as f:
     f.write('// tools/make_audio.py가 만든다. 손으로 고치지 않는다.\nwindow.MEDIA = ' + json.dumps(media, ensure_ascii=False) + ';\n')

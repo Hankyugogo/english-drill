@@ -7,3 +7,5 @@ def _load(file, name):
 
 def bundles(): return _load('bundles.js', 'BUNDLES')
 def daily(): return _load('daily.js', 'DAILY')
+def listen(): return _load('listen.js', 'LISTEN')
+def reading(): return _load('rdaily.js', 'RDAILY')
